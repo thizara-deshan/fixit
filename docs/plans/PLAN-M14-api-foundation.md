@@ -2944,7 +2944,7 @@ describe('LocalStorageService', () => {
 **Commit:** `git commit -m "feat(api): local storage adapter (M14-T28)"`
 
 ### T29 — Health service, controller, module
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/modules/health/health.service.ts`, `health.service.test.ts`, `health.controller.ts`, `health.module.ts`
 **Context:** ARCH §3.7; D-1.
 **Do:**
