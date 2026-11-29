@@ -1138,7 +1138,7 @@ describe('Prisma enums = contracts enums (ARCH §2.2)', () => {
 **Commit:** `git commit -m "test(api): prisma enums match contracts enums (M14-T11)"`
 
 ### T12 — `PrismaService`, `truncateAll`, Prisma error code helper
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/prisma/prisma.service.ts`, `prisma.module.ts`, `truncate.ts`, `errors.ts`
 **Context:** ARCH §1 infra, §7.3 (P2002/P2025), §9.2 (truncate + reset `request_ref_seq`).
 **Do:**
