@@ -132,7 +132,7 @@ export type EndpointId = keyof typeof ENDPOINTS;
 **Commit:** `git commit -m "feat(contracts): health response and registry entry (M14-T1)"`
 
 ### T2 — Contracts: shared `toFieldErrors()`
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/src/common/errors.ts`, `packages/contracts/src/common/errors.test.ts`, `apps/web/src/mocks/lib/errors.ts`
 **Context:** ARCH §7.2 (400 `VALIDATION_FAILED` with SPEC messages); D-13. Existing implementation: `apps/web/src/mocks/lib/errors.ts` `toFieldErrors`.
 **Do:**

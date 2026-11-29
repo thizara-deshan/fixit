@@ -1,6 +1,8 @@
 import { HttpResponse } from 'msw';
 import { ZodError } from 'zod';
-import { ErrorEnvelope, TransitionError, type ErrorCode } from '@fixit/contracts';
+import { ErrorEnvelope, TransitionError, toFieldErrors, type ErrorCode } from '@fixit/contracts';
+
+export { toFieldErrors };
 
 type Extra = Pick<ErrorEnvelope['error'], 'fieldErrors' | 'details'>;
 
@@ -28,15 +30,6 @@ export function errorResponse(status: number, code: ErrorCode, message: string, 
     error: { code, message, requestId: `mock-${crypto.randomUUID()}`, ...extra },
   });
   return HttpResponse.json(body, { status });
-}
-
-export function toFieldErrors(e: ZodError): Record<string, string[]> {
-  const out: Record<string, string[]> = {};
-  for (const issue of e.issues) {
-    const key = issue.path.map(String).join('.') || '_form';
-    (out[key] ??= []).push(issue.message);
-  }
-  return out;
 }
 
 /** MockHttpError | ZodError (request parsing) | TransitionError → ErrorEnvelope, like the API filter (ARCH §7.3). */

@@ -67,3 +67,13 @@ export const ErrorEnvelope = z.object({
   }),
 });
 export type ErrorEnvelope = z.infer<typeof ErrorEnvelope>;
+
+/** ZodError → `{ 'services.0.name': [messages] }`; issues on the root go under `_form`. Used by the API pipe and the MSW mocks (same keys on both sides). */
+export function toFieldErrors(e: z.ZodError): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const issue of e.issues) {
+    const key = issue.path.map(String).join('.') || '_form';
+    (out[key] ??= []).push(issue.message);
+  }
+  return out;
+}
