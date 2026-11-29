@@ -2382,7 +2382,7 @@ describe('JwtAuthGuard', () => {
 **Commit:** `git commit -m "feat(api): jwt auth guard (M14-T23)"`
 
 ### T24 — `RolesGuard`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/guards/roles.guard.ts`, `apps/api/src/common/guards/guards.test.ts`
 **Context:** ARCH §6.3 (`user` = has `customer` (non-admin); `provider` = has `provider`; `admin`; failure → 403 `FORBIDDEN`), §3 ("Admin calling U/P routes → 403").
 **Do:** `roles.guard.ts`:

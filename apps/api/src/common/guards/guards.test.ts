@@ -20,6 +20,7 @@ import { Public } from '../decorators/public';
 import { Roles } from '../decorators/roles';
 import { AllExceptionsFilter } from '../filters/all-exceptions.filter';
 import { JwtAuthGuard } from './jwt-auth.guard';
+import { RolesGuard } from './roles.guard';
 
 interface FakeUser {
   id: string;
@@ -145,5 +146,31 @@ describe('JwtAuthGuard', () => {
     });
     const unconfirmed = await request(s).get('/probe/me').set(tok('u-unconfirmed'));
     expect((unconfirmed.body as AuthUser).emailConfirmed).toBe(false);
+  });
+});
+
+describe('RolesGuard (after JwtAuthGuard)', () => {
+  it.each([
+    ['u-cust', '/probe/user', 200],
+    ['u-cust', '/probe/provider', 403],
+    ['u-cust', '/probe/admin', 403],
+    ['u-draft', '/probe/provider', 403],
+    ['u-prov', '/probe/provider', 200],
+    ['u-prov', '/probe/user', 200],
+    ['u-admin', '/probe/user', 403],
+    ['u-admin', '/probe/provider', 403],
+    ['u-admin', '/probe/admin', 200],
+    ['u-admin', '/probe/me', 200],
+    ['u-cust', '/probe/me', 200],
+  ])('%s GET %s → %i', async (id, path, status) => {
+    const s = await boot([JwtAuthGuard, RolesGuard]);
+    const res = await request(s).get(path).set(tok(id));
+    expect(res.status).toBe(status);
+    if (status === 403) expect((res.body as { error: { code: string } }).error.code).toBe('FORBIDDEN');
+  });
+  it('anonymous on @Roles → 401, on @Public → 200', async () => {
+    const s = await boot([JwtAuthGuard, RolesGuard]);
+    expect((await request(s).get('/probe/admin')).status).toBe(401);
+    expect((await request(s).get('/probe/open')).status).toBe(200);
   });
 });
