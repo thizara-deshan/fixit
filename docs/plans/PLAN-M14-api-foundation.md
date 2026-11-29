@@ -3808,3 +3808,12 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 - Seeded verification documents have no files on disk; a dev placeholder file per document would make S32 previews work against the real API (M17/M20).
 - Matrix privacy probe (no other user's email/mobile/address in any body, ARCH §9.3) lands with the first endpoints that return personal data (M15/M18).
 - A tiny `pnpm --filter @fixit/api mail:smoke` script to send one message to Mailpit.
+
+## Blockers
+
+### T5 — `docker compose up` fails with a phantom container name
+- **Problem:** `pnpm db:up` (`docker compose up -d --wait`) fails creating `fixit-mailpit-1`: `Conflict. The container name "/fixit-mailpit-1" is already in use by container 8c9475f00ecf…`. But `docker ps -a` lists no containers and `docker inspect 8c9475f00ecf` says "no such object". `docker compose down` does not clear it. Postgres is never started, so the T5 verify steps and every later `pnpm verify` (`db:test:up`) cannot pass. No port conflict (5432/1025/8025 were free). The T5 files (`docker-compose.yml`, `docker/postgres-init.sql`, root `package.json`, `.gitignore`, `.prettierignore`) are written but uncommitted.
+- **Options:**
+  1. Restart the Docker daemon (e.g. `sudo systemctl restart docker`) to clear the stale name reservation, then re-run T5 verify.
+  2. Run `docker system prune` (removes stopped containers/networks) after checking nothing else is needed.
+  3. Check whether another Docker context or a second daemon (rootless vs system) holds that container.
