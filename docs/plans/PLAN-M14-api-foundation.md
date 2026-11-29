@@ -3670,7 +3670,7 @@ for (const ep of Object.values(ENDPOINTS) as EndpointDef[]) {
 **Commit:** `git commit -m "test(api): authorization matrix scaffold (M14-T34)"`
 
 ### T35 — Seed integration test
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/seed.int.test.ts`
 **Context:** AC1 (automated part), AC8 (guard), D-10, D-11.
 **Do / Test:** `test/seed.int.test.ts`
