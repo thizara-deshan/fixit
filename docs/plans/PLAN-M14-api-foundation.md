@@ -3410,7 +3410,7 @@ describe('AuditService.record', () => {
 **Commit:** `git commit -m "feat(api): audit service scaffold (M14-T32)"`
 
 ### T33 — Matrix scaffold: personas, `expectedFor`, world factory
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/matrix.ts`, `apps/api/test/matrix.test.ts`, `apps/api/test/world.ts`
 **Context:** ARCH §9.3 (personas; `expectedFor` rules: public → not 401/403; anon on non-public → 401; role not in access → 403; other owner → 404; owner → 2xx or a rule 4xx; suspended → 401 on every non-public endpoint). Request R1 / review V1 come with M18/M19.
 **Do:**
