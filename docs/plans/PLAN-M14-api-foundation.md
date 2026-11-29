@@ -1298,7 +1298,7 @@ describe('password', () => {
 **Commit:** `git commit -m "feat(api): argon2id password hashing (M14-T14)"`
 
 ### T15 — Seed guard: refuse in production
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/seed-guard.ts`, `apps/api/prisma/seed-guard.test.ts`
 **Context:** ARCH §8.3 last bullet; AC8.
 **Do:** `seed-guard.ts`:
