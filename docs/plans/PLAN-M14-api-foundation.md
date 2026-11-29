@@ -2712,7 +2712,7 @@ describe('RouteAuditService (AC4)', () => {
 **Commit:** `git commit -m "feat(api): boot-time route audit (M14-T26)"`
 
 ### T27 — `MailService` (SMTP → Mailpit, Memory)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/mail/mail.service.ts`, `smtp.mail.ts`, `memory.mail.ts`, `mail.module.ts`
 **Context:** ARCH §7.8 (MailService), §10.2 (Mailpit dev, memory in tests). Templates and `NotificationsService` come with M15+.
 **Do:**
