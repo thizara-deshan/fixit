@@ -2049,7 +2049,7 @@ describe('mapException (ARCH §7.3)', () => {
 **Commit:** `git commit -m "feat(api): exception mapping and global filter (M14-T20)"`
 
 ### T21 — Filter over HTTP: unknown route, forced `ZodError`, request id
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/filters/all-exceptions.http.test.ts`
 **Context:** AC6 (unknown route → 404 `NOT_FOUND` with `requestId`; forced `ZodError` from `respond()` → 500 `INTERNAL` + loud log). A throwaway controller, no route audit, no DB.
 **Do / Test:** `all-exceptions.http.test.ts`
