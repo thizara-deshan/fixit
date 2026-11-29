@@ -3796,3 +3796,13 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 - After T16: "Human: `pnpm db:reset` (Prisma lets humans run it), then `docker compose exec postgres psql -U fixit -d fixit -c 'select id, \"businessName\", \"ratingAvg\", \"reviewCount\", \"startingPrice\" from \"ProviderProfile\" order by id'` — p01 Bell & Sons with LKR 2,500, ratings match the S2 cards in `pnpm dev:mock`."
 - After T30: "Human: `cd apps/api && DATABASE_URL= node dist/main.js` — the error message is readable and names DATABASE_URL."
 - After T36: "Human: `pnpm dev`; `curl -i http://localhost:5173/api/health`; then open http://localhost:5173 at 1440 and 390: home, /discover, DevPanel → sign in as Marcus → /dashboard, all on mocks exactly as before (AC7)."
+
+## Blockers
+
+### T6 — `fileParallelism` is not valid inside a Vitest 3.2.7 project block
+- **Problem:** Step 5's `apps/api/vitest.config.ts` puts `fileParallelism: false` in the `int` project's `test` block. `pnpm --filter @fixit/api typecheck` fails: `vitest.config.ts(34,11): TS2769 … 'fileParallelism' does not exist in type 'ProjectConfig'`. In Vitest 3.2.7 that option is root-level only, so it would apply to the `unit` project too, or be ignored per project. The int tests share one Postgres DB and must run file by file (ARCH §9.2).
+- **Done so far (uncommitted):** package.json and installs, `pnpm-workspace.yaml` allowBuilds, tsconfig, vitest.config.ts as written, `test/setup.ts`, eslint block. Everything else in T6 is fine.
+- **Options:**
+  1. Drop `fileParallelism` from the project and make the `test:int` script `vitest run --project int --no-file-parallelism --passWithNoTests`. The root `pnpm test` (`vitest run`) would then need the int files to be serialized another way (e.g. T30 `globalSetup` plus a single root-level `fileParallelism: false`, which also serializes unit files; slower but correct).
+  2. Set `fileParallelism: false` at the root `test` block (serializes unit and int files). Also helps keep RAM low.
+  3. Use `poolOptions.forks.singleFork: true` in the `int` project.
