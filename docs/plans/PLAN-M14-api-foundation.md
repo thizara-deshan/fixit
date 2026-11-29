@@ -2574,7 +2574,7 @@ describe('auditRoutes', () => {
 **Commit:** `git commit -m "feat(api): route audit rules (M14-T25)"`
 
 ### T26 — `RouteAuditService`: refuse to boot
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/boot/route-audit.service.ts`, `route-audit.service.test.ts`
 **Context:** ARCH §7.1 (`DiscoveryService`); AC4 ("shown with a throwaway test route in a unit test").
 **Do:** `route-audit.service.ts`:
