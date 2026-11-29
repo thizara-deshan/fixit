@@ -3018,7 +3018,7 @@ describe('HealthService', () => {
 **Commit:** `git commit -m "feat(api): health endpoint module (M14-T29)"`
 
 ### T30 — `AppModule`, `configureApp`, `main.ts`, Nest build
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/app.module.ts`, `apps/api/src/app.setup.ts`, `apps/api/src/main.ts`, `apps/api/nest-cli.json`, `apps/api/tsconfig.build.json`, `apps/api/package.json`
 **Context:** ARCH §6.3 guard order (Throttler → JwtAuth → Roles), helmet, JSON 100 kB, `TRUST_PROXY`; §7.1; D-6, D-9; AC3.
 **Do:**
