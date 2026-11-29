@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "customConditions": ["source"]
+  },
+  "include": ["src", "test", "prisma", "vitest.config.ts"]
+}
