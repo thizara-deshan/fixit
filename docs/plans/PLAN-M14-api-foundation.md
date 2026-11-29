@@ -3796,3 +3796,12 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 - After T16: "Human: `pnpm db:reset` (Prisma lets humans run it), then `docker compose exec postgres psql -U fixit -d fixit -c 'select id, \"businessName\", \"ratingAvg\", \"reviewCount\", \"startingPrice\" from \"ProviderProfile\" order by id'` — p01 Bell & Sons with LKR 2,500, ratings match the S2 cards in `pnpm dev:mock`."
 - After T30: "Human: `cd apps/api && DATABASE_URL= node dist/main.js` — the error message is readable and names DATABASE_URL."
 - After T36: "Human: `pnpm dev`; `curl -i http://localhost:5173/api/health`; then open http://localhost:5173 at 1440 and 390: home, /discover, DevPanel → sign in as Marcus → /dashboard, all on mocks exactly as before (AC7)."
+
+## Blockers
+
+### T31 — Integration tests hang: Postgres fsync on this host is pathologically slow
+- **Problem:** `pnpm --filter @fixit/api test:int` never finishes. `prisma migrate deploy` (global setup) and then the first `TRUNCATE` in `beforeAll` sit in Postgres wait event `DataFileImmediateSync` for minutes (test hook times out at 60 s; run was killed after ~8.5 min). Root cause is the host disk, not our code: `dd if=/dev/zero of=/home/rust-cohle/ddtest bs=8k count=200 oflag=dsync` (1.6 MB) did not finish in 2 minutes on `/` (`/dev/sda6`, 92% full), while the same test on tmpfs takes 1 ms. This is also what hung `initdb` in T5 earlier (it recovered on a later retry). T1–T30 are done and green; T31's files are written (`test/global-setup.ts`, `test/db.ts`, `test/app.ts`, `test/health.int.test.ts`, `vitest.config.ts` globalSetup) and lint/typecheck are clean, but the int test cannot be verified.
+- **Options:**
+  1. Fix or relieve the host disk: free space (`/` is 92% full), run `sudo fstrim -v /`, check `dmesg`/SMART for I/O errors. Then retry T31. No plan change needed.
+  2. Make the dev/test Postgres container fast by turning off durability: add `command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off` to the `postgres` service in `docker-compose.yml` (a change to a T5 file; acceptable for dev/test data, never production). Needs your approval because it edits an earlier task's file.
+  3. Put the Postgres data directory on tmpfs (`tmpfs: /var/lib/postgresql/data`) in `docker-compose.yml`. Fast, but dev data is lost on every `docker compose down`/reboot (the seed rebuilds it). Also edits a T5 file.
