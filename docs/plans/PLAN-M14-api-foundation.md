@@ -583,7 +583,7 @@ describe('loadEnv', () => {
 **Commit:** `git commit -m "feat(api): validated env schema (M14-T7)"`
 
 ### T8 — `.env.example` and local env files
-- [ ] done
+- [x] done
 **Files:** `.env.example`; local only (gitignored, not committed): `apps/api/.env`, `apps/web/.env.local`
 **Context:** ARCH §10.3 (every variable, dev values); D-15; CLAUDE.md "never commit `.env`".
 **Do:**
