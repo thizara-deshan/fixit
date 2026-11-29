@@ -2126,7 +2126,7 @@ describe('AllExceptionsFilter over HTTP', () => {
 **Commit:** `git commit -m "test(api): error envelope over HTTP (M14-T21)"`
 
 ### T22 — Decorators `@Public`, `@Roles`, `@CurrentUser`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/decorators/public.ts`, `roles.ts`, `current-user.ts`
 **Context:** ARCH §6.3; `Access` from `@fixit/contracts` (`'public' | 'user' | 'provider' | 'admin'`).
 **Do:**
