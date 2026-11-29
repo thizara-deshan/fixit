@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @fixit/contracts --filter @fixit/web dev",
+    "db:migrate": "pnpm --filter @fixit/api exec prisma migrate dev",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:test:up": "docker compose up -d --wait postgres",

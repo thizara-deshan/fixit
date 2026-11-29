@@ -1023,7 +1023,7 @@ model AuditLog {
 **Commit:** `git commit -m "feat(api): full prisma schema (M14-T9)"`
 
 ### T10 — Init migration with pg_trgm and `request_ref_seq`
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/migrations/<timestamp>_init/migration.sql`, `apps/api/prisma/migrations/migration_lock.toml`, `package.json`
 **Context:** ARCH §7.5, §8.1 raw SQL; D-5. Docker must be up (`pnpm db:up`).
 **Do:**
