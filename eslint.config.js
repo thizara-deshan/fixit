@@ -82,9 +82,21 @@ export default tseslint.config(
       ],
     },
   },
-  // API (from M14): Prisma allowed in infra/mappers/repos
+  // API (M14)
   {
-    files: ['apps/api/src/infra/**/*.ts', 'apps/api/src/modules/**/mappers*.ts', 'apps/api/src/**/*.repo.ts'],
+    files: ['apps/api/**/*.ts'],
+    rules: { '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }] },
+  },
+  // Prisma allowed: infra, module mappers, repos; plus seed scripts and tests (D-12)
+  {
+    files: [
+      'apps/api/src/infra/**/*.ts',
+      'apps/api/src/modules/**/mappers*.ts',
+      'apps/api/src/**/*.repo.ts',
+      'apps/api/prisma/**/*.ts',
+      'apps/api/test/**/*.ts',
+      'apps/api/src/**/*.test.ts',
+    ],
     rules: { 'no-restricted-imports': 'off' },
   },
 );

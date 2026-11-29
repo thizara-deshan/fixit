@@ -1,0 +1,387 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountStatus {
+  active
+  suspended
+}
+
+enum PriceUnit {
+  per_hour
+  per_visit
+  fixed
+}
+
+enum TimeSlot {
+  morning
+  afternoon
+  evening
+}
+
+enum RequestStatus {
+  pending
+  accepted
+  declined
+  cancelled
+  expired
+  completed
+}
+
+enum RequestActor {
+  customer
+  provider
+  admin
+  system
+}
+
+enum VerificationStatus {
+  not_submitted
+  pending_review
+  verified
+  rejected
+}
+
+enum SubmissionStatus {
+  pending_review
+  approved
+  rejected
+}
+
+enum SubmissionTrigger {
+  provider
+  business_name
+  category
+}
+
+enum DocumentType {
+  nic_front
+  nic_back
+  trade_certificate
+  business_registration
+}
+
+enum ReviewVisibility {
+  visible
+  hidden
+}
+
+/// Contracts use kebab-case (spray-can); mapped in src/infra/prisma/enum-map.ts
+enum CategoryIcon {
+  wrench
+  zap
+  spray_can
+  sprout
+  paint_roller
+  hammer
+  drill
+  washing_machine
+}
+
+enum ReverificationReason {
+  business_name
+  category
+}
+
+enum AuthTokenType {
+  confirm_email
+  reset_password
+}
+
+enum AuditAction {
+  verification_approve
+  verification_reject
+  user_suspend
+  user_reactivate
+  review_hide
+  review_restore
+  request_cancel
+  category_create
+  category_update
+  category_reorder
+  district_create
+  district_update
+  town_create
+  town_update
+}
+
+model User {
+  id               String           @id @default(cuid())
+  email            String           @unique /// stored lowercased (contracts Email)
+  fullName         String
+  passwordHash     String?
+  googleSub        String?          @unique
+  isAdmin          Boolean          @default(false)
+  status           AccountStatus    @default(active)
+  emailConfirmedAt DateTime?
+  mobile           String? /// E.164 +947XXXXXXXX
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  provider         ProviderProfile?
+  refreshTokens    RefreshToken[]
+  authTokens       AuthToken[]
+  requests         ServiceRequest[] @relation("CustomerRequests")
+  reviews          Review[]
+  saved            SavedProvider[]
+
+  @@index([status])
+}
+
+model RefreshToken {
+  id           String    @id @default(cuid())
+  userId       String
+  familyId     String
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?
+  userAgent    String?
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+model AuthToken {
+  id        String        @id @default(cuid())
+  userId    String
+  type      AuthTokenType
+  tokenHash String        @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
+
+model ProviderProfile {
+  id                   String                   @id @default(cuid())
+  userId               String                   @unique
+  businessName         String? /// nullable while draft
+  bio                  String?
+  yearsExperience      Int?
+  categoryId           String?
+  baseTownId           String?
+  photoKey             String?
+  onboardingStep       Int                      @default(1)
+  onboardingComplete   Boolean                  @default(false)
+  publishedAt          DateTime?
+  verificationStatus   VerificationStatus       @default(not_submitted)
+  verifiedAt           DateTime?
+  reverificationReason ReverificationReason?
+  paused               Boolean                  @default(false)
+  ratingAvg            Float? /// 1 dp, visible reviews only (BR-27)
+  reviewCount          Int                      @default(0)
+  startingPrice        Int? /// BR-10
+  startingUnit         PriceUnit?
+  searchText           String                   @default("") /// BR-03
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+  user                 User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category             Category?                @relation(fields: [categoryId], references: [id])
+  baseTown             Town?                    @relation("BaseTown", fields: [baseTownId], references: [id])
+  services             Service[]
+  areas                ServiceArea[]
+  requests             ServiceRequest[]
+  reviews              Review[]
+  submissions          VerificationSubmission[]
+  documents            VerificationDocument[]
+  savedBy              SavedProvider[]
+
+  @@index([onboardingComplete, ratingAvg(sort: Desc), reviewCount(sort: Desc)])
+  @@index([categoryId])
+  @@index([startingPrice])
+  @@index([verificationStatus])
+  @@index([baseTownId])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin, map: "provider_search_trgm")
+}
+
+model Category {
+  id        String            @id /// fixture ids: plumbing, electrical, …
+  name      String            @unique
+  blurb     String
+  icon      CategoryIcon
+  order     Int
+  active    Boolean           @default(true)
+  providers ProviderProfile[]
+}
+
+model District {
+  id    String @id
+  name  String @unique
+  order Int
+  towns Town[]
+}
+
+model Town {
+  id         String            @id
+  name       String
+  districtId String
+  order      Int               @default(0)
+  active     Boolean           @default(true)
+  district   District          @relation(fields: [districtId], references: [id])
+  areas      ServiceArea[]
+  baseOf     ProviderProfile[] @relation("BaseTown")
+  requests   ServiceRequest[]
+
+  @@unique([districtId, name])
+}
+
+model Service {
+  id         String          @id @default(cuid())
+  providerId String
+  name       String
+  nameKey    String /// lower(trim(name)) — contracts serviceNameKey()
+  price      Int
+  unit       PriceUnit
+  createdAt  DateTime        @default(now())
+  provider   ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, nameKey])
+}
+
+model ServiceArea {
+  providerId String
+  townId     String
+  isBase     Boolean         @default(false)
+  provider   ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  town       Town            @relation(fields: [townId], references: [id])
+
+  @@id([providerId, townId])
+  @@index([townId])
+}
+
+model ServiceRequest {
+  id             String               @id @default(cuid())
+  ref            String               @unique
+  customerId     String
+  providerId     String
+  serviceId      String? /// informational; the snapshot is authoritative
+  serviceName    String
+  servicePrice   Int
+  serviceUnit    PriceUnit
+  preferredDate  DateTime             @db.Date /// Colombo calendar day
+  slot           TimeSlot
+  townId         String
+  addressLine1   String
+  addressLine2   String?
+  description    String
+  customerMobile String
+  agreedPrice    Int?
+  status         RequestStatus        @default(pending)
+  reason         String?
+  closedBy       RequestActor?
+  expiresAt      DateTime
+  completedAt    DateTime?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  customer       User                 @relation("CustomerRequests", fields: [customerId], references: [id])
+  provider       ProviderProfile      @relation(fields: [providerId], references: [id])
+  town           Town                 @relation(fields: [townId], references: [id])
+  events         RequestStatusEvent[]
+  review         Review?
+
+  @@index([customerId, status])
+  @@index([providerId, status, createdAt(sort: Desc)])
+  @@index([status, expiresAt])
+  @@index([createdAt])
+}
+
+model RequestStatusEvent {
+  id          String         @id @default(cuid())
+  requestId   String
+  status      RequestStatus
+  actor       RequestActor
+  actorUserId String?
+  reason      String?
+  at          DateTime
+  request     ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId, at])
+}
+
+model Review {
+  id             String           @id @default(cuid())
+  requestId      String           @unique /// BR-25
+  providerId     String
+  authorId       String
+  rating         Int
+  text           String
+  visibility     ReviewVisibility @default(visible)
+  hiddenReason   String?
+  hiddenById     String?
+  hiddenAt       DateTime?
+  replyText      String?
+  replyCreatedAt DateTime?
+  replyUpdatedAt DateTime?
+  createdAt      DateTime         @default(now())
+  request        ServiceRequest   @relation(fields: [requestId], references: [id])
+  provider       ProviderProfile  @relation(fields: [providerId], references: [id])
+  author         User             @relation(fields: [authorId], references: [id])
+
+  @@index([providerId, visibility, createdAt(sort: Desc)])
+}
+
+model VerificationSubmission {
+  id              String                 @id @default(cuid())
+  providerId      String
+  attempt         Int
+  trigger         SubmissionTrigger      @default(provider)
+  status          SubmissionStatus       @default(pending_review)
+  submittedAt     DateTime               @default(now())
+  decidedAt       DateTime?
+  decidedById     String?
+  rejectionReason String?
+  provider        ProviderProfile        @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  documents       VerificationDocument[]
+
+  @@unique([providerId, attempt])
+  @@index([status, submittedAt])
+}
+
+model VerificationDocument {
+  id           String                  @id @default(cuid())
+  providerId   String
+  submissionId String? /// null = staged (uploaded, not yet submitted)
+  type         DocumentType
+  storageKey   String /// may be shared by copies across attempts
+  fileName     String
+  mimeType     String
+  sizeBytes    Int
+  createdAt    DateTime                @default(now())
+  provider     ProviderProfile         @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  submission   VerificationSubmission? @relation(fields: [submissionId], references: [id])
+
+  @@index([providerId, submissionId])
+}
+
+model SavedProvider {
+  userId     String
+  providerId String
+  createdAt  DateTime        @default(now())
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider   ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, providerId])
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  adminId    String
+  action     AuditAction
+  targetType String /// user | provider | submission | review | request | category | district | town
+  targetId   String
+  reason     String?
+  data       Json?
+  at         DateTime    @default(now())
+
+  @@index([targetType, targetId, at])
+  @@index([adminId, at])
+}

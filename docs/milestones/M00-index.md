@@ -26,7 +26,7 @@ Gate decisions (2026-11-22):
 | [M12](M12-provider-business.md) | Provider business: services, profile, areas | B | M11 | 1 | Not started |
 | [M13](M13-admin-console.md) | Admin console (Must) | B | M09, M11 | 1½ | Not started |
 | — | **FRONTEND COMPLETE GATE (Must scope, all on MSW)** | | | | |
-| [M14](M14-api-foundation.md) | API foundation | C | M13 | 1½ | Not started |
+| [M14](M14-api-foundation.md) | API foundation | C | M13 | 1½ | Done |
 | [M15](M15-auth-api.md) | Auth API → `auth` real | C | M14 | 1½ | Not started |
 | [M16](M16-catalog-search-api.md) | Catalog & search API → `catalog` real | C | M15 | 1½ | Not started |
 | [M17](M17-provider-listing-api.md) | Provider listing API → `providers` real | C | M16 | 1½ | Not started |

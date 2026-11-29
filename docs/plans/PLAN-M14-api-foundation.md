@@ -80,7 +80,7 @@ Planner's decisions the executor must follow:
 ## Tasks
 
 ### T1 — Contracts: `HealthResponse` and the `health` registry entry
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/src/infra/schemas.ts`, `packages/contracts/src/endpoints.ts`, `packages/contracts/src/endpoints.test.ts`, `packages/contracts/src/index.ts`
 **Context:** ARCH §3.7 (`GET /health`, Pub, `{ok, db}`), §2.7; D-1.
 **Do:**
@@ -132,7 +132,7 @@ export type EndpointId = keyof typeof ENDPOINTS;
 **Commit:** `git commit -m "feat(contracts): health response and registry entry (M14-T1)"`
 
 ### T2 — Contracts: shared `toFieldErrors()`
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/src/common/errors.ts`, `packages/contracts/src/common/errors.test.ts`, `apps/web/src/mocks/lib/errors.ts`
 **Context:** ARCH §7.2 (400 `VALIDATION_FAILED` with SPEC messages); D-13. Existing implementation: `apps/web/src/mocks/lib/errors.ts` `toFieldErrors`.
 **Do:**
@@ -179,7 +179,7 @@ describe('toFieldErrors', () => {
 **Commit:** `git commit -m "refactor(contracts): share toFieldErrors between API and mocks (M14-T2)"`
 
 ### T3 — Contracts: `providerSearchText()` and `serviceNameKey()`
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/src/search/search-text.ts`, `packages/contracts/src/search/search-text.test.ts`, `packages/contracts/src/providers/services.ts`, `packages/contracts/src/providers/services.test.ts`, `packages/contracts/src/index.ts`
 **Context:** BR-03; ARCH §7.6 ("`searchText` = lowercased businessName + ' ' + category.name + ' ' + service names"), §8.1 `Service.nameKey` = `lower(trim(name))`; milestone note "computed by the seed with the contracts functions".
 **Do:**
@@ -240,7 +240,7 @@ describe('serviceNameKey', () => {
 **Commit:** `git commit -m "feat(contracts): provider search text and service name key (M14-T3)"`
 
 ### T4 — Watch builds keep `dist/`; `build:packages` script
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/tsup.config.ts`, `packages/fixtures/tsup.config.ts`, `package.json`
 **Context:** D-16, D19 (Nest consumes `dist/`).
 **Do:**
@@ -263,7 +263,7 @@ export default defineConfig((options) => ({
 **Commit:** `git commit -m "chore: keep package dist during watch builds (M14-T4)"`
 
 ### T5 — Docker: Postgres 16 (3 databases + pg_trgm) and Mailpit
-- [ ] done
+- [x] done
 **Files:** `docker-compose.yml`, `docker/postgres-init.sql`, `package.json`, `.gitignore`, `.prettierignore`
 **Context:** ARCH §1, §9.6 (`db:test:up` in verify), §10.1, §10.2; AC1, AC7.
 **Do:**
@@ -330,7 +330,7 @@ and replace `verify` with `"pnpm format:check && pnpm lint && pnpm typecheck && 
 **Commit:** `git commit -m "chore: docker postgres and mailpit for dev and tests (M14-T5)"`
 
 ### T6 — `apps/api` package scaffold
-- [ ] done
+- [x] done
 **Files:** `apps/api/package.json`, `apps/api/tsconfig.json`, `apps/api/vitest.config.ts`, `apps/api/test/setup.ts`, `pnpm-workspace.yaml`, `eslint.config.js`
 **Context:** ARCH §1 (`apps/api` layout), §9.1 (Vitest + SWC, projects `unit`/`int`), §9.6 lint; D-7, D-12. The `build`, `dev`, `start` scripts and `nest-cli.json` come in T29; the int `globalSetup` in T30.
 **Do:**
@@ -442,7 +442,7 @@ import 'reflect-metadata';
 **Commit:** `git commit -m "chore(api): scaffold the NestJS package (M14-T6)"`
 
 ### T7 — Env schema with readable boot errors
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/config/env.schema.ts`, `apps/api/src/config/env.schema.test.ts`, `apps/api/src/config/config.module.ts`, `apps/api/test/env.ts`
 **Context:** ARCH §7.10, §10.3; AC3; D-6.
 **Do:**
@@ -583,7 +583,7 @@ describe('loadEnv', () => {
 **Commit:** `git commit -m "feat(api): validated env schema (M14-T7)"`
 
 ### T8 — `.env.example` and local env files
-- [ ] done
+- [x] done
 **Files:** `.env.example`; local only (gitignored, not committed): `apps/api/.env`, `apps/web/.env.local`
 **Context:** ARCH §10.3 (every variable, dev values); D-15; CLAUDE.md "never commit `.env`".
 **Do:**
@@ -623,7 +623,7 @@ VITE_GOOGLE_ENABLED=false
 **Commit:** `git commit -m "chore: api section in .env.example (M14-T8)"`
 
 ### T9 — Prisma schema (whole model)
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/schema.prisma`, `apps/api/package.json`
 **Context:** ARCH §8.1, §8.2; milestone note "schema is written in full now"; D-5, D-7.
 **Do:**
@@ -1023,7 +1023,7 @@ model AuditLog {
 **Commit:** `git commit -m "feat(api): full prisma schema (M14-T9)"`
 
 ### T10 — Init migration with pg_trgm and `request_ref_seq`
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/migrations/<timestamp>_init/migration.sql`, `apps/api/prisma/migrations/migration_lock.toml`, `package.json`
 **Context:** ARCH §7.5, §8.1 raw SQL; D-5. Docker must be up (`pnpm db:up`).
 **Do:**
@@ -1050,7 +1050,7 @@ CREATE SEQUENCE "request_ref_seq" START 2062;
 **Commit:** `git commit -m "feat(api): init migration with trigram index and ref sequence (M14-T10)"`
 
 ### T11 — Prisma ↔ contracts enum check
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/prisma/enum-map.ts`, `apps/api/src/infra/prisma/enums.test.ts`
 **Context:** ARCH §2.2 last line ("each Prisma enum's values equal the contracts enum's `.options`"); milestone scope bullet 2.
 **Do:** `apps/api/src/infra/prisma/enum-map.ts`:
@@ -1138,7 +1138,7 @@ describe('Prisma enums = contracts enums (ARCH §2.2)', () => {
 **Commit:** `git commit -m "test(api): prisma enums match contracts enums (M14-T11)"`
 
 ### T12 — `PrismaService`, `truncateAll`, Prisma error code helper
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/prisma/prisma.service.ts`, `prisma.module.ts`, `truncate.ts`, `errors.ts`
 **Context:** ARCH §1 infra, §7.3 (P2002/P2025), §9.2 (truncate + reset `request_ref_seq`).
 **Do:**
@@ -1200,7 +1200,7 @@ export function prismaErrorCode(e: unknown): string | null {
 **Commit:** `git commit -m "feat(api): prisma service and truncate helper (M14-T12)"`
 
 ### T13 — Clock (System / Fake)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/clock/clock.ts`, `clock.test.ts`, `clock.module.ts`
 **Context:** ARCH §7.4 last bullet; CLAUDE.md "Never call `new Date()` inside API services".
 **Do:**
@@ -1267,7 +1267,7 @@ describe('FakeClock', () => {
 **Commit:** `git commit -m "feat(api): injectable clock (M14-T13)"`
 
 ### T14 — Password hashing (argon2id)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/crypto/password.ts`, `password.test.ts`
 **Context:** ARCH §6.1 (argon2id `m=19456, t=2, p=1`); D-8. Needed by the seed (T16); M15 login reuses it.
 **Do:** `password.ts` (no Nest imports):
@@ -1298,7 +1298,7 @@ describe('password', () => {
 **Commit:** `git commit -m "feat(api): argon2id password hashing (M14-T14)"`
 
 ### T15 — Seed guard: refuse in production
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/seed-guard.ts`, `apps/api/prisma/seed-guard.test.ts`
 **Context:** ARCH §8.3 last bullet; AC8.
 **Do:** `seed-guard.ts`:
@@ -1332,7 +1332,7 @@ describe('assertSeedAllowed', () => {
 **Commit:** `git commit -m "feat(api): seed refuses to run in production (M14-T15)"`
 
 ### T16 — Dev seed from `@fixit/fixtures` + `db:seed` / `db:reset`
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/seed-world.ts`, `apps/api/prisma/seed.ts`, `apps/api/package.json`, `package.json`
 **Context:** ARCH §7.5 (setval above the highest fixture ref), §8.3; milestone note (aggregates computed with contracts functions); D-10, D-11. Fixture shapes: `packages/fixtures/src/types.ts` (`World`, `Fx*`), `RequestRecord` in `packages/contracts/src/requests/record.ts`.
 **Do:**
@@ -1630,7 +1630,7 @@ main().catch((e: unknown) => {
 **Commit:** `git commit -m "feat(api): dev seed from fixtures (M14-T16)"`
 
 ### T17 — `AppError` and the error envelope
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/errors/app-error.ts`, `app-error.test.ts`
 **Context:** ARCH §2.4 (`ErrorEnvelope`, `ErrorCode`, `RuleCode`), §7.3 factories.
 **Do:** `app-error.ts`:
@@ -1729,7 +1729,7 @@ describe('AppError', () => {
 **Commit:** `git commit -m "feat(api): AppError and error envelope (M14-T17)"`
 
 ### T18 — `respond()`, `ZodValidationPipe`, `@ZBody/@ZQuery/@ZParams`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/http/respond.ts`, `apps/api/src/common/pipes/zod-validation.pipe.ts`, `apps/api/src/common/pipes/zod-validation.pipe.test.ts`, `apps/api/src/common/decorators/zod.ts`
 **Context:** ARCH §7.2; D-13 (`toFieldErrors` from contracts).
 **Do:**
@@ -1816,7 +1816,7 @@ describe('respond', () => {
 **Commit:** `git commit -m "feat(api): zod pipes and respond() (M14-T18)"`
 
 ### T19 — `x-request-id` middleware and `AppRequest`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/auth/auth-user.ts`, `apps/api/src/common/http/app-request.ts`, `apps/api/src/common/http/request-id.middleware.ts`, `request-id.middleware.test.ts`
 **Context:** ARCH §6.3 (`AuthUser`), §7.3 last paragraph ("reused from the proxy header if present").
 **Do:**
@@ -1893,7 +1893,7 @@ describe('requestIdMiddleware', () => {
 **Commit:** `git commit -m "feat(api): request id middleware (M14-T19)"`
 
 ### T20 — Exception mapping and `AllExceptionsFilter`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/filters/map-exception.ts`, `map-exception.test.ts`, `all-exceptions.filter.ts`
 **Context:** ARCH §7.3 mapping list; AC6.
 **Do:**
@@ -2049,7 +2049,7 @@ describe('mapException (ARCH §7.3)', () => {
 **Commit:** `git commit -m "feat(api): exception mapping and global filter (M14-T20)"`
 
 ### T21 — Filter over HTTP: unknown route, forced `ZodError`, request id
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/filters/all-exceptions.http.test.ts`
 **Context:** AC6 (unknown route → 404 `NOT_FOUND` with `requestId`; forced `ZodError` from `respond()` → 500 `INTERNAL` + loud log). A throwaway controller, no route audit, no DB.
 **Do / Test:** `all-exceptions.http.test.ts`
@@ -2126,7 +2126,7 @@ describe('AllExceptionsFilter over HTTP', () => {
 **Commit:** `git commit -m "test(api): error envelope over HTTP (M14-T21)"`
 
 ### T22 — Decorators `@Public`, `@Roles`, `@CurrentUser`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/decorators/public.ts`, `roles.ts`, `current-user.ts`
 **Context:** ARCH §6.3; `Access` from `@fixit/contracts` (`'public' | 'user' | 'provider' | 'admin'`).
 **Do:**
@@ -2167,7 +2167,7 @@ export const CurrentUser = createParamDecorator((_data: unknown, ctx: ExecutionC
 **Commit:** `git commit -m "feat(api): public, roles and current-user decorators (M14-T22)"`
 
 ### T23 — `JwtAuthGuard`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/guards/jwt-auth.guard.ts`, `apps/api/src/common/guards/guards.test.ts`, `apps/api/test/tokens.ts`
 **Context:** ARCH §6.2 (HS256, claims), §6.3 (PK lookup per request; missing → 401; suspended → 401 `ACCOUNT_SUSPENDED`), D5, D-8.
 **Do:**
@@ -2382,7 +2382,7 @@ describe('JwtAuthGuard', () => {
 **Commit:** `git commit -m "feat(api): jwt auth guard (M14-T23)"`
 
 ### T24 — `RolesGuard`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/guards/roles.guard.ts`, `apps/api/src/common/guards/guards.test.ts`
 **Context:** ARCH §6.3 (`user` = has `customer` (non-admin); `provider` = has `provider`; `admin`; failure → 403 `FORBIDDEN`), §3 ("Admin calling U/P routes → 403").
 **Do:** `roles.guard.ts`:
@@ -2446,7 +2446,7 @@ describe('RolesGuard (after JwtAuthGuard)', () => {
 **Commit:** `git commit -m "feat(api): roles guard (M14-T24)"`
 
 ### T25 — `auditRoutes()` (pure route ↔ registry check)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/boot/audit-routes.ts`, `audit-routes.test.ts`
 **Context:** ARCH §7.1 last paragraph; AC4; D-3.
 **Do:** `audit-routes.ts`:
@@ -2574,7 +2574,7 @@ describe('auditRoutes', () => {
 **Commit:** `git commit -m "feat(api): route audit rules (M14-T25)"`
 
 ### T26 — `RouteAuditService`: refuse to boot
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/boot/route-audit.service.ts`, `route-audit.service.test.ts`
 **Context:** ARCH §7.1 (`DiscoveryService`); AC4 ("shown with a throwaway test route in a unit test").
 **Do:** `route-audit.service.ts`:
@@ -2712,7 +2712,7 @@ describe('RouteAuditService (AC4)', () => {
 **Commit:** `git commit -m "feat(api): boot-time route audit (M14-T26)"`
 
 ### T27 — `MailService` (SMTP → Mailpit, Memory)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/mail/mail.service.ts`, `smtp.mail.ts`, `memory.mail.ts`, `mail.module.ts`
 **Context:** ARCH §7.8 (MailService), §10.2 (Mailpit dev, memory in tests). Templates and `NotificationsService` come with M15+.
 **Do:**
@@ -2799,7 +2799,7 @@ export class MailModule {}
 **Commit:** `git commit -m "feat(api): smtp and memory mail adapters (M14-T27)"`
 
 ### T28 — `StorageService` (local)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/storage/storage.service.ts`, `local.storage.ts`, `local.storage.test.ts`, `storage.module.ts`
 **Context:** ARCH §7.8 (`put/get/delete`, keys `photos/{providerId}/{uuid}.{ext}`, `documents/…`); D-14.
 **Do:**
@@ -2944,7 +2944,7 @@ describe('LocalStorageService', () => {
 **Commit:** `git commit -m "feat(api): local storage adapter (M14-T28)"`
 
 ### T29 — Health service, controller, module
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/modules/health/health.service.ts`, `health.service.test.ts`, `health.controller.ts`, `health.module.ts`
 **Context:** ARCH §3.7; D-1.
 **Do:**
@@ -3018,7 +3018,7 @@ describe('HealthService', () => {
 **Commit:** `git commit -m "feat(api): health endpoint module (M14-T29)"`
 
 ### T30 — `AppModule`, `configureApp`, `main.ts`, Nest build
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/app.module.ts`, `apps/api/src/app.setup.ts`, `apps/api/src/main.ts`, `apps/api/nest-cli.json`, `apps/api/tsconfig.build.json`, `apps/api/package.json`
 **Context:** ARCH §6.3 guard order (Throttler → JwtAuth → Roles), helmet, JSON 100 kB, `TRUST_PROXY`; §7.1; D-6, D-9; AC3.
 **Do:**
@@ -3154,7 +3154,7 @@ bootstrap().catch((e: unknown) => {
 **Commit:** `git commit -m "feat(api): app module, bootstrap and build (M14-T30)"`
 
 ### T31 — Integration harness + health integration test
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/global-setup.ts`, `apps/api/test/db.ts`, `apps/api/test/app.ts`, `apps/api/test/health.int.test.ts`, `apps/api/vitest.config.ts`
 **Context:** ARCH §9.2; AC2 (x-request-id), AC5 (harness wiring), AC6 (404 envelope); D-4.
 **Do:**
@@ -3318,7 +3318,7 @@ describe('error envelope (AC6)', () => {
 **Commit:** `git commit -m "test(api): integration harness and health test (M14-T31)"`
 
 ### T32 — `AuditService` scaffold
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/audit/audit.service.ts`, `audit.module.ts`, `apps/api/src/app.module.ts`, `apps/api/test/audit.int.test.ts`
 **Context:** ARCH §7.9 (`record(tx, { adminId, action, targetType, targetId, reason?, data? })` inside the admin mutation's transaction); CLAUDE.md "Admin mutations write `AuditLog` in the same transaction".
 **Do:**
@@ -3410,7 +3410,7 @@ describe('AuditService.record', () => {
 **Commit:** `git commit -m "feat(api): audit service scaffold (M14-T32)"`
 
 ### T33 — Matrix scaffold: personas, `expectedFor`, world factory
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/matrix.ts`, `apps/api/test/matrix.test.ts`, `apps/api/test/world.ts`
 **Context:** ARCH §9.3 (personas; `expectedFor` rules: public → not 401/403; anon on non-public → 401; role not in access → 403; other owner → 404; owner → 2xx or a rule 4xx; suspended → 401 on every non-public endpoint). Request R1 / review V1 come with M18/M19.
 **Do:**
@@ -3569,7 +3569,7 @@ describe('expectedFor (ARCH §9.3)', () => {
 **Commit:** `git commit -m "test(api): authorization matrix personas and expectations (M14-T33)"`
 
 ### T34 — Authorization matrix test + `matrix-fixtures.ts` guard
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/matrix-fixtures.ts`, `apps/api/test/authz-matrix.int.test.ts`
 **Context:** ARCH §9.3; CLAUDE.md backend rule (matrix row per endpoint); AC5; D-2.
 **Do:**
@@ -3670,7 +3670,7 @@ for (const ep of Object.values(ENDPOINTS) as EndpointDef[]) {
 **Commit:** `git commit -m "test(api): authorization matrix scaffold (M14-T34)"`
 
 ### T35 — Seed integration test
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/seed.int.test.ts`
 **Context:** AC1 (automated part), AC8 (guard), D-10, D-11.
 **Do / Test:** `test/seed.int.test.ts`
@@ -3756,7 +3756,7 @@ describe('seedWorld (AC1)', () => {
 **Commit:** `git commit -m "test(api): seed loads the fixture world (M14-T35)"`
 
 ### T36 — `pnpm dev` runs Docker, watches, API and web
-- [ ] done
+- [x] done
 **Files:** `package.json`
 **Context:** ARCH §10.1 `pnpm dev`; AC2.
 **Do:** Root `package.json` → replace `dev` with:
@@ -3774,7 +3774,7 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 **Commit:** `git commit -m "chore: pnpm dev runs docker, package watch, api and web (M14-T36)"`
 
 ### T37 — M14 acceptance checks
-- [ ] done
+- [x] done
 **Files:** `docs/plans/PLAN-M14-api-foundation.md` (tick boxes), `docs/milestones/M00-index.md` (M14 status → `Done`)
 **Do:** Run each check; record pass/fail in your final report. Anything that fails → **STOP** with a blocker naming the criterion.
 1. **AC1** — `pnpm db:reset` (if Prisma refuses because an AI agent runs it, mark "human check" and instead run `pnpm db:seed`). Then:
@@ -3796,15 +3796,3 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 - After T16: "Human: `pnpm db:reset` (Prisma lets humans run it), then `docker compose exec postgres psql -U fixit -d fixit -c 'select id, \"businessName\", \"ratingAvg\", \"reviewCount\", \"startingPrice\" from \"ProviderProfile\" order by id'` — p01 Bell & Sons with LKR 2,500, ratings match the S2 cards in `pnpm dev:mock`."
 - After T30: "Human: `cd apps/api && DATABASE_URL= node dist/main.js` — the error message is readable and names DATABASE_URL."
 - After T36: "Human: `pnpm dev`; `curl -i http://localhost:5173/api/health`; then open http://localhost:5173 at 1440 and 390: home, /discover, DevPanel → sign in as Marcus → /dashboard, all on mocks exactly as before (AC7)."
-
-## Blockers
-(executor writes here; leave empty)
-
-## Nice-to-haves (not tasks)
-- `nest start --watch` doesn't restart when `packages/contracts/dist` changes; a contracts edit needs an API restart during `pnpm dev`.
-- Express-level errors (malformed JSON body, body over 100 kB) are answered by Express before the Nest filter and may not use the envelope; M15 (first JSON bodies) should verify and add an Express error handler if so.
-- `/health` could return 503 when `db:false` for the M22 load balancer.
-- The MSW discover handler could call `providerSearchText()` instead of building its haystack inline.
-- Seeded verification documents have no files on disk; a dev placeholder file per document would make S32 previews work against the real API (M17/M20).
-- Matrix privacy probe (no other user's email/mobile/address in any body, ARCH §9.3) lands with the first endpoints that return personal data (M15/M18).
-- A tiny `pnpm --filter @fixit/api mail:smoke` script to send one message to Mailpit.
