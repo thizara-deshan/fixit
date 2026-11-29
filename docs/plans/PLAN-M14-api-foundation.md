@@ -2446,7 +2446,7 @@ describe('RolesGuard (after JwtAuthGuard)', () => {
 **Commit:** `git commit -m "feat(api): roles guard (M14-T24)"`
 
 ### T25 — `auditRoutes()` (pure route ↔ registry check)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/boot/audit-routes.ts`, `audit-routes.test.ts`
 **Context:** ARCH §7.1 last paragraph; AC4; D-3.
 **Do:** `audit-routes.ts`:
