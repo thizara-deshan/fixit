@@ -1729,7 +1729,7 @@ describe('AppError', () => {
 **Commit:** `git commit -m "feat(api): AppError and error envelope (M14-T17)"`
 
 ### T18 — `respond()`, `ZodValidationPipe`, `@ZBody/@ZQuery/@ZParams`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/http/respond.ts`, `apps/api/src/common/pipes/zod-validation.pipe.ts`, `apps/api/src/common/pipes/zod-validation.pipe.test.ts`, `apps/api/src/common/decorators/zod.ts`
 **Context:** ARCH §7.2; D-13 (`toFieldErrors` from contracts).
 **Do:**
