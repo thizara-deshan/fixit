@@ -3569,7 +3569,7 @@ describe('expectedFor (ARCH §9.3)', () => {
 **Commit:** `git commit -m "test(api): authorization matrix personas and expectations (M14-T33)"`
 
 ### T34 — Authorization matrix test + `matrix-fixtures.ts` guard
-- [ ] done
+- [x] done
 **Files:** `apps/api/test/matrix-fixtures.ts`, `apps/api/test/authz-matrix.int.test.ts`
 **Context:** ARCH §9.3; CLAUDE.md backend rule (matrix row per endpoint); AC5; D-2.
 **Do:**
