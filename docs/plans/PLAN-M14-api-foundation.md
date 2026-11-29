@@ -2167,7 +2167,7 @@ export const CurrentUser = createParamDecorator((_data: unknown, ctx: ExecutionC
 **Commit:** `git commit -m "feat(api): public, roles and current-user decorators (M14-T22)"`
 
 ### T23 — `JwtAuthGuard`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/guards/jwt-auth.guard.ts`, `apps/api/src/common/guards/guards.test.ts`, `apps/api/test/tokens.ts`
 **Context:** ARCH §6.2 (HS256, claims), §6.3 (PK lookup per request; missing → 401; suspended → 401 `ACCOUNT_SUSPENDED`), D5, D-8.
 **Do:**
