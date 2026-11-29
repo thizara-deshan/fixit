@@ -1816,7 +1816,7 @@ describe('respond', () => {
 **Commit:** `git commit -m "feat(api): zod pipes and respond() (M14-T18)"`
 
 ### T19 — `x-request-id` middleware and `AppRequest`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/auth/auth-user.ts`, `apps/api/src/common/http/app-request.ts`, `apps/api/src/common/http/request-id.middleware.ts`, `request-id.middleware.test.ts`
 **Context:** ARCH §6.3 (`AuthUser`), §7.3 last paragraph ("reused from the proxy header if present").
 **Do:**
