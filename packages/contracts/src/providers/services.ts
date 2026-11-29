@@ -65,3 +65,5 @@ export const Step3Form = z.object({ services: servicesArray(ServiceForm) });
 export type Step3FormInput = z.input<typeof Step3Form>;
 /** Shape every form that hosts `ServicesRepeater` / `ServiceRowFields` uses (D-13). */
 export type ServicesFormValues = Step3FormInput;
+/** Case-insensitive uniqueness key for a provider's service names (ARCH §8.1 `Service.nameKey`). */
+export const serviceNameKey = (name: string): string => name.trim().toLowerCase();

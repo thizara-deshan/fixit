@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OnboardingStep3Body, ServiceForm, Step3Form } from './services';
+import { OnboardingStep3Body, ServiceForm, Step3Form, serviceNameKey } from './services';
 
 const paths = (r: { error?: { issues: { path: PropertyKey[]; message: string }[] } }) =>
   (r.error?.issues ?? []).map((i) => `${i.path.join('.')}: ${i.message}`);
@@ -35,5 +35,12 @@ describe('service schemas', () => {
     expect(
       paths(OnboardingStep3Body.safeParse({ services: [row('Leak repair'), row('leak REPAIR ')] })),
     ).toEqual(['services.1.name: You already have a service with this name.']);
+  });
+});
+
+describe('serviceNameKey', () => {
+  it('trims and lowercases', () => {
+    expect(serviceNameKey('  Leak Repair ')).toBe('leak repair');
+    expect(serviceNameKey('LEAK repair')).toBe(serviceNameKey('leak Repair'));
   });
 });

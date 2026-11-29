@@ -179,7 +179,7 @@ describe('toFieldErrors', () => {
 **Commit:** `git commit -m "refactor(contracts): share toFieldErrors between API and mocks (M14-T2)"`
 
 ### T3 — Contracts: `providerSearchText()` and `serviceNameKey()`
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/src/search/search-text.ts`, `packages/contracts/src/search/search-text.test.ts`, `packages/contracts/src/providers/services.ts`, `packages/contracts/src/providers/services.test.ts`, `packages/contracts/src/index.ts`
 **Context:** BR-03; ARCH §7.6 ("`searchText` = lowercased businessName + ' ' + category.name + ' ' + service names"), §8.1 `Service.nameKey` = `lower(trim(name))`; milestone note "computed by the seed with the contracts functions".
 **Do:**
