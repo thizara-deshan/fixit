@@ -623,7 +623,7 @@ VITE_GOOGLE_ENABLED=false
 **Commit:** `git commit -m "chore: api section in .env.example (M14-T8)"`
 
 ### T9 — Prisma schema (whole model)
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/schema.prisma`, `apps/api/package.json`
 **Context:** ARCH §8.1, §8.2; milestone note "schema is written in full now"; D-5, D-7.
 **Do:**

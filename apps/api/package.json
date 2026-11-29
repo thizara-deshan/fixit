@@ -9,7 +9,8 @@
     "test:int": "vitest run --project int --passWithNoTests",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "prisma:generate": "prisma generate"
+    "prisma:generate": "prisma generate",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@fixit/contracts": "workspace:*",
