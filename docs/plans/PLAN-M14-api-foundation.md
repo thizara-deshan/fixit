@@ -3798,22 +3798,10 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 - After T36: "Human: `pnpm dev`; `curl -i http://localhost:5173/api/health`; then open http://localhost:5173 at 1440 and 390: home, /discover, DevPanel → sign in as Marcus → /dashboard, all on mocks exactly as before (AC7)."
 
 ## Blockers
-(executor writes here; leave empty)
 
-## Nice-to-haves (not tasks)
-- `nest start --watch` doesn't restart when `packages/contracts/dist` changes; a contracts edit needs an API restart during `pnpm dev`.
-- Express-level errors (malformed JSON body, body over 100 kB) are answered by Express before the Nest filter and may not use the envelope; M15 (first JSON bodies) should verify and add an Express error handler if so.
-- `/health` could return 503 when `db:false` for the M22 load balancer.
-- The MSW discover handler could call `providerSearchText()` instead of building its haystack inline.
-- Seeded verification documents have no files on disk; a dev placeholder file per document would make S32 previews work against the real API (M17/M20).
-- Matrix privacy probe (no other user's email/mobile/address in any body, ARCH §9.3) lands with the first endpoints that return personal data (M15/M18).
-- A tiny `pnpm --filter @fixit/api mail:smoke` script to send one message to Mailpit.
-
-## Blockers
-
-### T5 — `docker compose up` fails with a phantom container name
-- **Problem:** `pnpm db:up` (`docker compose up -d --wait`) fails creating `fixit-mailpit-1`: `Conflict. The container name "/fixit-mailpit-1" is already in use by container 8c9475f00ecf…`. But `docker ps -a` lists no containers and `docker inspect 8c9475f00ecf` says "no such object". `docker compose down` does not clear it. Postgres is never started, so the T5 verify steps and every later `pnpm verify` (`db:test:up`) cannot pass. No port conflict (5432/1025/8025 were free). The T5 files (`docker-compose.yml`, `docker/postgres-init.sql`, root `package.json`, `.gitignore`, `.prettierignore`) are written but uncommitted.
+### T5 — Postgres container never becomes healthy (`initdb` hangs)
+- **Problem:** After the Docker restart the phantom-container conflict is gone and Mailpit starts healthy (port 8025 answers 200). But `postgres:16` hangs forever inside `initdb` right after the log line `performing post-bootstrap initialization ... ok` (the next step, `syncing data to disk`, never prints). The `initdb` process sits at 0% CPU for 5+ minutes; the healthcheck stays `unhealthy` and `docker compose up --wait` fails. Reproduced twice, the second time on a freshly recreated `pgdata` volume (`docker compose down -v`). Host: Linux 7.3.4-arch1, `/` is 89% full (4.5G free). The T5 files are written but uncommitted.
 - **Options:**
-  1. Restart the Docker daemon (e.g. `sudo systemctl restart docker`) to clear the stale name reservation, then re-run T5 verify.
-  2. Run `docker system prune` (removes stopped containers/networks) after checking nothing else is needed.
-  3. Check whether another Docker context or a second daemon (rootless vs system) holds that container.
+  1. Check the host disk/filesystem for slow or stuck `fsync` (`dmesg`, `iostat`), and free disk space. Then retry.
+  2. Try a different Docker storage driver or data root, or restart again after freeing space.
+  3. Run Postgres outside Docker (system Postgres 16 with pg_trgm on 5432), which needs a plan decision because `db:up` is defined as Docker.
