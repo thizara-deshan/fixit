@@ -2799,7 +2799,7 @@ export class MailModule {}
 **Commit:** `git commit -m "feat(api): smtp and memory mail adapters (M14-T27)"`
 
 ### T28 — `StorageService` (local)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/storage/storage.service.ts`, `local.storage.ts`, `local.storage.test.ts`, `storage.module.ts`
 **Context:** ARCH §7.8 (`put/get/delete`, keys `photos/{providerId}/{uuid}.{ext}`, `documents/…`); D-14.
 **Do:**
