@@ -20,7 +20,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "pnpm -r --if-present build",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm db:test:up && pnpm test && pnpm build"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm db:test:up && pnpm test && pnpm build",
+    "db:seed": "pnpm build:packages && pnpm --filter @fixit/api exec prisma db seed",
+    "db:reset": "pnpm build:packages && pnpm --filter @fixit/api exec prisma migrate reset --force"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

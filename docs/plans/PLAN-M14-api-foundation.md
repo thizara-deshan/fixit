@@ -1332,7 +1332,7 @@ describe('assertSeedAllowed', () => {
 **Commit:** `git commit -m "feat(api): seed refuses to run in production (M14-T15)"`
 
 ### T16 — Dev seed from `@fixit/fixtures` + `db:seed` / `db:reset`
-- [ ] done
+- [x] done
 **Files:** `apps/api/prisma/seed-world.ts`, `apps/api/prisma/seed.ts`, `apps/api/package.json`, `package.json`
 **Context:** ARCH §7.5 (setval above the highest fixture ref), §8.3; milestone note (aggregates computed with contracts functions); D-10, D-11. Fixture shapes: `packages/fixtures/src/types.ts` (`World`, `Fx*`), `RequestRecord` in `packages/contracts/src/requests/record.ts`.
 **Do:**
