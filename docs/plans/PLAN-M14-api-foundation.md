@@ -80,7 +80,7 @@ Planner's decisions the executor must follow:
 ## Tasks
 
 ### T1 — Contracts: `HealthResponse` and the `health` registry entry
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/src/infra/schemas.ts`, `packages/contracts/src/endpoints.ts`, `packages/contracts/src/endpoints.test.ts`, `packages/contracts/src/index.ts`
 **Context:** ARCH §3.7 (`GET /health`, Pub, `{ok, db}`), §2.7; D-1.
 **Do:**

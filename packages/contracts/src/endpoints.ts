@@ -37,6 +37,7 @@ import {
   PublicReviewPage,
 } from './catalog/schemas';
 import { PageQuery } from './common/pagination';
+import { HealthResponse } from './infra/schemas';
 import { UpdateBusinessBody, UpdateBusinessResult } from './providers/business';
 import { AreasBody } from './providers/onboarding';
 import { DocumentMeta, OwnProvider, PhotoResult, VerificationState } from './providers/own';
@@ -52,7 +53,7 @@ export type Access = 'public' | 'user' | 'provider' | 'admin';
 // user = signed-in non-admin (every user is a customer); provider = user with a published listing
 export type OwnerRule =
   'none' | 'self' | 'request_customer' | 'request_provider' | 'resource_provider' | 'provider_or_admin';
-export type Domain = 'auth' | 'catalog' | 'providers' | 'requests' | 'reviews' | 'admin';
+export type Domain = 'auth' | 'catalog' | 'providers' | 'requests' | 'reviews' | 'admin' | 'infra'; // infra = not a mock domain (D-1)
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export interface EndpointDef {
@@ -700,6 +701,16 @@ export const ENDPOINTS = {
     owner: 'none',
     response: ModerationRow,
     refs: ['F-33', 'S37', 'A33', 'BR-29'],
+  },
+  health: {
+    id: 'health',
+    domain: 'infra',
+    method: 'GET',
+    path: '/health',
+    access: ['public'],
+    owner: 'none',
+    response: HealthResponse,
+    refs: ['§3.7', 'deploy'],
   },
 } as const satisfies Record<string, EndpointDef>;
 export type EndpointId = keyof typeof ENDPOINTS;

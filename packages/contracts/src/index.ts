@@ -33,3 +33,4 @@ export * from './providers/business';
 export * from './admin/schemas';
 export * from './admin/search';
 export * from './admin/suspension';
+export * from './infra/schemas';

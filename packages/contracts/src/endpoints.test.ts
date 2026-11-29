@@ -185,4 +185,14 @@ describe('ENDPOINTS', () => {
     );
     for (const d of admin) expect(d.access).toEqual(['admin']);
   });
+  it('M14 infra row matches ARCHITECTURE §3.7', () => {
+    expect(ENDPOINTS.health).toMatchObject({
+      method: 'GET',
+      path: '/health',
+      access: ['public'],
+      owner: 'none',
+      domain: 'infra',
+    });
+    expect(ENDPOINTS.health.response.parse({ ok: true, db: false })).toEqual({ ok: true, db: false });
+  });
 });
