@@ -1050,7 +1050,7 @@ CREATE SEQUENCE "request_ref_seq" START 2062;
 **Commit:** `git commit -m "feat(api): init migration with trigram index and ref sequence (M14-T10)"`
 
 ### T11 — Prisma ↔ contracts enum check
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/prisma/enum-map.ts`, `apps/api/src/infra/prisma/enums.test.ts`
 **Context:** ARCH §2.2 last line ("each Prisma enum's values equal the contracts enum's `.options`"); milestone scope bullet 2.
 **Do:** `apps/api/src/infra/prisma/enum-map.ts`:
