@@ -1630,7 +1630,7 @@ main().catch((e: unknown) => {
 **Commit:** `git commit -m "feat(api): dev seed from fixtures (M14-T16)"`
 
 ### T17 — `AppError` and the error envelope
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/errors/app-error.ts`, `app-error.test.ts`
 **Context:** ARCH §2.4 (`ErrorEnvelope`, `ErrorCode`, `RuleCode`), §7.3 factories.
 **Do:** `app-error.ts`:
