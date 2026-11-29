@@ -7,6 +7,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { AppConfigModule } from './config/config.module';
 import type { Env } from './config/env.schema';
+import { AuditModule } from './infra/audit/audit.module';
 import { ClockModule } from './infra/clock/clock.module';
 import { MailModule } from './infra/mail/mail.module';
 import { PrismaModule } from './infra/prisma/prisma.module';
@@ -26,6 +27,7 @@ export class AppModule {
         ClockModule,
         MailModule,
         StorageModule,
+        AuditModule,
         HealthModule,
       ],
       providers: [

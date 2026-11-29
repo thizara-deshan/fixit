@@ -3318,7 +3318,7 @@ describe('error envelope (AC6)', () => {
 **Commit:** `git commit -m "test(api): integration harness and health test (M14-T31)"`
 
 ### T32 — `AuditService` scaffold
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/audit/audit.service.ts`, `audit.module.ts`, `apps/api/src/app.module.ts`, `apps/api/test/audit.int.test.ts`
 **Context:** ARCH §7.9 (`record(tx, { adminId, action, targetType, targetId, reason?, data? })` inside the admin mutation's transaction); CLAUDE.md "Admin mutations write `AuditLog` in the same transaction".
 **Do:**
