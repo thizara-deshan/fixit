@@ -1893,7 +1893,7 @@ describe('requestIdMiddleware', () => {
 **Commit:** `git commit -m "feat(api): request id middleware (M14-T19)"`
 
 ### T20 — Exception mapping and `AllExceptionsFilter`
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/common/filters/map-exception.ts`, `map-exception.test.ts`, `all-exceptions.filter.ts`
 **Context:** ARCH §7.3 mapping list; AC6.
 **Do:**
