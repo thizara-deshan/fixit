@@ -3756,7 +3756,7 @@ describe('seedWorld (AC1)', () => {
 **Commit:** `git commit -m "test(api): seed loads the fixture world (M14-T35)"`
 
 ### T36 — `pnpm dev` runs Docker, watches, API and web
-- [ ] done
+- [x] done
 **Files:** `package.json`
 **Context:** ARCH §10.1 `pnpm dev`; AC2.
 **Do:** Root `package.json` → replace `dev` with:

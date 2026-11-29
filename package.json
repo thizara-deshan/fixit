@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @fixit/contracts --filter @fixit/web dev",
+    "dev": "pnpm db:up && pnpm build:packages && pnpm --parallel --filter @fixit/contracts --filter @fixit/fixtures --filter @fixit/api --filter @fixit/web dev",
     "db:migrate": "pnpm --filter @fixit/api exec prisma migrate dev",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
