@@ -1267,7 +1267,7 @@ describe('FakeClock', () => {
 **Commit:** `git commit -m "feat(api): injectable clock (M14-T13)"`
 
 ### T14 — Password hashing (argon2id)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/crypto/password.ts`, `password.test.ts`
 **Context:** ARCH §6.1 (argon2id `m=19456, t=2, p=1`); D-8. Needed by the seed (T16); M15 login reuses it.
 **Do:** `password.ts` (no Nest imports):
