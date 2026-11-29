@@ -3774,7 +3774,7 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 **Commit:** `git commit -m "chore: pnpm dev runs docker, package watch, api and web (M14-T36)"`
 
 ### T37 — M14 acceptance checks
-- [ ] done
+- [x] done
 **Files:** `docs/plans/PLAN-M14-api-foundation.md` (tick boxes), `docs/milestones/M00-index.md` (M14 status → `Done`)
 **Do:** Run each check; record pass/fail in your final report. Anything that fails → **STOP** with a blocker naming the criterion.
 1. **AC1** — `pnpm db:reset` (if Prisma refuses because an AI agent runs it, mark "human check" and instead run `pnpm db:seed`). Then:
