@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @fixit/contracts --filter @fixit/web dev",
+    "build:packages": "pnpm --filter @fixit/contracts --filter @fixit/fixtures build",
     "dev:mock": "pnpm --filter @fixit/web dev:mock",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",

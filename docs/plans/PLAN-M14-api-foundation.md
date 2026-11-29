@@ -240,7 +240,7 @@ describe('serviceNameKey', () => {
 **Commit:** `git commit -m "feat(contracts): provider search text and service name key (M14-T3)"`
 
 ### T4 — Watch builds keep `dist/`; `build:packages` script
-- [ ] done
+- [x] done
 **Files:** `packages/contracts/tsup.config.ts`, `packages/fixtures/tsup.config.ts`, `package.json`
 **Context:** D-16, D19 (Nest consumes `dist/`).
 **Do:**
