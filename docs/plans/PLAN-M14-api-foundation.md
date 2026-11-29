@@ -1200,7 +1200,7 @@ export function prismaErrorCode(e: unknown): string | null {
 **Commit:** `git commit -m "feat(api): prisma service and truncate helper (M14-T12)"`
 
 ### T13 — Clock (System / Fake)
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/infra/clock/clock.ts`, `clock.test.ts`, `clock.module.ts`
 **Context:** ARCH §7.4 last bullet; CLAUDE.md "Never call `new Date()` inside API services".
 **Do:**
