@@ -442,7 +442,7 @@ import 'reflect-metadata';
 **Commit:** `git commit -m "chore(api): scaffold the NestJS package (M14-T6)"`
 
 ### T7 — Env schema with readable boot errors
-- [ ] done
+- [x] done
 **Files:** `apps/api/src/config/env.schema.ts`, `apps/api/src/config/env.schema.test.ts`, `apps/api/src/config/config.module.ts`, `apps/api/test/env.ts`
 **Context:** ARCH §7.10, §10.3; AC3; D-6.
 **Do:**
