@@ -8,6 +8,9 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @fixit/contracts --filter @fixit/web dev",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:test:up": "docker compose up -d --wait postgres",
     "build:packages": "pnpm --filter @fixit/contracts --filter @fixit/fixtures build",
     "dev:mock": "pnpm --filter @fixit/web dev:mock",
     "test": "pnpm -r --if-present test",
@@ -16,7 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "pnpm -r --if-present build",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm db:test:up && pnpm test && pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

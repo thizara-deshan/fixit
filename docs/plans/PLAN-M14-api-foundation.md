@@ -263,7 +263,7 @@ export default defineConfig((options) => ({
 **Commit:** `git commit -m "chore: keep package dist during watch builds (M14-T4)"`
 
 ### T5 — Docker: Postgres 16 (3 databases + pg_trgm) and Mailpit
-- [ ] done
+- [x] done
 **Files:** `docker-compose.yml`, `docker/postgres-init.sql`, `package.json`, `.gitignore`, `.prettierignore`
 **Context:** ARCH §1, §9.6 (`db:test:up` in verify), §10.1, §10.2; AC1, AC7.
 **Do:**
@@ -3796,12 +3796,3 @@ Expected: `HTTP/1.1 200`, an `x-request-id:` header, body `{"ok":true,"db":true}
 - After T16: "Human: `pnpm db:reset` (Prisma lets humans run it), then `docker compose exec postgres psql -U fixit -d fixit -c 'select id, \"businessName\", \"ratingAvg\", \"reviewCount\", \"startingPrice\" from \"ProviderProfile\" order by id'` — p01 Bell & Sons with LKR 2,500, ratings match the S2 cards in `pnpm dev:mock`."
 - After T30: "Human: `cd apps/api && DATABASE_URL= node dist/main.js` — the error message is readable and names DATABASE_URL."
 - After T36: "Human: `pnpm dev`; `curl -i http://localhost:5173/api/health`; then open http://localhost:5173 at 1440 and 390: home, /discover, DevPanel → sign in as Marcus → /dashboard, all on mocks exactly as before (AC7)."
-
-## Blockers
-
-### T5 — Postgres container never becomes healthy (`initdb` hangs)
-- **Problem:** After the Docker restart the phantom-container conflict is gone and Mailpit starts healthy (port 8025 answers 200). But `postgres:16` hangs forever inside `initdb` right after the log line `performing post-bootstrap initialization ... ok` (the next step, `syncing data to disk`, never prints). The `initdb` process sits at 0% CPU for 5+ minutes; the healthcheck stays `unhealthy` and `docker compose up --wait` fails. Reproduced twice, the second time on a freshly recreated `pgdata` volume (`docker compose down -v`). Host: Linux 7.3.4-arch1, `/` is 89% full (4.5G free). The T5 files are written but uncommitted.
-- **Options:**
-  1. Check the host disk/filesystem for slow or stuck `fsync` (`dmesg`, `iostat`), and free disk space. Then retry.
-  2. Try a different Docker storage driver or data root, or restart again after freeing space.
-  3. Run Postgres outside Docker (system Postgres 16 with pg_trgm on 5432), which needs a plan decision because `db:up` is defined as Docker.
