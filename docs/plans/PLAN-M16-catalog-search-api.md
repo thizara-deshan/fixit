@@ -851,7 +851,7 @@ export async function featuredIds(db: Db): Promise<string[]> {
 ---
 
 ### T9 — `CatalogService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/catalog.service.ts`
 **Context:** ARCH §3.2 `GET /catalog` "active categories/towns only"; contracts `CatalogResponse` comment (categories by `order`; districts by `order`; towns by district order, then town order); `web/src/mocks/handlers/catalog.ts` `catalog_get` (same order). `lookup()` feeds `normalizeDiscoverQuery` (BR-02 match + dropping unknown/hidden `cat`/`loc` ids, ARCH §2.6).
 **Do:** Create `api/src/modules/catalog/catalog.service.ts`:
