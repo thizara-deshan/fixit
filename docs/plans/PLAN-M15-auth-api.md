@@ -359,7 +359,7 @@ describe('auth mail templates', () => {
 **Commit:** `git commit -m "feat(api): confirmation and reset email templates (M15-T6)"`
 
 ### T7 — `NotificationsService` (auth events)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/notifications/notifications.service.ts`, `api/src/modules/notifications/notifications.module.ts`, `api/src/modules/notifications/notifications.service.test.ts`
 **Context:** ARCH §7.8, D8; D-8. Links: `${APP_ORIGIN}/auth/confirm?token=…` (S8 route), `${APP_ORIGIN}/reset-password?token=…` (S10 route, reads `token`).
 **Do:**
