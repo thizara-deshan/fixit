@@ -1792,7 +1792,7 @@ describe('GET /providers/:id (F-09, M07 AC1)', () => {
 ---
 
 ### T21 — Public reviews window and privacy
-- [ ] done
+- [x] done
 **Files:** `api/test/profile-reviews.int.test.ts`
 **Context:** Milestone AC6 (read with D-6: `page=1` then `page=2`); decision 003; M07 AC3 (5 newest, `Sarah K.` names, `Show more reviews` loads 10 more); S3.E11; hidden reviews never public (fixture: `v-FX-2028` on p10 is hidden); BR-27.
 **Do:** Create `api/test/profile-reviews.int.test.ts`:
