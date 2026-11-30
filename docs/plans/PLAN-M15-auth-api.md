@@ -1261,7 +1261,7 @@ export class TokensModule {}
 **Commit:** `git commit -m "feat(api): TokensService with refresh families and reuse detection (M15-T16)"`
 
 ### T17 — Email-token repo (confirm / reset)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/email-tokens.repo.ts`
 **Context:** ARCH §6.1 (hashed single-use tokens), D-6.
 **Do:** create `email-tokens.repo.ts`:
