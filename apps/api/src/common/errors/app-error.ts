@@ -28,6 +28,15 @@ export class AppError extends Error {
   static suspended(): AppError {
     return new AppError(401, 'ACCOUNT_SUSPENDED', 'Account suspended');
   }
+  /** D-4: same answer for unknown email, wrong password, Google-only account, non-admin on admin login. */
+  static invalidCredentials(): AppError {
+    return new AppError(401, 'UNAUTHENTICATED', 'Invalid credentials', {
+      details: { rule: 'invalid_credentials' },
+    });
+  }
+  static rateLimited(): AppError {
+    return new AppError(429, 'RATE_LIMITED', 'Too many requests');
+  }
   static forbidden(): AppError {
     return new AppError(403, 'FORBIDDEN', 'Forbidden');
   }

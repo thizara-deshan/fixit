@@ -233,7 +233,7 @@ describe('crypto tokens', () => {
 **Commit:** `git commit -m "feat(api): token crypto helpers (M15-T4)"`
 
 ### T5 — `AppError.invalidCredentials()` and `AppError.rateLimited()`
-- [ ] done
+- [x] done
 **Files:** `api/src/common/errors/app-error.ts`, `api/src/common/errors/app-error.test.ts`
 **Context:** D-4; ARCH §2.4 (`RATE_LIMITED` 429), SPEC S5.E8.
 **Do:** in `AppError` add two static factories after `suspended()`:
