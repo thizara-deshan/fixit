@@ -1115,7 +1115,7 @@ export class ProfileService {
 ---
 
 ### T13 — Catalog routes, module and matrix rows
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/catalog.controller.ts`, `api/src/modules/catalog/catalog.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.2 (5 rows, all **Pub**), §7.1 (controller = decorators + parse + one service call + `respond`), §9.3; `ENDPOINTS.catalog_get / providers_search / providers_featured / providers_get / providers_reviews`; the boot route audit requires each route to match exactly one entry and `@Public()` to match `access: ['public']`; the matrix guard requires a fixture for every routed id (so routes and rows land together). D-5, D-8.
 **Do:**
