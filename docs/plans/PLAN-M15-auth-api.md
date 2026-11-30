@@ -3226,7 +3226,7 @@ describe('rate limits (AC6)', () => {
 **Commit:** `git commit -m "test(api): auth rate limits (M15-T35)"`
 
 ### T36 — Web: mock `resolveActor` accepts a real API JWT (AC5)
-- [ ] done
+- [x] done
 **Files:** `web/src/mocks/lib/identity.test.ts`
 **Context:** ARCH §4.3 `resolveActor`, D2; milestone AC5 (mixed mode: signed in for real, other domains mocked); fixtures `u-marcus` (p01 published), `u-ruwan` (suspended). No production code changes (D-11) — if a case fails, **STOP** and write a blocker.
 **Do:** create the test (the web test setup resets the mock db before each test):
