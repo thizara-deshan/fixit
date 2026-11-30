@@ -5,6 +5,7 @@ import { RateLimiter } from '../src/common/rate-limit/rate-limiter';
 import { createTestApp, TEST_NOW, type TestHarness } from './app';
 import { createUser, errorOf, login, tokenFromMail } from './auth-helpers';
 import { resetDb } from './db';
+import { bearer, signAccessToken } from './tokens';
 
 let h: TestHarness;
 beforeAll(async () => {
@@ -93,5 +94,28 @@ describe('POST /api/auth/confirm-email', () => {
     const token = tokenFromMail(h.mail.last()?.text ?? '');
     h.clock.advance(86_400_000);
     expect(errorOf(await confirm(token)).details?.rule).toBe('token_invalid');
+  });
+});
+
+describe('POST /api/auth/resend-confirmation', () => {
+  it('unconfirmed → 204 and a new working link', async () => {
+    const u = await createUser(h.prisma, { email: 'resend@reg.test', confirmed: false });
+    const res = await request(h.server)
+      .post('/api/auth/resend-confirmation')
+      .set(bearer(signAccessToken(u.id, ['customer'])));
+    expect(res.status).toBe(204);
+    expect(h.mail.last()?.subject).toBe('Confirm your email for Fixit');
+    const ok = await request(h.server)
+      .post('/api/auth/confirm-email')
+      .send({ token: tokenFromMail(h.mail.last()?.text ?? '') });
+    expect(ConfirmEmailResult.parse(ok.body).status).toBe('confirmed');
+  });
+  it('already confirmed → 204 and no email', async () => {
+    const u = await createUser(h.prisma, { email: 'done@reg.test' });
+    const res = await request(h.server)
+      .post('/api/auth/resend-confirmation')
+      .set(bearer(signAccessToken(u.id, ['customer'])));
+    expect(res.status).toBe(204);
+    expect(h.mail.outbox).toHaveLength(0);
   });
 });

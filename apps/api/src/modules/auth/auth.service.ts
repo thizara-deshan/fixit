@@ -7,6 +7,7 @@ import type {
   ConfirmEmailBody,
   ConfirmEmailResult,
 } from '@fixit/contracts';
+import type { AuthUser } from '../../common/auth/auth-user';
 import { AppError } from '../../common/errors/app-error';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env.schema';
@@ -128,5 +129,17 @@ export class AuthService {
       this.prisma.authToken.update({ where: { id: token.id }, data: { usedAt: now } }),
     ]);
     return { status: 'confirmed' };
+  }
+
+  /** A5. Already confirmed → 204 without an email. The 1/60 s limit is RateLimitGuard's (decision 008). */
+  async resendConfirmation(user: AuthUser): Promise<void> {
+    if (user.emailConfirmed) return;
+    const row = await this.prisma.user.findUnique({
+      where: { id: user.id },
+      select: { email: true, fullName: true },
+    });
+    if (!row) throw AppError.notFound('User');
+    const raw = await issueEmailToken(this.prisma, user.id, 'confirm_email', this.clock.now());
+    await this.notifications.confirmEmail(row, raw);
   }
 }

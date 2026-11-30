@@ -2032,7 +2032,7 @@ describe('POST /api/auth/confirm-email', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/confirm-email (M15-T24)"`
 
 ### T25 — `POST /auth/resend-confirmation`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-register.int.test.ts`
 **Context:** A5, S7/S8/S12; ARCH §3.1 (U, RL 1/60 s, already confirmed → 204); D-6.
 **Do:**

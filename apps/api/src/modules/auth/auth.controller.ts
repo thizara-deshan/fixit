@@ -77,4 +77,12 @@ export class AuthController {
   async confirmEmail(@ZBody(ConfirmEmailBody) body: ConfirmEmailBody): Promise<ConfirmEmailResult> {
     return respond(ConfirmEmailResult, await this.auth.confirmEmail(body));
   }
+
+  @Roles('user')
+  @RateLimit('resendConfirmation')
+  @Post('resend-confirmation')
+  @HttpCode(204)
+  async resendConfirmation(@CurrentUser() user: AuthUser): Promise<void> {
+    await this.auth.resendConfirmation(user);
+  }
 }
