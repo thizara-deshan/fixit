@@ -2783,7 +2783,7 @@ If `generateAuthUrl` joins scopes differently (e.g. `scope` comes back URL-encod
 **Commit:** `git commit -m "feat(api): Google identity adapter and next/name helpers (M15-T32)"`
 
 ### T33 — `GET /auth/google` (start)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/google.service.ts`, `api/src/modules/auth/google.controller.ts`, `api/src/modules/auth/auth.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-google.int.test.ts`, `api/test/auth-login.int.test.ts`
 **Context:** F-02, A2, ARCH §3.1 (`?next&intent`; signed state cookie; 302), §6.1; D-3; AC7 (unset env → 404).
 **Do:**

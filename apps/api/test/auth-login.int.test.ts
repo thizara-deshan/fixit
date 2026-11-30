@@ -110,3 +110,10 @@ describe('POST /api/auth/admin/login', () => {
     expect(AuthSession.parse(res.body).user.roles).toEqual(['admin']);
   });
 });
+
+describe('Google disabled (AC7)', () => {
+  it('GET /api/auth/google → 404 when GOOGLE_CLIENT_ID/SECRET are unset', async () => {
+    const res = await request(h.server).get('/api/auth/google');
+    expect([res.status, errorOf(res).code]).toEqual([404, 'NOT_FOUND']);
+  });
+});
