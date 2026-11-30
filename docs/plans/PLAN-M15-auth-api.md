@@ -3306,7 +3306,14 @@ describe('resolveActor with a real API access token (AC5, D2)', () => {
 - After T37: "Human: `pnpm db:reset && pnpm dev`, run the T38 manual list at 1440 and 390 (sign-up → Mailpit → confirm; reset; S18 persists across an API restart; Marcus → `/dashboard` with MSW)."
 
 ## Blockers
-(executor writes here; leave empty)
+### T23 — `POST /auth/register` test expects one password message, the contract returns it three times
+- **Problem:** the plan's `auth-register.int.test.ts` case "invalid body → 400 with SPEC copy (M04 AC1)" asserts `fieldErrors.password` toMatchObject `['Use at least 8 characters with a letter and a number.']` (exact one-element array). `Password` in `contracts/src/common/primitives.ts` fails the min-length, letter and number rules on an empty string and each rule uses the same SPEC message, so the API returns that message 3 times. Everything else in T23 (service, controller, matrix row, other tests) passes; typecheck and lint are green. This is the only red test.
+- **Options:**
+  1. Relax the test to `expect.arrayContaining([...])` (still checks the SPEC copy; I did not apply it because it changes a plan-provided assertion).
+  2. Dedupe identical messages per field in the contracts error mapping / `ZodValidationPipe` (changes M14 behaviour and its test; outside M15 scope).
+  3. Make `Password` in contracts emit one message (contracts change, affects web forms; outside M15 scope).
+- **State:** T23 changes are in the working tree, uncommitted, with the plan's original assertion. T1–T22 are committed.
+
 
 ## Nice-to-haves (not tasks)
 - Refresh grace window (a few seconds) so two tabs refreshing at once don't trip reuse detection and sign both out.
