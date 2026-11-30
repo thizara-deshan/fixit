@@ -1316,7 +1316,7 @@ describe('GET /catalog', () => {
 ---
 
 ### T16 — Search equals the contracts oracle (sorts × towns × filters)
-- [ ] done
+- [x] done
 **Files:** `api/test/search.int.test.ts`
 **Context:** Milestone AC4 (order of `sort=rating|reviews|town&loc=…` equals `compareProviders()`; `categoryCounts` with all other filters; no-review providers excluded under any minimum rating); ARCH §7.6 contract test; BR-02…BR-06; T2 oracle.
 **Do:** Create `api/test/search.int.test.ts`:
