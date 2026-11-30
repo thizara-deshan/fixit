@@ -2220,7 +2220,7 @@ describe('POST /api/auth/refresh', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/refresh with rotation and reuse detection (M15-T26)"`
 
 ### T27 — `POST /auth/logout`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-session.int.test.ts`
 **Context:** A4; ARCH §3.1 (Pub, cookie + Origin check, revokes the presented token's family, 204, cookie cleared); D-5.
 **Do:**

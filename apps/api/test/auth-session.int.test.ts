@@ -82,3 +82,30 @@ describe('POST /api/auth/refresh', () => {
     expect([res.status, errorOf(res).code]).toEqual([401, 'ACCOUNT_SUSPENDED']);
   });
 });
+
+describe('POST /api/auth/logout', () => {
+  const logout = (refresh?: string) => {
+    const r = request(h.server).post('/api/auth/logout').set({ Origin: 'http://localhost:5173' });
+    return refresh === undefined ? r : r.set('Cookie', `fx_rt=${refresh}`);
+  };
+  it('204, clears the cookie, the family is dead (A4)', async () => {
+    await createUser(h.prisma, { email: 'bye@session.test' });
+    const { refresh } = await login(h.server, 'bye@session.test');
+    const res = await logout(refresh);
+    expect(res.status).toBe(204);
+    expect(cookieLine(res, 'fx_rt')).toMatch(/^fx_rt=;.*Expires=Thu, 01 Jan 1970/);
+    expect((await refreshWith(h.server, refresh)).status).toBe(401);
+  });
+  it('other sessions of the same user survive', async () => {
+    await createUser(h.prisma, { email: 'two@session.test' });
+    const a = await login(h.server, 'two@session.test');
+    const b = await login(h.server, 'two@session.test');
+    await logout(a.refresh);
+    expect((await refreshWith(h.server, b.refresh)).status).toBe(200);
+  });
+  it('no cookie → 204; cross-origin → 401', async () => {
+    expect((await logout()).status).toBe(204);
+    const cross = await request(h.server).post('/api/auth/logout').set({ Origin: 'https://evil.test' });
+    expect(cross.status).toBe(401);
+  });
+});

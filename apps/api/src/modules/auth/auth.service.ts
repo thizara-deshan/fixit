@@ -162,4 +162,9 @@ export class AuthService {
       refreshToken: rotated.refreshToken,
     };
   }
+
+  /** A4: revokes the presented token's family (if it maps to one). */
+  async logout(raw: string): Promise<void> {
+    await this.tokens.revokeByRaw(raw);
+  }
 }

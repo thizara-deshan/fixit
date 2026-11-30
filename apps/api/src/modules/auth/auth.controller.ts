@@ -103,4 +103,14 @@ export class AuthController {
       throw e;
     }
   }
+
+  @Public()
+  @Post('logout')
+  @HttpCode(204)
+  async logout(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response): Promise<void> {
+    if (!isSameOriginRequest(req.headers, this.env.APP_ORIGIN)) throw AppError.unauthenticated();
+    const raw = readCookie(req, REFRESH_COOKIE);
+    if (raw !== null) await this.auth.logout(raw);
+    clearRefreshCookie(res, this.env);
+  }
 }
