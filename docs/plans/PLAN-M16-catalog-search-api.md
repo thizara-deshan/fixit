@@ -1028,7 +1028,7 @@ export class ProfileService {
 ---
 
 ### T12 — Matrix world: listed L1/L2, R1 and V1
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`
 **Context:** ARCH §9.3 personas ("customer owns request R1 and review V1; provider owns listing L1, the provider on R1"); D-7. L1/L2 today have no service/starting price, so they are not listed under D-1 and `/providers/m-l1` would be 404.
 **Do:** Edit `api/test/world.ts`:
