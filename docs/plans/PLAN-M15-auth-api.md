@@ -191,7 +191,7 @@ describe('AUTH_TOKEN_TTL_MS', () => {
 **Commit:** `git commit -m "chore(api): add cookie-parser and google-auth-library (M15-T3)"`
 
 ### T4 — Crypto helpers: random tokens, SHA-256, PKCE challenge
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/crypto/tokens.ts`, `api/src/infra/crypto/tokens.test.ts`
 **Context:** ARCH §6.1 (random 32 bytes, stored as SHA-256), §6.2, D-3 (PKCE S256).
 **Do:** create `api/src/infra/crypto/tokens.ts`:
