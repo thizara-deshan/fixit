@@ -81,3 +81,32 @@ describe('POST /api/auth/login', () => {
     });
   });
 });
+
+describe('POST /api/auth/admin/login', () => {
+  const adminReq = (email: string, password = DEMO_PASSWORD) =>
+    request(h.server).post('/api/auth/admin/login').send({ email, password });
+  it('admin → AuthSession with roles [admin] and a cookie', async () => {
+    await createUser(h.prisma, { email: 'boss@login.test', isAdmin: true });
+    const res = await adminReq('boss@login.test');
+    expect(res.status).toBe(200);
+    expect(AuthSession.parse(res.body).user.roles).toEqual(['admin']);
+    expect(cookieLine(res, 'fx_rt')).toBeDefined();
+  });
+  it('a customer with the right password gets the same generic 401 (AC3)', async () => {
+    await createUser(h.prisma, { email: 'olivia-like@login.test' });
+    for (const res of [
+      await adminReq('olivia-like@login.test'),
+      await adminReq('boss@login.test', 'nope12345'),
+    ]) {
+      expect(res.status).toBe(401);
+      expect(errorOf(res)).toMatchObject({
+        code: 'UNAUTHENTICATED',
+        details: { rule: 'invalid_credentials' },
+      });
+    }
+  });
+  it('admins may also use /auth/login', async () => {
+    const res = await loginReq('boss@login.test');
+    expect(AuthSession.parse(res.body).user.roles).toEqual(['admin']);
+  });
+});

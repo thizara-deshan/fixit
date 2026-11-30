@@ -69,4 +69,11 @@ export class AuthService {
       user,
     };
   }
+
+  /** S29.E4: a non-admin, wrong password or suspended account gets the same invalid_credentials. */
+  async adminLogin(body: LoginBody, userAgent: string | null): Promise<IssuedSession> {
+    const user = await this.checkPassword(body);
+    if (!user.isAdmin || user.status === 'suspended') throw AppError.invalidCredentials();
+    return this.startSession(user.id, userAgent);
+  }
 }

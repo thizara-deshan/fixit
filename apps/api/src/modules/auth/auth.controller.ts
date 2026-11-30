@@ -31,4 +31,18 @@ export class AuthController {
     setRefreshCookie(res, this.env, issued.refreshToken);
     return respond(AuthSession, issued.session);
   }
+
+  @Public()
+  @RateLimit('login')
+  @Post('admin/login')
+  @HttpCode(200)
+  async adminLogin(
+    @ZBody(LoginBody) body: LoginBody,
+    @Req() req: AppRequest,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<AuthSession> {
+    const issued = await this.auth.adminLogin(body, userAgentOf(req));
+    setRefreshCookie(res, this.env, issued.refreshToken);
+    return respond(AuthSession, issued.session);
+  }
 }

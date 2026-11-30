@@ -1704,7 +1704,7 @@ describe('POST /api/auth/login', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/login with refresh cookie (M15-T20)"`
 
 ### T21 — `POST /auth/admin/login`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-login.int.test.ts`
 **Context:** F-30, S29.E4 (same generic error for non-admins), ARCH §6.1 Admin login; AC3.
 **Do:**
