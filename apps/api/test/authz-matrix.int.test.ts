@@ -45,6 +45,13 @@ function send(ep: EndpointDef, call: MatrixCall, persona: Persona, w: MatrixWorl
   return call.body === undefined ? req : req.send(call.body as object);
 }
 
+/** Privacy probe (ARCH §9.3) for public catalog responses: no account email or user id ever appears. */
+const privateStrings = (w: MatrixWorld): string[] => [
+  '@matrix.test',
+  ...Object.values(w.users).map((u) => u.id),
+  w.login.id,
+];
+
 describe('matrix guard (D-2)', () => {
   it('every routed ENDPOINTS id has a matrix fixture', () => {
     expect([...routed].filter((id) => !(id in matrixFixtures))).toEqual([]);
@@ -68,6 +75,10 @@ for (const ep of Object.values(ENDPOINTS) as EndpointDef[]) {
         expect(exp.accepts(res.status), `${persona} got ${String(res.status)}, expected ${exp.label}`).toBe(
           true,
         );
+        if (ep.domain === 'catalog' && res.status < 300) {
+          for (const secret of privateStrings(world))
+            expect(res.text, `${ep.id} leaks "${secret}" to ${persona}`).not.toContain(secret);
+        }
       });
   });
 }

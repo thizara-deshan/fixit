@@ -1212,7 +1212,7 @@ export class CatalogModule {}
 ---
 
 ### T14 — Matrix privacy probe for catalog responses
-- [ ] done
+- [x] done
 **Files:** `api/test/authz-matrix.int.test.ts`
 **Context:** ARCH §9.3 "every response body is checked: no other user's email/mobile/address appears unless the endpoint allows it (privacy probe)"; milestone AC6 ("never emails/ids of authors (privacy probe in the matrix)"); D-7 (V1 is authored by the `customer` persona, so `providers_reviews` returns it).
 **Do:** Edit `api/test/authz-matrix.int.test.ts`:
