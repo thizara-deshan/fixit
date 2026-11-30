@@ -1,7 +1,10 @@
-import { Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
+import { Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import type { Response } from 'express';
-import { AuthSession, LoginBody } from '@fixit/contracts';
+import { AuthSession, LoginBody, Me } from '@fixit/contracts';
+import type { AuthUser } from '../../common/auth/auth-user';
+import { CurrentUser } from '../../common/decorators/current-user';
 import { Public } from '../../common/decorators/public';
+import { Roles } from '../../common/decorators/roles';
 import { ZBody } from '../../common/decorators/zod';
 import type { AppRequest } from '../../common/http/app-request';
 import { respond } from '../../common/http/respond';
@@ -44,5 +47,11 @@ export class AuthController {
     const issued = await this.auth.adminLogin(body, userAgentOf(req));
     setRefreshCookie(res, this.env, issued.refreshToken);
     return respond(AuthSession, issued.session);
+  }
+
+  @Roles('user', 'admin')
+  @Get('me')
+  async me(@CurrentUser() user: AuthUser): Promise<Me> {
+    return respond(Me, await this.auth.currentUser(user.id));
   }
 }

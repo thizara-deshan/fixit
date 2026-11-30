@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AuthSession, LoginBody } from '@fixit/contracts';
+import type { AuthSession, LoginBody, Me } from '@fixit/contracts';
 import { AppError } from '../../common/errors/app-error';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env.schema';
@@ -75,5 +75,9 @@ export class AuthService {
     const user = await this.checkPassword(body);
     if (!user.isAdmin || user.status === 'suspended') throw AppError.invalidCredentials();
     return this.startSession(user.id, userAgent);
+  }
+
+  currentUser(userId: string): Promise<Me> {
+    return this.me.load(userId);
   }
 }

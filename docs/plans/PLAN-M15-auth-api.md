@@ -1763,7 +1763,7 @@ describe('POST /api/auth/admin/login', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/admin/login (M15-T21)"`
 
 ### T22 — `GET /auth/me`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/account.int.test.ts`
 **Context:** ARCH §3.1 (U, A; self), §6.1 Me (roles derived fresh), milestone note on counts; fixtures: `u-olivia` (customer), `u-marcus` (p01, published), `u-kasun` (p11 draft, step 3), `u-admin`.
 **Do:**
