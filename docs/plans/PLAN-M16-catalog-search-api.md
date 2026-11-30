@@ -237,7 +237,7 @@ describe('catalog oracle', () => {
 ---
 
 ### T3 — Listed predicate (`listed.repo.ts`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/listed.repo.ts`, `api/test/listed.int.test.ts`
 **Context:** PRODUCT BR-01, BR-41; D-1; `web/src/mocks/lib/cards.ts` (`isListed`, `toProviderCard` null cases).
 **Do:**
