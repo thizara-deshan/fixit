@@ -3266,7 +3266,7 @@ describe('resolveActor with a real API access token (AC5, D2)', () => {
 **Commit:** `git commit -m "test(web): mock resolveActor accepts real API JWTs (M15-T36)"`
 
 ### T37 — Web: `auth` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`VITE_MOCK_DOMAINS=catalog,providers,requests,reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time"; ARCH §4.4, D23. `GOOGLE` stays off (`VITE_GOOGLE_ENABLED=false`, AC7).
 **Do:**
