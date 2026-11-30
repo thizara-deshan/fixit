@@ -2617,7 +2617,7 @@ Human: `pnpm db:reset`, then `pnpm --filter @fixit/api dev` and, in another shel
 `curl -i -X POST localhost:3000/api/auth/forgot-password -H 'content-type: application/json' -d '{"email":"olivia@fixit.test"}'` → 204, and Mailpit (http://localhost:8025) shows `Reset your Fixit password`.
 
 ### T32 — Google identity adapter and helpers
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/google-identity.ts`, `api/src/modules/auth/google-identity.test.ts`, `api/src/modules/auth/google-helpers.ts`, `api/src/modules/auth/google-helpers.test.ts`
 **Context:** F-02, ARCH §6.1 Google (code flow + PKCE, verify `aud` and `email_verified`), D20; D-3; SPEC §8.4 (`next` same-site relative only).
 **Do:**
