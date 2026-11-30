@@ -17,6 +17,11 @@ import { testEnv } from './env';
 /** 2026-11-22 10:00 Colombo — the same instant the fixtures tests use. */
 export const TEST_NOW = new Date('2026-11-22T04:30:00.000Z');
 
+export interface TestAppOptions {
+  env?: Record<string, string>; // merged over TEST_ENV_VARS (e.g. GOOGLE_CLIENT_ID)
+  overrides?: readonly { provide: unknown; useValue: unknown }[]; // e.g. a fake GoogleIdentity
+}
+
 export interface TestHarness {
   app: NestExpressApplication;
   server: Server;
@@ -29,17 +34,18 @@ export interface TestHarness {
 }
 
 /** Boots the real AppModule once per file: FakeClock, MemoryMail, temp storage, ENABLE_JOBS=false (ARCH §9.2). */
-export async function createTestApp(): Promise<TestHarness> {
+export async function createTestApp(opts: TestAppOptions = {}): Promise<TestHarness> {
   const storageDir = await mkdtemp(join(tmpdir(), 'fixit-storage-'));
-  const env = testEnv({ STORAGE_LOCAL_DIR: storageDir });
+  const env = testEnv({ ...opts.env, STORAGE_LOCAL_DIR: storageDir });
   const clock = new FakeClock(TEST_NOW);
   const mail = new MemoryMailService();
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule.register(env)] })
+  let builder = Test.createTestingModule({ imports: [AppModule.register(env)] })
     .overrideProvider(Clock)
     .useValue(clock)
     .overrideProvider(MailService)
-    .useValue(mail)
-    .compile();
+    .useValue(mail);
+  for (const o of opts.overrides ?? []) builder = builder.overrideProvider(o.provide).useValue(o.useValue);
+  const moduleRef = await builder.compile();
   const app = moduleRef.createNestApplication<NestExpressApplication>({
     logger: ['error', 'warn'],
   } as unknown as NestApplicationOptions);

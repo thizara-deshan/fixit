@@ -66,7 +66,7 @@ Planner's decisions the executor must follow (T1 records D-1…D-3 as decision 0
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 008
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/008-auth-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §6.2 (claims), §6.3 (rate limits via `@nestjs/throttler`), §6.1 (Google).
 **Do:**
@@ -95,7 +95,7 @@ ARCHITECTURE §6.3 names `@nestjs/throttler` for the rate-limit table, §6.2 lis
 **Commit:** `git commit -m "docs: decision 008 auth API details (M15-T1)"`
 
 ### T2 — Contracts: `sid` claim, Google query schemas, email-token TTLs
-- [ ] done
+- [x] done
 **Files:** `contracts/src/auth/schemas.ts`, `contracts/src/auth/schemas.test.ts`, `contracts/src/auth/tokens.ts`, `contracts/src/auth/tokens.test.ts`, `contracts/src/endpoints.ts`, `contracts/src/index.ts`
 **Context:** D-2, D-3, D-6; ARCH §2.5 `AccessTokenClaims`, §3.1 Google rows.
 **Do:**
@@ -178,7 +178,7 @@ describe('AUTH_TOKEN_TTL_MS', () => {
 **Commit:** `git commit -m "feat(contracts): sid claim, Google query schemas, auth token TTLs (M15-T2)"`
 
 ### T3 — API dependencies and `cookie-parser`
-- [ ] done
+- [x] done
 **Files:** `api/package.json`, `api/src/app.setup.ts`
 **Context:** ARCH D15 (`cookie-parser`, `google-auth-library`).
 **Do:**
@@ -191,7 +191,7 @@ describe('AUTH_TOKEN_TTL_MS', () => {
 **Commit:** `git commit -m "chore(api): add cookie-parser and google-auth-library (M15-T3)"`
 
 ### T4 — Crypto helpers: random tokens, SHA-256, PKCE challenge
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/crypto/tokens.ts`, `api/src/infra/crypto/tokens.test.ts`
 **Context:** ARCH §6.1 (random 32 bytes, stored as SHA-256), §6.2, D-3 (PKCE S256).
 **Do:** create `api/src/infra/crypto/tokens.ts`:
@@ -233,7 +233,7 @@ describe('crypto tokens', () => {
 **Commit:** `git commit -m "feat(api): token crypto helpers (M15-T4)"`
 
 ### T5 — `AppError.invalidCredentials()` and `AppError.rateLimited()`
-- [ ] done
+- [x] done
 **Files:** `api/src/common/errors/app-error.ts`, `api/src/common/errors/app-error.test.ts`
 **Context:** D-4; ARCH §2.4 (`RATE_LIMITED` 429), SPEC S5.E8.
 **Do:** in `AppError` add two static factories after `suspended()`:
@@ -266,7 +266,7 @@ describe('auth factories (M15)', () => {
 **Commit:** `git commit -m "feat(api): invalidCredentials and rateLimited errors (M15-T5)"`
 
 ### T6 — Auth email templates
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/mail/templates/auth.ts`, `api/src/infra/mail/templates/auth.test.ts`
 **Context:** SPEC §8.6 subjects `Confirm your email for Fixit`, `Reset your Fixit password`; ARCH §7.8 (plain text + minimal HTML); D-8.
 **Do:** create `api/src/infra/mail/templates/auth.ts`:
@@ -359,7 +359,7 @@ describe('auth mail templates', () => {
 **Commit:** `git commit -m "feat(api): confirmation and reset email templates (M15-T6)"`
 
 ### T7 — `NotificationsService` (auth events)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/notifications/notifications.service.ts`, `api/src/modules/notifications/notifications.module.ts`, `api/src/modules/notifications/notifications.service.test.ts`
 **Context:** ARCH §7.8, D8; D-8. Links: `${APP_ORIGIN}/auth/confirm?token=…` (S8 route), `${APP_ORIGIN}/reset-password?token=…` (S10 route, reads `token`).
 **Do:**
@@ -456,7 +456,7 @@ describe('NotificationsService', () => {
 **Commit:** `git commit -m "feat(api): NotificationsService for auth emails (M15-T7)"`
 
 ### T8 — `RateLimiter` (in-memory fixed window on the Clock)
-- [ ] done
+- [x] done
 **Files:** `api/src/common/rate-limit/rate-limiter.ts`, `api/src/common/rate-limit/rate-limiter.test.ts`
 **Context:** D-1; ARCH §6.3.
 **Do:** create `rate-limiter.ts`:
@@ -538,7 +538,7 @@ describe('RateLimiter', () => {
 **Commit:** `git commit -m "feat(api): in-memory RateLimiter on the injected clock (M15-T8)"`
 
 ### T9 — Rate-limit rules table and keys
-- [ ] done
+- [x] done
 **Files:** `api/src/common/rate-limit/rules.ts`, `api/src/common/rate-limit/rules.test.ts`
 **Context:** ARCH §6.3 rate-limit table (exact numbers below); D-1.
 **Do:** create `rules.ts`:
@@ -641,7 +641,7 @@ describe('rate-limit rules (ARCH §6.3)', () => {
 **Commit:** `git commit -m "feat(api): rate-limit rules table (M15-T9)"`
 
 ### T10 — `@RateLimit()` decorator and `RateLimitGuard` (global)
-- [ ] done
+- [x] done
 **Files:** `api/src/common/rate-limit/rate-limit.decorator.ts`, `api/src/common/rate-limit/rate-limit.guard.ts`, `api/src/common/rate-limit/rate-limit.guard.test.ts`, `api/src/app.module.ts`
 **Context:** D-1 (guard order Throttler → JwtAuth → Roles → RateLimit).
 **Do:**
@@ -768,7 +768,7 @@ If the AllExceptionsFilter needs other providers to compile, **STOP** and write 
 **Commit:** `git commit -m "feat(api): RateLimit decorator and global guard (M15-T10)"`
 
 ### T11 — `AuthUser.sessionId` from the `sid` claim
-- [ ] done
+- [x] done
 **Files:** `api/src/common/auth/auth-user.ts`, `api/src/common/guards/jwt-auth.guard.ts`, `api/src/common/guards/guards.test.ts`, `api/test/tokens.ts`
 **Context:** D-2.
 **Do:**
@@ -809,7 +809,7 @@ export const signAccessToken = (sub: string, roles: Role[], sid?: string): strin
 **Commit:** `git commit -m "feat(api): AuthUser.sessionId from the sid claim (M15-T11)"`
 
 ### T12 — `Me` mapper (`ME_SELECT`, `toMe`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/mappers.ts`, `api/src/modules/account/mappers.test.ts`
 **Context:** ARCH §2.5 `Me`, D11 (`deriveRoles`), milestone note "`Me` is built by a mapper with `deriveRoles()`"; mock `web/src/mocks/lib/me.ts` (same rules: authMethods, rejectionReason only when rejected).
 **Do:** create `mappers.ts`:
@@ -941,7 +941,7 @@ describe('toMe', () => {
 **Commit:** `git commit -m "feat(api): Me mapper with derived roles (M15-T12)"`
 
 ### T13 — `MeService` and `AccountModule`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/me.service.ts`, `api/src/modules/account/account.module.ts`
 **Context:** ARCH §3.1 `GET /auth/me`; milestone note (`openRequestCount`, `pendingRequestCount` from queries); D-10.
 **Do:**
@@ -992,7 +992,7 @@ export class AccountModule {}
 **Commit:** `git commit -m "feat(api): MeService (M15-T13)"`
 
 ### T14 — Cookie helpers
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/cookies.ts`, `api/src/modules/auth/cookies.test.ts`
 **Context:** ARCH §6.2 (`fx_rt`: `HttpOnly; Secure(COOKIE_SECURE); SameSite=Lax; Path=/api/auth; Max-Age=30d`), D-3 (`fx_gs`).
 **Do:** `cookies.ts`:
@@ -1085,7 +1085,7 @@ If `readCookie({ cookies: undefined }, …)` does not type-check, change the tes
 **Commit:** `git commit -m "feat(api): auth cookie helpers (M15-T14)"`
 
 ### T15 — Same-origin check for refresh/logout
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/origin.ts`, `api/src/modules/auth/origin.test.ts`
 **Context:** ARCH §6.1 Refresh ("Requires `Origin`/`Sec-Fetch-Site` same-origin"), D13; D-5; milestone AC8.
 **Do:** `origin.ts`:
@@ -1127,7 +1127,7 @@ describe('isSameOriginRequest (AC8)', () => {
 **Commit:** `git commit -m "feat(api): same-origin check for refresh cookie routes (M15-T15)"`
 
 ### T16 — `TokensService` (access JWT, refresh families)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/tokens.service.ts`, `api/src/modules/auth/tokens.module.ts`
 **Context:** ARCH §6.2 (HS256, TTL, family rotation, reuse → revoke family), D-2, D-5, D-7.
 **Do:**
@@ -1261,7 +1261,7 @@ export class TokensModule {}
 **Commit:** `git commit -m "feat(api): TokensService with refresh families and reuse detection (M15-T16)"`
 
 ### T17 — Email-token repo (confirm / reset)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/email-tokens.repo.ts`
 **Context:** ARCH §6.1 (hashed single-use tokens), D-6.
 **Do:** create `email-tokens.repo.ts`:
@@ -1302,7 +1302,7 @@ If lint requires an explicit return type on `findEmailToken`, add `: ReturnType<
 **Commit:** `git commit -m "feat(api): hashed email token repo (M15-T17)"`
 
 ### T18 — Test harness options and auth test helpers
-- [ ] done
+- [x] done
 **Files:** `api/test/app.ts`, `api/test/auth-helpers.ts`
 **Context:** ARCH §9.2; D-3 (Google faked in tests); D-1 (limiter reset between tests).
 **Do:**
@@ -1430,7 +1430,7 @@ export const refreshWith = (server: Server, refresh: string) =>
 **Commit:** `git commit -m "test(api): harness options and auth test helpers (M15-T18)"`
 
 ### T19 — Matrix plumbing: headers, async fixtures, passwords, token minting
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`, `api/test/matrix-fixtures.ts`, `api/test/authz-matrix.int.test.ts`
 **Context:** ARCH §9.3; D-9.
 **Do:**
@@ -1486,7 +1486,7 @@ export interface MatrixWorld {
 **Commit:** `git commit -m "test(api): matrix fixtures may be async and send headers (M15-T19)"`
 
 ### T20 — `POST /auth/login` (+ AuthModule wiring, matrix row)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/src/modules/auth/auth.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-login.int.test.ts`
 **Context:** F-01, A3, BR-41/42; ARCH §3.1, §6.1 Login (constant-time missing user, suspended checked after the password), §6.2; D-4; AC3, AC4.
 **Do:**
@@ -1704,7 +1704,7 @@ describe('POST /api/auth/login', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/login with refresh cookie (M15-T20)"`
 
 ### T21 — `POST /auth/admin/login`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-login.int.test.ts`
 **Context:** F-30, S29.E4 (same generic error for non-admins), ARCH §6.1 Admin login; AC3.
 **Do:**
@@ -1763,7 +1763,7 @@ describe('POST /api/auth/admin/login', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/admin/login (M15-T21)"`
 
 ### T22 — `GET /auth/me`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/account.int.test.ts`
 **Context:** ARCH §3.1 (U, A; self), §6.1 Me (roles derived fresh), milestone note on counts; fixtures: `u-olivia` (customer), `u-marcus` (p01, published), `u-kasun` (p11 draft, step 3), `u-admin`.
 **Do:**
@@ -1840,7 +1840,7 @@ If a fixture value differs (e.g. Kasun's step or p01's business name), read it f
 **Commit:** `git commit -m "feat(api): GET /auth/me (M15-T22)"`
 
 ### T23 — `POST /auth/register`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-register.int.test.ts`
 **Context:** F-01, A1, BR-35; ARCH §6.1 Register (argon2id, user active + unconfirmed, confirm token 24 h, email the link), D-4, D-6, D-8; SPEC §8.6 subject; M04 AC1.
 **Do:**
@@ -1971,7 +1971,7 @@ describe('POST /api/auth/register', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/register with confirmation email (M15-T23)"`
 
 ### T24 — `POST /auth/confirm-email`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-register.int.test.ts`
 **Context:** A6, S8; ARCH §6.1 Confirm; D-6; M04 AC2 (reopening → already confirmed; tampered → expired state, i.e. `token_invalid`).
 **Do:**
@@ -2032,7 +2032,7 @@ describe('POST /api/auth/confirm-email', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/confirm-email (M15-T24)"`
 
 ### T25 — `POST /auth/resend-confirmation`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-register.int.test.ts`
 **Context:** A5, S7/S8/S12; ARCH §3.1 (U, RL 1/60 s, already confirmed → 204); D-6.
 **Do:**
@@ -2087,7 +2087,7 @@ describe('POST /api/auth/resend-confirmation', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/resend-confirmation (M15-T25)"`
 
 ### T26 — `POST /auth/refresh` (rotation, reuse detection, Origin check)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-session.int.test.ts`
 **Context:** ARCH §6.1 Refresh, §6.2; D13; D-5; AC4, AC8.
 **Do:**
@@ -2220,7 +2220,7 @@ describe('POST /api/auth/refresh', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/refresh with rotation and reuse detection (M15-T26)"`
 
 ### T27 — `POST /auth/logout`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-session.int.test.ts`
 **Context:** A4; ARCH §3.1 (Pub, cookie + Origin check, revokes the presented token's family, 204, cookie cleared); D-5.
 **Do:**
@@ -2282,7 +2282,7 @@ describe('POST /api/auth/logout', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/logout (M15-T27)"`
 
 ### T28 — `POST /auth/forgot-password`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-password.int.test.ts`
 **Context:** A7, S9 (no enumeration); ARCH §6.1 Forgot (Google-only accounts get a link too); D-6; SPEC §8.6.
 **Do:**
@@ -2357,7 +2357,7 @@ describe('POST /api/auth/forgot-password', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/forgot-password (M15-T28)"`
 
 ### T29 — `POST /auth/reset-password`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-password.int.test.ts`
 **Context:** A8, S10; ARCH §6.1 (token 1 h; new hash; revoke all sessions); D-6; AC2 ("old password rejected"), AC4 ("password reset … revoke other sessions").
 **Do:**
@@ -2439,7 +2439,7 @@ describe('POST /api/auth/reset-password', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/reset-password revokes all sessions (M15-T29)"`
 
 ### T30 — `PATCH /me`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/account.service.ts`, `api/src/modules/account/account.controller.ts`, `api/src/modules/account/account.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/account.int.test.ts`
 **Context:** F-03, A9, S18/S12/S19; BR-23 (providers keep a mobile); ARCH §3.1 (U only: admin → 403); mock `me_update` handler (same rule); D-4; AC2 (persist), M04 AC6.
 **Do:**
@@ -2535,7 +2535,7 @@ describe('PATCH /api/me', () => {
 **Commit:** `git commit -m "feat(api): PATCH /me (M15-T30)"`
 
 ### T31 — `POST /me/password`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/account.service.ts`, `api/src/modules/account/account.controller.ts`, `api/src/modules/account/account.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-password.int.test.ts`
 **Context:** A9, S18; ARCH §6.1 Change password (current checked, must differ, other families revoked); D-2, D-4; AC4.
 **Do:**
@@ -2617,7 +2617,7 @@ Human: `pnpm db:reset`, then `pnpm --filter @fixit/api dev` and, in another shel
 `curl -i -X POST localhost:3000/api/auth/forgot-password -H 'content-type: application/json' -d '{"email":"olivia@fixit.test"}'` → 204, and Mailpit (http://localhost:8025) shows `Reset your Fixit password`.
 
 ### T32 — Google identity adapter and helpers
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/google-identity.ts`, `api/src/modules/auth/google-identity.test.ts`, `api/src/modules/auth/google-helpers.ts`, `api/src/modules/auth/google-helpers.test.ts`
 **Context:** F-02, ARCH §6.1 Google (code flow + PKCE, verify `aud` and `email_verified`), D20; D-3; SPEC §8.4 (`next` same-site relative only).
 **Do:**
@@ -2783,7 +2783,7 @@ If `generateAuthUrl` joins scopes differently (e.g. `scope` comes back URL-encod
 **Commit:** `git commit -m "feat(api): Google identity adapter and next/name helpers (M15-T32)"`
 
 ### T33 — `GET /auth/google` (start)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/google.service.ts`, `api/src/modules/auth/google.controller.ts`, `api/src/modules/auth/auth.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-google.int.test.ts`, `api/test/auth-login.int.test.ts`
 **Context:** F-02, A2, ARCH §3.1 (`?next&intent`; signed state cookie; 302), §6.1; D-3; AC7 (unset env → 404).
 **Do:**
@@ -2963,7 +2963,7 @@ describe('GET /api/auth/google', () => {
 **Commit:** `git commit -m "feat(api): GET /auth/google with PKCE state cookie (M15-T33)"`
 
 ### T34 — `GET /auth/google/callback`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/google.service.ts`, `api/src/modules/auth/google.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-google.int.test.ts`
 **Context:** F-02 ("Google email counts as confirmed"), A2; ARCH §6.1 Google (find by `googleSub`, else link by email setting `emailConfirmedAt`, else create confirmed; admin → error; suspended → `/login?error=suspended`; refresh cookie; 302 `/auth/google/done?next=`); D-3; AC7.
 **Do:**
@@ -3165,7 +3165,7 @@ describe('GET /api/auth/google/callback (AC7)', () => {
 **Commit:** `git commit -m "feat(api): Google callback with linking and suspension checks (M15-T34)"`
 
 ### T35 — Rate-limit integration tests (AC6)
-- [ ] done
+- [x] done
 **Files:** `api/test/rate-limit.int.test.ts`
 **Context:** ARCH §6.3 table; D-1; AC6 (6th login within a minute for the same IP+email → `RATE_LIMITED`; resend twice within 60 s → 429).
 **Do:** create the file:
@@ -3226,7 +3226,7 @@ describe('rate limits (AC6)', () => {
 **Commit:** `git commit -m "test(api): auth rate limits (M15-T35)"`
 
 ### T36 — Web: mock `resolveActor` accepts a real API JWT (AC5)
-- [ ] done
+- [x] done
 **Files:** `web/src/mocks/lib/identity.test.ts`
 **Context:** ARCH §4.3 `resolveActor`, D2; milestone AC5 (mixed mode: signed in for real, other domains mocked); fixtures `u-marcus` (p01 published), `u-ruwan` (suspended). No production code changes (D-11) — if a case fails, **STOP** and write a blocker.
 **Do:** create the test (the web test setup resets the mock db before each test):
@@ -3266,7 +3266,7 @@ describe('resolveActor with a real API access token (AC5, D2)', () => {
 **Commit:** `git commit -m "test(web): mock resolveActor accepts real API JWTs (M15-T36)"`
 
 ### T37 — Web: `auth` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`VITE_MOCK_DOMAINS=catalog,providers,requests,reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time"; ARCH §4.4, D23. `GOOGLE` stays off (`VITE_GOOGLE_ENABLED=false`, AC7).
 **Do:**
@@ -3306,7 +3306,15 @@ describe('resolveActor with a real API access token (AC5, D2)', () => {
 - After T37: "Human: `pnpm db:reset && pnpm dev`, run the T38 manual list at 1440 and 390 (sign-up → Mailpit → confirm; reset; S18 persists across an API restart; Marcus → `/dashboard` with MSW)."
 
 ## Blockers
-(executor writes here; leave empty)
+### T23 — `POST /auth/register` test expects one password message, the contract returns it three times
+- **Problem:** the plan's `auth-register.int.test.ts` case "invalid body → 400 with SPEC copy (M04 AC1)" asserts `fieldErrors.password` toMatchObject `['Use at least 8 characters with a letter and a number.']` (exact one-element array). `Password` in `contracts/src/common/primitives.ts` fails the min-length, letter and number rules on an empty string and each rule uses the same SPEC message, so the API returns that message 3 times. Everything else in T23 (service, controller, matrix row, other tests) passes; typecheck and lint are green. This is the only red test.
+- **Options:**
+  1. Relax the test to `expect.arrayContaining([...])` (still checks the SPEC copy; I did not apply it because it changes a plan-provided assertion).
+  2. Dedupe identical messages per field in the contracts error mapping / `ZodValidationPipe` (changes M14 behaviour and its test; outside M15 scope).
+  3. Make `Password` in contracts emit one message (contracts change, affects web forms; outside M15 scope).
+- **Resolution:** user chose option 1 (arrayContaining); applied in T23.
+- **State (before resolution):** T23 changes are in the working tree, uncommitted, with the plan's original assertion. T1–T22 are committed.
+
 
 ## Nice-to-haves (not tasks)
 - Refresh grace window (a few seconds) so two tabs refreshing at once don't trip reuse detection and sign both out.

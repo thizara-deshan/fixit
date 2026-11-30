@@ -32,3 +32,18 @@ describe('AppError', () => {
     });
   });
 });
+
+describe('auth factories (M15)', () => {
+  it('invalidCredentials → 401 UNAUTHENTICATED with rule', () => {
+    const e = AppError.invalidCredentials();
+    expect([e.status, e.code, e.extra.details?.rule]).toEqual([
+      401,
+      'UNAUTHENTICATED',
+      'invalid_credentials',
+    ]);
+  });
+  it('rateLimited → 429 RATE_LIMITED', () => {
+    const e = AppError.rateLimited();
+    expect([e.status, e.code]).toEqual([429, 'RATE_LIMITED']);
+  });
+});

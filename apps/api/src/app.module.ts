@@ -5,6 +5,8 @@ import { RouteAuditService } from './common/boot/route-audit.service';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
+import { RateLimitGuard } from './common/rate-limit/rate-limit.guard';
+import { RateLimiter } from './common/rate-limit/rate-limiter';
 import { AppConfigModule } from './config/config.module';
 import type { Env } from './config/env.schema';
 import { AuditModule } from './infra/audit/audit.module';
@@ -12,6 +14,7 @@ import { ClockModule } from './infra/clock/clock.module';
 import { MailModule } from './infra/mail/mail.module';
 import { PrismaModule } from './infra/prisma/prisma.module';
 import { StorageModule } from './infra/storage/storage.module';
+import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({})
@@ -21,7 +24,7 @@ export class AppModule {
       module: AppModule,
       imports: [
         AppConfigModule.forRoot(env),
-        ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 300 }]), // D-9; per-route limits in M15
+        ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 300 }]), // default only; per-route limits: RateLimitGuard (decision 008)
         DiscoveryModule,
         PrismaModule,
         ClockModule,
@@ -29,12 +32,15 @@ export class AppModule {
         StorageModule,
         AuditModule,
         HealthModule,
+        AuthModule,
       ],
       providers: [
-        // Global guard order = registration order (ARCH §6.3): Throttler → JwtAuth → Roles
+        // Global guard order = registration order (ARCH §6.3): Throttler → JwtAuth → Roles → RateLimit
         { provide: APP_GUARD, useClass: ThrottlerGuard },
         { provide: APP_GUARD, useClass: JwtAuthGuard },
         { provide: APP_GUARD, useClass: RolesGuard },
+        { provide: APP_GUARD, useClass: RateLimitGuard }, // 4th: after Roles (decision 008)
+        RateLimiter,
         { provide: APP_FILTER, useClass: AllExceptionsFilter },
         RouteAuditService,
       ],

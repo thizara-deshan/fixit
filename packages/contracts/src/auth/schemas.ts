@@ -103,7 +103,23 @@ export type AuthSession = z.infer<typeof AuthSession>;
 export const AccessTokenClaims = z.object({
   sub: Id,
   roles: z.array(Role),
+  sid: z.string().min(1).max(64).optional(), // refresh-token family (decision 008)
   iat: z.number(),
   exp: z.number(),
 });
 export type AccessTokenClaims = z.infer<typeof AccessTokenClaims>;
+
+/** GET /auth/google — browser navigation, so bad values are ignored instead of failing (decision 008). */
+export const GoogleStartQuery = z.object({
+  next: z.string().max(2048).optional().catch(undefined),
+  intent: SignupIntent.optional().catch(undefined),
+});
+export type GoogleStartQuery = z.infer<typeof GoogleStartQuery>;
+
+/** GET /auth/google/callback — Google's redirect. Never fails to parse; the service decides. */
+export const GoogleCallbackQuery = z.object({
+  code: z.string().max(2048).optional().catch(undefined),
+  state: z.string().max(512).optional().catch(undefined),
+  error: z.string().max(200).optional().catch(undefined),
+});
+export type GoogleCallbackQuery = z.infer<typeof GoogleCallbackQuery>;

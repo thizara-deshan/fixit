@@ -1,12 +1,17 @@
+import { randomUUID } from 'node:crypto';
 import type { EndpointId } from '@fixit/contracts';
-import type { MatrixWorld } from './world';
+import { TEST_ENV_VARS } from './env';
+import { MATRIX_PASSWORD, type MatrixWorld } from './world';
+
+export const SAME_ORIGIN = { Origin: TEST_ENV_VARS.APP_ORIGIN };
 
 export interface MatrixCall {
   params?: Record<string, string>;
   query?: Record<string, string>;
   body?: unknown;
+  headers?: Record<string, string>;
 }
-export type MatrixFixture = (world: MatrixWorld) => MatrixCall;
+export type MatrixFixture = (world: MatrixWorld) => MatrixCall | Promise<MatrixCall>;
 
 /**
  * One row per ENDPOINTS id that has a Nest route: a VALID call for the owning persona (ARCH §9.3).
@@ -14,4 +19,32 @@ export type MatrixFixture = (world: MatrixWorld) => MatrixCall;
  */
 export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   health: () => ({}),
+  auth_admin_login: (w) => ({ body: { email: w.admin.email, password: w.admin.password } }),
+  auth_me: () => ({}),
+  auth_register: () => ({
+    body: {
+      fullName: 'Matrix Signup',
+      email: `m-reg-${randomUUID().slice(0, 8)}@matrix.test`,
+      password: 'demo1234',
+    },
+  }),
+  auth_confirm_email: async (w) => ({
+    body: { token: await w.mintEmailToken(w.users.customer.id, 'confirm_email') },
+  }),
+  auth_resend_confirmation: () => ({}),
+  auth_refresh: async (w) => ({
+    headers: { ...SAME_ORIGIN, Cookie: `fx_rt=${await w.mintRefreshToken(w.users.customer.id)}` },
+  }),
+  auth_logout: async (w) => ({
+    headers: { ...SAME_ORIGIN, Cookie: `fx_rt=${await w.mintRefreshToken(w.users.customer.id)}` },
+  }),
+  auth_forgot_password: (w) => ({ body: { email: w.login.email } }),
+  auth_reset_password: async (w) => ({
+    body: { token: await w.mintEmailToken(w.login.id, 'reset_password'), password: w.login.password },
+  }),
+  me_update: () => ({ body: { fullName: 'Matrix Person' } }),
+  me_password: () => ({ body: { currentPassword: MATRIX_PASSWORD, newPassword: 'demo5678' } }),
+  auth_google: () => ({ query: { next: '/requests' } }),
+  auth_google_callback: () => ({ query: { code: 'matrix', state: 'matrix' } }),
+  auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };
