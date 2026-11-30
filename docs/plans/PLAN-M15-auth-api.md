@@ -941,7 +941,7 @@ describe('toMe', () => {
 **Commit:** `git commit -m "feat(api): Me mapper with derived roles (M15-T12)"`
 
 ### T13 — `MeService` and `AccountModule`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/me.service.ts`, `api/src/modules/account/account.module.ts`
 **Context:** ARCH §3.1 `GET /auth/me`; milestone note (`openRequestCount`, `pendingRequestCount` from queries); D-10.
 **Do:**
