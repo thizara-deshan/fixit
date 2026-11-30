@@ -58,7 +58,7 @@ Planner's decisions the executor must follow (T1 records them as decision 009):
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 009
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/009-catalog-search-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §7.6 (SQL sketch, `$transaction([...])`), §2.6 (page beyond last → last), §3.2; decision 003.
 **Do:**
@@ -88,7 +88,7 @@ The API and the MSW `catalog` handlers return the same ids, counts and order for
 ---
 
 ### T2 — Test oracle over the fixture world
-- [ ] done
+- [x] done
 **Files:** `api/test/catalog-oracle.ts`, `api/test/catalog-oracle.test.ts`
 **Context:** ARCH §7.6 "SQL order equals `compareProviders()` on the fixture world"; D-1; the M06 mock `web/src/mocks/lib/discover.ts` (same filter logic, here over `World` instead of the mock db); `api/prisma/seed-world.ts` (how aggregates and `searchText` are computed for the DB).
 **Do:**
@@ -237,7 +237,7 @@ describe('catalog oracle', () => {
 ---
 
 ### T3 — Listed predicate (`listed.repo.ts`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/listed.repo.ts`, `api/test/listed.int.test.ts`
 **Context:** PRODUCT BR-01, BR-41; D-1; `web/src/mocks/lib/cards.ts` (`isListed`, `toProviderCard` null cases).
 **Do:**
@@ -310,7 +310,7 @@ describe('listed predicate (BR-01, decision 009 §1)', () => {
 ---
 
 ### T4 — Mappers: category and provider card
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/mappers.ts`, `api/src/modules/catalog/mappers.test.ts`
 **Context:** ARCH §2.5 `Category`, `ProviderCard`; BR-27 (`rating` null when no visible reviews → "New"); `web/src/mocks/lib/cards.ts` `toProviderCard` (same mapping); `api/src/infra/prisma/enum-map.ts` `fromPrismaIcon`. Seeded providers have no photo (M17 serves `/api/files/photos/:key`).
 **Do:**
@@ -464,7 +464,7 @@ describe('toProviderCard', () => {
 ---
 
 ### T5 — Mapper: public profile
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/mappers.ts` (add), `api/src/modules/catalog/mappers.test.ts` (add)
 **Context:** ARCH §2.5 `ProviderPublicProfile`; SPEC S3.E13 areas: base first, rest alphabetical (contracts `orderAreas`); M07 AC1 `Owned & run by Marcus Bell` (= `ownerName`, the owner's full name); `web/src/mocks/lib/profile.ts` `toPublicProfile`.
 **Do:**
@@ -548,7 +548,7 @@ describe('toPublicProfile', () => {
 ---
 
 ### T6 — Mapper: public review
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/mappers.ts` (add), `api/src/modules/catalog/mappers.test.ts` (add)
 **Context:** ARCH §2.5 `PublicReview` (`authorDisplayName` "Sarah K."; never the author's email or id); contracts `displayNameOf`; `web/src/mocks/lib/profile.ts` `publicReviewsPage` (reply mapping: `updatedAt` falls back to `createdAt`).
 **Do:**
@@ -630,7 +630,7 @@ describe('toPublicReview', () => {
 ---
 
 ### T7 — Search SQL fragments (`search.repo.ts`, builders)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/search.repo.ts`, `api/src/modules/catalog/search.repo.test.ts`
 **Context:** ARCH §7.6; BR-03 (free text), BR-04 (town via service areas), BR-05 (filters, counts), BR-06 (sorts); D-3, D-4; contracts `NormalizedDiscover` (`search/match.ts`).
 **Do:**
@@ -767,7 +767,7 @@ describe('discoverOrder (BR-06)', () => {
 ---
 
 ### T8 — Search SQL execution (`runDiscover`, `featuredIds`, `loadCards`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/search.repo.ts` (add)
 **Context:** D-2 (one REPEATABLE READ transaction, page clamp), D-4 (featured SQL order), ARCH §7.6 "load the cards for those ids and keep the SQL order"; `PAGE_SIZE.discover` = 10; `FEATURED_LIMIT` = 4 (contracts `search/compare.ts`). Behaviour is covered by the integration tests in T16–T19.
 **Do:**
@@ -851,7 +851,7 @@ export async function featuredIds(db: Db): Promise<string[]> {
 ---
 
 ### T9 — `CatalogService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/catalog.service.ts`
 **Context:** ARCH §3.2 `GET /catalog` "active categories/towns only"; contracts `CatalogResponse` comment (categories by `order`; districts by `order`; towns by district order, then town order); `web/src/mocks/handlers/catalog.ts` `catalog_get` (same order). `lookup()` feeds `normalizeDiscoverQuery` (BR-02 match + dropping unknown/hidden `cat`/`loc` ids, ARCH §2.6).
 **Do:** Create `api/src/modules/catalog/catalog.service.ts`:
@@ -906,7 +906,7 @@ export class CatalogService {
 ---
 
 ### T10 — `SearchService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/search.service.ts`
 **Context:** ARCH §7.6 (`normalizeDiscoverQuery`), §2.6 `DiscoverResult` (`categoryCounts` has every active category, 0 included — as the mock); BR-02, BR-05, BR-08.
 **Do:** Create `api/src/modules/catalog/search.service.ts`:
@@ -958,7 +958,7 @@ export class SearchService {
 ---
 
 ### T11 — `ProfileService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/profile.service.ts`
 **Context:** ARCH §3.2 `/providers/:id` (unlisted/suspended/draft → 404) and `/providers/:id/reviews` (visible only; provider listed); decision 003 (`reviewsWindow`, `reviewsTotalPages`; `page` echoed as `max(page, 1)` like the mock); D-1, D-5; BR-41; `web/src/mocks/lib/profile.ts` (same behaviour, newest first, ties by id desc).
 **Do:** Create `api/src/modules/catalog/profile.service.ts`:
@@ -1028,7 +1028,7 @@ export class ProfileService {
 ---
 
 ### T12 — Matrix world: listed L1/L2, R1 and V1
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`
 **Context:** ARCH §9.3 personas ("customer owns request R1 and review V1; provider owns listing L1, the provider on R1"); D-7. L1/L2 today have no service/starting price, so they are not listed under D-1 and `/providers/m-l1` would be 404.
 **Do:** Edit `api/test/world.ts`:
@@ -1115,7 +1115,7 @@ export class ProfileService {
 ---
 
 ### T13 — Catalog routes, module and matrix rows
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/catalog.controller.ts`, `api/src/modules/catalog/catalog.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.2 (5 rows, all **Pub**), §7.1 (controller = decorators + parse + one service call + `respond`), §9.3; `ENDPOINTS.catalog_get / providers_search / providers_featured / providers_get / providers_reviews`; the boot route audit requires each route to match exactly one entry and `@Public()` to match `access: ['public']`; the matrix guard requires a fixture for every routed id (so routes and rows land together). D-5, D-8.
 **Do:**
@@ -1212,7 +1212,7 @@ export class CatalogModule {}
 ---
 
 ### T14 — Matrix privacy probe for catalog responses
-- [ ] done
+- [x] done
 **Files:** `api/test/authz-matrix.int.test.ts`
 **Context:** ARCH §9.3 "every response body is checked: no other user's email/mobile/address appears unless the endpoint allows it (privacy probe)"; milestone AC6 ("never emails/ids of authors (privacy probe in the matrix)"); D-7 (V1 is authored by the `customer` persona, so `providers_reviews` returns it).
 **Do:** Edit `api/test/authz-matrix.int.test.ts`:
@@ -1238,7 +1238,7 @@ const privateStrings = (w: MatrixWorld): string[] => [
 ---
 
 ### T15 — `GET /catalog` integration test
-- [ ] done
+- [x] done
 **Files:** `api/test/catalog.int.test.ts`
 **Context:** ARCH §3.2 (active only), contracts `CatalogResponse` order rules; M05 AC1 (Location grouped Colombo / Gampaha / Kalutara); ARCH §2.6 (unknown/hidden `cat`/`loc` ignored).
 **Do:** Create `api/test/catalog.int.test.ts`:
@@ -1316,7 +1316,7 @@ describe('GET /catalog', () => {
 ---
 
 ### T16 — Search equals the contracts oracle (sorts × towns × filters)
-- [ ] done
+- [x] done
 **Files:** `api/test/search.int.test.ts`
 **Context:** Milestone AC4 (order of `sort=rating|reviews|town&loc=…` equals `compareProviders()`; `categoryCounts` with all other filters; no-review providers excluded under any minimum rating); ARCH §7.6 contract test; BR-02…BR-06; T2 oracle.
 **Do:** Create `api/test/search.int.test.ts`:
@@ -1410,7 +1410,7 @@ describe('GET /providers equals compareProviders() + filters over the fixture wo
 ---
 
 ### T17 — Search edge cases (BR-02, escaping, unknown ids, page clamp)
-- [ ] done
+- [x] done
 **Files:** `api/test/search-edge.int.test.ts`
 **Context:** Milestone AC3; ARCH §2.6 (unknown `cat`/`loc` dropped; `page` beyond last → last); M06 AC4 (junk URL → defaults); `DiscoverQuery` `.catch()` defaults.
 **Do:** Create `api/test/search-edge.int.test.ts`:
@@ -1489,7 +1489,7 @@ describe('Discover query edge cases (AC3)', () => {
 ---
 
 ### T18 — Stored columns, name collation, timing
-- [ ] done
+- [x] done
 **Files:** `api/test/search-columns.int.test.ts`
 **Context:** Milestone AC4 ("Verified only and price steps filter on stored columns"; no-review providers excluded), AC7 (< 100 ms, logged, informational); D-9 in ARCH §11 (aggregates stored); decision 009 §4 (collation). Each test changes one stored value and restores it in `finally`.
 **Do:** Create `api/test/search-columns.int.test.ts`:
@@ -1625,7 +1625,7 @@ describe('timing (AC7, informational)', () => {
 ---
 
 ### T19 — Featured and suspension visibility
-- [ ] done
+- [x] done
 **Files:** `api/test/visibility.int.test.ts`
 **Context:** Milestone AC5; BR-08 (≤ 4 verified, ≥ 1 review, Top rated), BR-01, BR-41 (suspended → hidden from search, featured and direct link; the suspension is done in SQL, as an admin would in M20).
 **Do:** Create `api/test/visibility.int.test.ts`:
@@ -1708,7 +1708,7 @@ describe('a provider whose user is suspended disappears (BR-41, AC5)', () => {
 ---
 
 ### T20 — Public profile integration test
-- [ ] done
+- [x] done
 **Files:** `api/test/profile.int.test.ts`
 **Context:** Milestone AC1 (suspended/draft → 404); M07 AC1 (`Owned & run by Marcus Bell`, base town first then alphabetical, `Starting at` LKR 2,500 / hour), AC6 (`/providers/unknown`, a suspended provider, Kasun's draft → not found); D-5. Fixture facts (guarded in T2): p11 = Kasun's draft, p14 = owner suspended, p13 = paused.
 **Do:** Create `api/test/profile.int.test.ts`:
@@ -1792,7 +1792,7 @@ describe('GET /providers/:id (F-09, M07 AC1)', () => {
 ---
 
 ### T21 — Public reviews window and privacy
-- [ ] done
+- [x] done
 **Files:** `api/test/profile-reviews.int.test.ts`
 **Context:** Milestone AC6 (read with D-6: `page=1` then `page=2`); decision 003; M07 AC3 (5 newest, `Sarah K.` names, `Show more reviews` loads 10 more); S3.E11; hidden reviews never public (fixture: `v-FX-2028` on p10 is hidden); BR-27.
 **Do:** Create `api/test/profile-reviews.int.test.ts`:
@@ -1910,7 +1910,7 @@ describe('GET /providers/:id/reviews (decision 003, AC6)', () => {
 ---
 
 ### T22 — Web: `catalog` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`providers,requests,reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time" (M16 row); ARCH §4.4, D23. MSW `catalog` handlers stay registered for web tests (`web/src/mocks/node.ts` uses all handlers).
 **Do:**
@@ -1931,7 +1931,7 @@ VITE_MOCK_DOMAINS=providers,requests,reviews,admin
 ---
 
 ### T23 — M16 acceptance checks
-- [ ] done
+- [x] done
 **Files:** none (results go in your final report; a human records the manual ones in the M16 review)
 **Context:** `docs/milestones/M16-catalog-search-api.md` acceptance criteria; M05, M06, M07 acceptance criteria.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.

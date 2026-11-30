@@ -12,6 +12,8 @@ const FAR_FUTURE = new Date('2099-01-01T00:00:00.000Z');
 export interface MatrixWorld {
   users: Record<SignedInPersona, { id: string }>;
   listings: { provider: string; otherProvider: string }; // L1, L2
+  r1: { id: string; ref: string }; // completed request: customer → L1
+  v1: { id: string }; // the customer's visible review of L1 on R1
   /** Not a persona: only the login rows use it, so no other row can change its password (D-9). */
   login: { id: string; email: string; password: string };
   admin: { email: string; password: string };
@@ -56,7 +58,7 @@ export async function createMatrixWorld(prisma: PrismaClient): Promise<MatrixWor
       emailConfirmedAt: confirmed,
     },
   });
-  const listing = (id: string, userId: string, businessName: string) => ({
+  const listing = (id: string, userId: string, businessName: string, price: number) => ({
     id,
     userId,
     businessName,
@@ -67,18 +69,84 @@ export async function createMatrixWorld(prisma: PrismaClient): Promise<MatrixWor
     onboardingStep: 5,
     onboardingComplete: true,
     publishedAt: confirmed,
+    startingPrice: price,
+    startingUnit: 'per_hour' as const,
+    searchText: `${businessName.toLowerCase()} plumbing leak repair`,
   });
   await prisma.providerProfile.createMany({
     data: [
-      listing('m-l1', ID.provider, 'Matrix Plumbing One'),
-      listing('m-l2', ID.otherProvider, 'Matrix Plumbing Two'),
+      listing('m-l1', ID.provider, 'Matrix Plumbing One', 2500),
+      listing('m-l2', ID.otherProvider, 'Matrix Plumbing Two', 3000),
     ],
   });
+  await prisma.service.createMany({
+    data: [
+      {
+        id: 'm-l1-s1',
+        providerId: 'm-l1',
+        name: 'Leak repair',
+        nameKey: 'leak repair',
+        price: 2500,
+        unit: 'per_hour',
+      },
+      {
+        id: 'm-l2-s1',
+        providerId: 'm-l2',
+        name: 'Leak repair',
+        nameKey: 'leak repair',
+        price: 3000,
+        unit: 'per_hour',
+      },
+    ],
+  });
+  await prisma.serviceArea.createMany({
+    data: [
+      { providerId: 'm-l1', townId: 'colombo', isBase: true },
+      { providerId: 'm-l2', townId: 'colombo', isBase: true },
+    ],
+  });
+  // R1 + V1 (ARCH §9.3). Ref below the seeded sequence start (2062) so it never clashes.
+  await prisma.serviceRequest.create({
+    data: {
+      id: 'm-r1',
+      ref: 'FX-0901',
+      customerId: ID.customer,
+      providerId: 'm-l1',
+      serviceId: 'm-l1-s1',
+      serviceName: 'Leak repair',
+      servicePrice: 2500,
+      serviceUnit: 'per_hour',
+      preferredDate: new Date('2026-11-10T00:00:00.000Z'),
+      slot: 'morning',
+      townId: 'colombo',
+      addressLine1: '12 Matrix Lane',
+      description: 'Matrix completed request for the review row.',
+      customerMobile: '+94771234567',
+      status: 'completed',
+      closedBy: 'provider',
+      expiresAt: new Date('2026-11-12T00:00:00.000Z'),
+      completedAt: new Date('2026-11-12T10:00:00.000Z'),
+    },
+  });
+  await prisma.review.create({
+    data: {
+      id: 'm-v1',
+      requestId: 'm-r1',
+      providerId: 'm-l1',
+      authorId: ID.customer,
+      rating: 5,
+      text: 'Matrix review: fixed the leak quickly.',
+      createdAt: new Date('2026-11-13T10:00:00.000Z'),
+    },
+  });
+  await prisma.providerProfile.update({ where: { id: 'm-l1' }, data: { ratingAvg: 5, reviewCount: 1 } }); // = ratingFrom([5])
   return {
     users: Object.fromEntries(
       (Object.keys(ID) as SignedInPersona[]).map((p) => [p, { id: ID[p] }]),
     ) as MatrixWorld['users'],
     listings: { provider: 'm-l1', otherProvider: 'm-l2' },
+    r1: { id: 'm-r1', ref: 'FX-0901' },
+    v1: { id: 'm-v1' },
     login: { id: 'm-login', email: 'm-login@matrix.test', password: MATRIX_PASSWORD },
     admin: { email: `${ID.admin}@matrix.test`, password: MATRIX_PASSWORD },
     mintRefreshToken: async (userId) => {

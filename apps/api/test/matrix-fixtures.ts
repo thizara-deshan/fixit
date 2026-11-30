@@ -47,4 +47,9 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   auth_google: () => ({ query: { next: '/requests' } }),
   auth_google_callback: () => ({ query: { code: 'matrix', state: 'matrix' } }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
+  catalog_get: () => ({}),
+  providers_search: () => ({ query: { q: 'plumbing', loc: 'colombo' } }),
+  providers_featured: () => ({}),
+  providers_get: (w) => ({ params: { id: w.listings.provider } }),
+  providers_reviews: (w) => ({ params: { id: w.listings.provider }, query: { page: '1' } }),
 };
