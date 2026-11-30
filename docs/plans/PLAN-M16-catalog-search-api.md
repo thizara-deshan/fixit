@@ -1931,7 +1931,7 @@ VITE_MOCK_DOMAINS=providers,requests,reviews,admin
 ---
 
 ### T23 — M16 acceptance checks
-- [ ] done
+- [x] done
 **Files:** none (results go in your final report; a human records the manual ones in the M16 review)
 **Context:** `docs/milestones/M16-catalog-search-api.md` acceptance criteria; M05, M06, M07 acceptance criteria.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.
