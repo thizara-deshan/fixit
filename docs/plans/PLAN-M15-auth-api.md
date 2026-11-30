@@ -641,7 +641,7 @@ describe('rate-limit rules (ARCH §6.3)', () => {
 **Commit:** `git commit -m "feat(api): rate-limit rules table (M15-T9)"`
 
 ### T10 — `@RateLimit()` decorator and `RateLimitGuard` (global)
-- [ ] done
+- [x] done
 **Files:** `api/src/common/rate-limit/rate-limit.decorator.ts`, `api/src/common/rate-limit/rate-limit.guard.ts`, `api/src/common/rate-limit/rate-limit.guard.test.ts`, `api/src/app.module.ts`
 **Context:** D-1 (guard order Throttler → JwtAuth → Roles → RateLimit).
 **Do:**
