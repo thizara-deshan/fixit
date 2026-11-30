@@ -906,7 +906,7 @@ export class CatalogService {
 ---
 
 ### T10 — `SearchService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/search.service.ts`
 **Context:** ARCH §7.6 (`normalizeDiscoverQuery`), §2.6 `DiscoverResult` (`categoryCounts` has every active category, 0 included — as the mock); BR-02, BR-05, BR-08.
 **Do:** Create `api/src/modules/catalog/search.service.ts`:
