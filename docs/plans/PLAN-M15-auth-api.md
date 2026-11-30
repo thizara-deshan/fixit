@@ -538,7 +538,7 @@ describe('RateLimiter', () => {
 **Commit:** `git commit -m "feat(api): in-memory RateLimiter on the injected clock (M15-T8)"`
 
 ### T9 — Rate-limit rules table and keys
-- [ ] done
+- [x] done
 **Files:** `api/src/common/rate-limit/rules.ts`, `api/src/common/rate-limit/rules.test.ts`
 **Context:** ARCH §6.3 rate-limit table (exact numbers below); D-1.
 **Do:** create `rules.ts`:
