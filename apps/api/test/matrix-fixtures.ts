@@ -18,4 +18,5 @@ export type MatrixFixture = (world: MatrixWorld) => MatrixCall | Promise<MatrixC
  */
 export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   health: () => ({}),
+  auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

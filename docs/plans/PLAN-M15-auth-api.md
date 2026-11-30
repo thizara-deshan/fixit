@@ -1486,7 +1486,7 @@ export interface MatrixWorld {
 **Commit:** `git commit -m "test(api): matrix fixtures may be async and send headers (M15-T19)"`
 
 ### T20 — `POST /auth/login` (+ AuthModule wiring, matrix row)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/src/modules/auth/auth.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-login.int.test.ts`
 **Context:** F-01, A3, BR-41/42; ARCH §3.1, §6.1 Login (constant-time missing user, suspended checked after the password), §6.2; D-4; AC3, AC4.
 **Do:**
