@@ -1,5 +1,12 @@
 import type { Prisma } from '@prisma/client';
-import { orderAreas, type Category, type ProviderCard, type ProviderPublicProfile } from '@fixit/contracts';
+import {
+  displayNameOf,
+  orderAreas,
+  type Category,
+  type ProviderCard,
+  type ProviderPublicProfile,
+  type PublicReview,
+} from '@fixit/contracts';
 import { fromPrismaIcon } from '../../infra/prisma/enum-map';
 
 export const CATEGORY_SELECT = {
@@ -83,5 +90,36 @@ export function toPublicProfile(r: ProfileRow): ProviderPublicProfile | null {
     services: r.services.map((s) => ({ id: s.id, name: s.name, price: s.price, unit: s.unit })),
     areas: orderAreas(r.areas.map((a) => ({ id: a.town.id, name: a.town.name, isBase: a.isBase }))),
     ratingSummary: { rating: card.rating, reviewCount: card.reviewCount },
+  };
+}
+
+/** Only what a public review shows: the author's name (for the display name), never their id or email. */
+export const REVIEW_SELECT = {
+  id: true,
+  rating: true,
+  text: true,
+  createdAt: true,
+  replyText: true,
+  replyCreatedAt: true,
+  replyUpdatedAt: true,
+  author: { select: { fullName: true } },
+} satisfies Prisma.ReviewSelect;
+export type ReviewRow = Prisma.ReviewGetPayload<{ select: typeof REVIEW_SELECT }>;
+
+export function toPublicReview(r: ReviewRow): PublicReview {
+  return {
+    id: r.id,
+    authorDisplayName: displayNameOf(r.author.fullName),
+    rating: r.rating,
+    text: r.text,
+    createdAt: r.createdAt.toISOString(),
+    reply:
+      r.replyText !== null && r.replyCreatedAt !== null
+        ? {
+            text: r.replyText,
+            createdAt: r.replyCreatedAt.toISOString(),
+            updatedAt: (r.replyUpdatedAt ?? r.replyCreatedAt).toISOString(),
+          }
+        : null,
   };
 }

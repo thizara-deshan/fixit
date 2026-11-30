@@ -548,7 +548,7 @@ describe('toPublicProfile', () => {
 ---
 
 ### T6 — Mapper: public review
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/mappers.ts` (add), `api/src/modules/catalog/mappers.test.ts` (add)
 **Context:** ARCH §2.5 `PublicReview` (`authorDisplayName` "Sarah K."; never the author's email or id); contracts `displayNameOf`; `web/src/mocks/lib/profile.ts` `publicReviewsPage` (reply mapping: `updatedAt` falls back to `createdAt`).
 **Do:**

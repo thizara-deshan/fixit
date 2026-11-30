@@ -1,6 +1,14 @@
-import { ProviderCard, ProviderPublicProfile } from '@fixit/contracts';
+import { ProviderCard, ProviderPublicProfile, PublicReview } from '@fixit/contracts';
 import { describe, expect, it } from 'vitest';
-import { toCategory, toProviderCard, toPublicProfile, type CardRow, type ProfileRow } from './mappers';
+import {
+  toCategory,
+  toProviderCard,
+  toPublicProfile,
+  toPublicReview,
+  type CardRow,
+  type ProfileRow,
+  type ReviewRow,
+} from './mappers';
 
 const cardRow = (over: Partial<CardRow> = {}): CardRow => ({
   id: 'p01',
@@ -117,5 +125,40 @@ describe('toPublicProfile', () => {
   });
   it('null when the card is incomplete', () => {
     expect(toPublicProfile(profileRow({ startingPrice: null }))).toBeNull();
+  });
+});
+
+const reviewRow = (over: Partial<ReviewRow> = {}): ReviewRow => ({
+  id: 'v1',
+  rating: 5,
+  text: 'Fixed the leak in an hour.',
+  createdAt: new Date('2026-09-12T05:00:00.000Z'),
+  replyText: null,
+  replyCreatedAt: null,
+  replyUpdatedAt: null,
+  author: { fullName: 'Sarah Kumari Perera' },
+  ...over,
+});
+
+describe('toPublicReview', () => {
+  it('shows "First L." and no reply', () => {
+    const r = toPublicReview(reviewRow());
+    expect(r).toEqual({
+      id: 'v1',
+      authorDisplayName: 'Sarah P.',
+      rating: 5,
+      text: 'Fixed the leak in an hour.',
+      createdAt: '2026-09-12T05:00:00.000Z',
+      reply: null,
+    });
+    expect(PublicReview.safeParse(r).success).toBe(true);
+  });
+  it('maps a reply; updatedAt falls back to createdAt', () => {
+    const at = new Date('2026-09-13T05:00:00.000Z');
+    expect(toPublicReview(reviewRow({ replyText: 'Thanks!', replyCreatedAt: at })).reply).toEqual({
+      text: 'Thanks!',
+      createdAt: at.toISOString(),
+      updatedAt: at.toISOString(),
+    });
   });
 });
