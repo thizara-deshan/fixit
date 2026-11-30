@@ -1910,7 +1910,7 @@ describe('GET /providers/:id/reviews (decision 003, AC6)', () => {
 ---
 
 ### T22 — Web: `catalog` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`providers,requests,reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time" (M16 row); ARCH §4.4, D23. MSW `catalog` handlers stay registered for web tests (`web/src/mocks/node.ts` uses all handlers).
 **Do:**
