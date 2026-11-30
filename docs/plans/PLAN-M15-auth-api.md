@@ -809,7 +809,7 @@ export const signAccessToken = (sub: string, roles: Role[], sid?: string): strin
 **Commit:** `git commit -m "feat(api): AuthUser.sessionId from the sid claim (M15-T11)"`
 
 ### T12 — `Me` mapper (`ME_SELECT`, `toMe`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/mappers.ts`, `api/src/modules/account/mappers.test.ts`
 **Context:** ARCH §2.5 `Me`, D11 (`deriveRoles`), milestone note "`Me` is built by a mapper with `deriveRoles()`"; mock `web/src/mocks/lib/me.ts` (same rules: authMethods, rejectionReason only when rejected).
 **Do:** create `mappers.ts`:
