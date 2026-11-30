@@ -266,7 +266,7 @@ describe('auth factories (M15)', () => {
 **Commit:** `git commit -m "feat(api): invalidCredentials and rateLimited errors (M15-T5)"`
 
 ### T6 — Auth email templates
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/mail/templates/auth.ts`, `api/src/infra/mail/templates/auth.test.ts`
 **Context:** SPEC §8.6 subjects `Confirm your email for Fixit`, `Reset your Fixit password`; ARCH §7.8 (plain text + minimal HTML); D-8.
 **Do:** create `api/src/infra/mail/templates/auth.ts`:
