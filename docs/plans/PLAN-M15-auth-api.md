@@ -992,7 +992,7 @@ export class AccountModule {}
 **Commit:** `git commit -m "feat(api): MeService (M15-T13)"`
 
 ### T14 — Cookie helpers
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/cookies.ts`, `api/src/modules/auth/cookies.test.ts`
 **Context:** ARCH §6.2 (`fx_rt`: `HttpOnly; Secure(COOKIE_SECURE); SameSite=Lax; Path=/api/auth; Max-Age=30d`), D-3 (`fx_gs`).
 **Do:** `cookies.ts`:
