@@ -40,6 +40,7 @@ function send(ep: EndpointDef, call: MatrixCall, persona: Persona, w: MatrixWorl
             ? agent.patch(url)
             : agent.delete(url);
   if (persona !== 'anon') req.set(bearer(signAccessToken(w.users[persona].id, PERSONA_ROLES[persona])));
+  if (call.headers) req.set(call.headers);
   if (call.query) req.query(call.query);
   return call.body === undefined ? req : req.send(call.body as object);
 }
@@ -62,7 +63,7 @@ for (const ep of Object.values(ENDPOINTS) as EndpointDef[]) {
   describe(`${ep.method} ${ep.path}`, () => {
     for (const persona of PERSONAS)
       it(persona, async () => {
-        const res = await send(ep, fixture(world), persona, world);
+        const res = await send(ep, await fixture(world), persona, world);
         const exp = expectedFor(ep, persona);
         expect(exp.accepts(res.status), `${persona} got ${String(res.status)}, expected ${exp.label}`).toBe(
           true,

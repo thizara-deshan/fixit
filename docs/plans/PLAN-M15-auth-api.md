@@ -1430,7 +1430,7 @@ export const refreshWith = (server: Server, refresh: string) =>
 **Commit:** `git commit -m "test(api): harness options and auth test helpers (M15-T18)"`
 
 ### T19 — Matrix plumbing: headers, async fixtures, passwords, token minting
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`, `api/test/matrix-fixtures.ts`, `api/test/authz-matrix.int.test.ts`
 **Context:** ARCH §9.3; D-9.
 **Do:**

@@ -1,12 +1,16 @@
 import type { EndpointId } from '@fixit/contracts';
+import { TEST_ENV_VARS } from './env';
 import type { MatrixWorld } from './world';
+
+export const SAME_ORIGIN = { Origin: TEST_ENV_VARS.APP_ORIGIN };
 
 export interface MatrixCall {
   params?: Record<string, string>;
   query?: Record<string, string>;
   body?: unknown;
+  headers?: Record<string, string>;
 }
-export type MatrixFixture = (world: MatrixWorld) => MatrixCall;
+export type MatrixFixture = (world: MatrixWorld) => MatrixCall | Promise<MatrixCall>;
 
 /**
  * One row per ENDPOINTS id that has a Nest route: a VALID call for the owning persona (ARCH §9.3).
