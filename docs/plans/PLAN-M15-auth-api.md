@@ -456,7 +456,7 @@ describe('NotificationsService', () => {
 **Commit:** `git commit -m "feat(api): NotificationsService for auth emails (M15-T7)"`
 
 ### T8 — `RateLimiter` (in-memory fixed window on the Clock)
-- [ ] done
+- [x] done
 **Files:** `api/src/common/rate-limit/rate-limiter.ts`, `api/src/common/rate-limit/rate-limiter.test.ts`
 **Context:** D-1; ARCH §6.3.
 **Do:** create `rate-limiter.ts`:
