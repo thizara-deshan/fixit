@@ -7,6 +7,7 @@ import {
   RegisterBody,
   ConfirmEmailBody,
   ConfirmEmailResult,
+  ForgotPasswordBody,
 } from '@fixit/contracts';
 import { AppError } from '../../common/errors/app-error';
 import type { AuthUser } from '../../common/auth/auth-user';
@@ -112,5 +113,13 @@ export class AuthController {
     const raw = readCookie(req, REFRESH_COOKIE);
     if (raw !== null) await this.auth.logout(raw);
     clearRefreshCookie(res, this.env);
+  }
+
+  @Public()
+  @RateLimit('forgotPassword')
+  @Post('forgot-password')
+  @HttpCode(204)
+  async forgotPassword(@ZBody(ForgotPasswordBody) body: ForgotPasswordBody): Promise<void> {
+    await this.auth.forgotPassword(body);
   }
 }

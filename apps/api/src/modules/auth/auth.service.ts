@@ -6,6 +6,7 @@ import type {
   RegisterBody,
   ConfirmEmailBody,
   ConfirmEmailResult,
+  ForgotPasswordBody,
 } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { AppError } from '../../common/errors/app-error';
@@ -166,5 +167,16 @@ export class AuthService {
   /** A4: revokes the presented token's family (if it maps to one). */
   async logout(raw: string): Promise<void> {
     await this.tokens.revokeByRaw(raw);
+  }
+
+  /** A7: always 204. Any existing account (Google-only too) gets a 1-hour link. */
+  async forgotPassword(body: ForgotPasswordBody): Promise<void> {
+    const user = await this.prisma.user.findUnique({
+      where: { email: body.email },
+      select: { id: true, email: true, fullName: true },
+    });
+    if (!user) return;
+    const raw = await issueEmailToken(this.prisma, user.id, 'reset_password', this.clock.now());
+    await this.notifications.passwordReset(user, raw);
   }
 }

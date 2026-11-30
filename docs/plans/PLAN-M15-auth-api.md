@@ -2282,7 +2282,7 @@ describe('POST /api/auth/logout', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/logout (M15-T27)"`
 
 ### T28 — `POST /auth/forgot-password`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-password.int.test.ts`
 **Context:** A7, S9 (no enumeration); ARCH §6.1 Forgot (Google-only accounts get a link too); D-6; SPEC §8.6.
 **Do:**
