@@ -27,6 +27,8 @@ import {
   RegisterBody,
   ResetPasswordBody,
   UpdateMeBody,
+  GoogleCallbackQuery,
+  GoogleStartQuery,
 } from './auth/schemas';
 import {
   CatalogResponse,
@@ -145,7 +147,7 @@ export const ENDPOINTS = {
     path: '/auth/google',
     access: ['public'],
     owner: 'none',
-    query: z.object({ next: z.string().optional(), intent: z.enum(['provider']).optional() }),
+    query: GoogleStartQuery,
     refs: ['F-02', 'S5', 'S6', 'A2'],
   }, // 302, browser navigation
   auth_google_callback: {
@@ -155,6 +157,7 @@ export const ENDPOINTS = {
     path: '/auth/google/callback',
     access: ['public'],
     owner: 'none',
+    query: GoogleCallbackQuery,
     refs: ['F-02'],
   }, // 302
   auth_confirm_email: {

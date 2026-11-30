@@ -95,7 +95,7 @@ ARCHITECTURE §6.3 names `@nestjs/throttler` for the rate-limit table, §6.2 lis
 **Commit:** `git commit -m "docs: decision 008 auth API details (M15-T1)"`
 
 ### T2 — Contracts: `sid` claim, Google query schemas, email-token TTLs
-- [ ] done
+- [x] done
 **Files:** `contracts/src/auth/schemas.ts`, `contracts/src/auth/schemas.test.ts`, `contracts/src/auth/tokens.ts`, `contracts/src/auth/tokens.test.ts`, `contracts/src/endpoints.ts`, `contracts/src/index.ts`
 **Context:** D-2, D-3, D-6; ARCH §2.5 `AccessTokenClaims`, §3.1 Google rows.
 **Do:**

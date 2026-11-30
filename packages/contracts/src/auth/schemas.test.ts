@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  AccessTokenClaims,
   ChangePasswordForm,
+  GoogleCallbackQuery,
+  GoogleStartQuery,
   LoginBody,
   RegisterBody,
   ResetPasswordForm,
@@ -102,5 +105,29 @@ describe('UpdateMeBody', () => {
     expect(UpdateMeBody.parse({ mobile: '077 123 4567' }).mobile).toBe('+94771234567');
     expect(UpdateMeBody.parse({ mobile: '' }).mobile).toBeNull();
     expect(UpdateMeBody.parse({}).mobile).toBeUndefined();
+  });
+});
+
+describe('AccessTokenClaims (decision 008)', () => {
+  it('accepts tokens with and without sid', () => {
+    expect(AccessTokenClaims.parse({ sub: 'u-1', roles: ['customer'], iat: 1, exp: 2 }).sid).toBeUndefined();
+    expect(
+      AccessTokenClaims.parse({ sub: 'u-1', roles: ['customer'], sid: 'fam-1', iat: 1, exp: 2 }).sid,
+    ).toBe('fam-1');
+  });
+});
+
+describe('Google query schemas', () => {
+  it('ignores bad start values', () => {
+    expect(GoogleStartQuery.parse({ next: '/requests', intent: 'admin' })).toEqual({ next: '/requests' });
+    expect(GoogleStartQuery.parse({ next: ['a', 'b'] })).toEqual({});
+  });
+  it('never fails on the callback', () => {
+    expect(GoogleCallbackQuery.parse({ code: 'c', state: 's' })).toEqual({ code: 'c', state: 's' });
+    expect(
+      GoogleCallbackQuery.parse({ code: ['x'], state: 'x'.repeat(600), error: 'access_denied' }),
+    ).toEqual({
+      error: 'access_denied',
+    });
   });
 });
