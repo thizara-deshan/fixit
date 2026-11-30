@@ -142,4 +142,24 @@ export class AuthService {
     const raw = await issueEmailToken(this.prisma, user.id, 'confirm_email', this.clock.now());
     await this.notifications.confirmEmail(row, raw);
   }
+
+  /** ARCH §6.2. Any refusal is 401; the controller clears the cookie. */
+  async refresh(raw: string | null, userAgent: string | null): Promise<IssuedSession> {
+    if (raw === null) throw AppError.unauthenticated();
+    const rotated = await this.tokens.rotate(raw, userAgent);
+    if (!rotated.ok) throw AppError.unauthenticated();
+    const user = await this.prisma.user.findUnique({
+      where: { id: rotated.userId },
+      select: { status: true },
+    });
+    if (!user) throw AppError.unauthenticated();
+    if (user.status === 'suspended') {
+      await this.tokens.revokeFamily(rotated.familyId);
+      throw AppError.suspended();
+    }
+    return {
+      session: await this.sessionFor(rotated.userId, rotated.familyId),
+      refreshToken: rotated.refreshToken,
+    };
+  }
 }

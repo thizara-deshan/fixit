@@ -32,5 +32,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     body: { token: await w.mintEmailToken(w.users.customer.id, 'confirm_email') },
   }),
   auth_resend_confirmation: () => ({}),
+  auth_refresh: async (w) => ({
+    headers: { ...SAME_ORIGIN, Cookie: `fx_rt=${await w.mintRefreshToken(w.users.customer.id)}` },
+  }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

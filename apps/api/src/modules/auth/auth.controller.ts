@@ -8,6 +8,7 @@ import {
   ConfirmEmailBody,
   ConfirmEmailResult,
 } from '@fixit/contracts';
+import { AppError } from '../../common/errors/app-error';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { Public } from '../../common/decorators/public';
@@ -19,7 +20,8 @@ import { RateLimit } from '../../common/rate-limit/rate-limit.decorator';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env.schema';
 import { AuthService } from './auth.service';
-import { setRefreshCookie, userAgentOf } from './cookies';
+import { isSameOriginRequest } from './origin';
+import { setRefreshCookie, userAgentOf, clearRefreshCookie, readCookie, REFRESH_COOKIE } from './cookies';
 
 @Controller('auth')
 export class AuthController {
@@ -84,5 +86,21 @@ export class AuthController {
   @HttpCode(204)
   async resendConfirmation(@CurrentUser() user: AuthUser): Promise<void> {
     await this.auth.resendConfirmation(user);
+  }
+
+  @Public()
+  @RateLimit('refresh')
+  @Post('refresh')
+  @HttpCode(200)
+  async refresh(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response): Promise<AuthSession> {
+    if (!isSameOriginRequest(req.headers, this.env.APP_ORIGIN)) throw AppError.unauthenticated(); // AC8
+    try {
+      const issued = await this.auth.refresh(readCookie(req, REFRESH_COOKIE), userAgentOf(req));
+      setRefreshCookie(res, this.env, issued.refreshToken);
+      return respond(AuthSession, issued.session);
+    } catch (e) {
+      clearRefreshCookie(res, this.env);
+      throw e;
+    }
   }
 }

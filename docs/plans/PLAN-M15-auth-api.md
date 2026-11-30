@@ -2087,7 +2087,7 @@ describe('POST /api/auth/resend-confirmation', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/resend-confirmation (M15-T25)"`
 
 ### T26 — `POST /auth/refresh` (rotation, reuse detection, Origin check)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-session.int.test.ts`
 **Context:** ARCH §6.1 Refresh, §6.2; D13; D-5; AC4, AC8.
 **Do:**
