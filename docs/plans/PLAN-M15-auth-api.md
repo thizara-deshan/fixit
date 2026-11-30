@@ -178,7 +178,7 @@ describe('AUTH_TOKEN_TTL_MS', () => {
 **Commit:** `git commit -m "feat(contracts): sid claim, Google query schemas, auth token TTLs (M15-T2)"`
 
 ### T3 — API dependencies and `cookie-parser`
-- [ ] done
+- [x] done
 **Files:** `api/package.json`, `api/src/app.setup.ts`
 **Context:** ARCH D15 (`cookie-parser`, `google-auth-library`).
 **Do:**
