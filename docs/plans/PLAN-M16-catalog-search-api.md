@@ -88,7 +88,7 @@ The API and the MSW `catalog` handlers return the same ids, counts and order for
 ---
 
 ### T2 — Test oracle over the fixture world
-- [ ] done
+- [x] done
 **Files:** `api/test/catalog-oracle.ts`, `api/test/catalog-oracle.test.ts`
 **Context:** ARCH §7.6 "SQL order equals `compareProviders()` on the fixture world"; D-1; the M06 mock `web/src/mocks/lib/discover.ts` (same filter logic, here over `World` instead of the mock db); `api/prisma/seed-world.ts` (how aggregates and `searchText` are computed for the DB).
 **Do:**
