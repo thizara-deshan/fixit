@@ -1708,7 +1708,7 @@ describe('a provider whose user is suspended disappears (BR-41, AC5)', () => {
 ---
 
 ### T20 — Public profile integration test
-- [ ] done
+- [x] done
 **Files:** `api/test/profile.int.test.ts`
 **Context:** Milestone AC1 (suspended/draft → 404); M07 AC1 (`Owned & run by Marcus Bell`, base town first then alphabetical, `Starting at` LKR 2,500 / hour), AC6 (`/providers/unknown`, a suspended provider, Kasun's draft → not found); D-5. Fixture facts (guarded in T2): p11 = Kasun's draft, p14 = owner suspended, p13 = paused.
 **Do:** Create `api/test/profile.int.test.ts`:
