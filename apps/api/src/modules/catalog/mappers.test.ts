@@ -1,6 +1,6 @@
-import { ProviderCard } from '@fixit/contracts';
+import { ProviderCard, ProviderPublicProfile } from '@fixit/contracts';
 import { describe, expect, it } from 'vitest';
-import { toCategory, toProviderCard, type CardRow } from './mappers';
+import { toCategory, toProviderCard, toPublicProfile, type CardRow, type ProfileRow } from './mappers';
 
 const cardRow = (over: Partial<CardRow> = {}): CardRow => ({
   id: 'p01',
@@ -73,5 +73,49 @@ describe('toProviderCard', () => {
     expect(toProviderCard(cardRow({ businessName: null }))).toBeNull();
     expect(toProviderCard(cardRow({ category: null }))).toBeNull();
     expect(toProviderCard(cardRow({ baseTown: null }))).toBeNull();
+  });
+});
+
+const profileRow = (over: Partial<ProfileRow> = {}): ProfileRow => ({
+  ...cardRow(),
+  user: { fullName: 'Marcus Bell' },
+  services: [
+    { id: 'p01-s1', name: 'Leak repair', price: 2500, unit: 'per_hour' },
+    { id: 'p01-s2', name: 'Water heater install', price: 30000, unit: 'fixed' },
+  ],
+  areas: [
+    { isBase: false, town: { id: 'nugegoda', name: 'Nugegoda' } },
+    { isBase: true, town: { id: 'colombo', name: 'Colombo' } },
+    { isBase: false, town: { id: 'dehiwala-mount-lavinia', name: 'Dehiwala-Mount Lavinia' } },
+  ],
+  ...over,
+});
+
+describe('toPublicProfile', () => {
+  it('adds owner, services, ordered areas and the rating summary', () => {
+    const p = toPublicProfile(profileRow());
+    expect(p).toMatchObject({
+      ownerName: 'Marcus Bell',
+      services: [
+        { id: 'p01-s1', name: 'Leak repair', price: 2500, unit: 'per_hour' },
+        { id: 'p01-s2', name: 'Water heater install', price: 30000, unit: 'fixed' },
+      ],
+      areas: [
+        { id: 'colombo', name: 'Colombo', isBase: true },
+        { id: 'dehiwala-mount-lavinia', name: 'Dehiwala-Mount Lavinia', isBase: false },
+        { id: 'nugegoda', name: 'Nugegoda', isBase: false },
+      ],
+      ratingSummary: { rating: 4.9, reviewCount: 212 },
+    });
+    expect(ProviderPublicProfile.safeParse(p).success).toBe(true);
+  });
+  it('summary says New (null) with no reviews', () => {
+    expect(toPublicProfile(profileRow({ reviewCount: 0, ratingAvg: null }))?.ratingSummary).toEqual({
+      rating: null,
+      reviewCount: 0,
+    });
+  });
+  it('null when the card is incomplete', () => {
+    expect(toPublicProfile(profileRow({ startingPrice: null }))).toBeNull();
   });
 });

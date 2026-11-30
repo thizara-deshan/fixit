@@ -1,5 +1,5 @@
 import type { Prisma } from '@prisma/client';
-import type { Category, ProviderCard } from '@fixit/contracts';
+import { orderAreas, type Category, type ProviderCard, type ProviderPublicProfile } from '@fixit/contracts';
 import { fromPrismaIcon } from '../../infra/prisma/enum-map';
 
 export const CATEGORY_SELECT = {
@@ -59,5 +59,29 @@ export function toProviderCard(r: CardRow): ProviderCard | null {
     rating: r.reviewCount > 0 ? r.ratingAvg : null, // BR-27
     reviewCount: r.reviewCount,
     startingPrice: { amount: r.startingPrice, unit: r.startingUnit },
+  };
+}
+
+export const PROFILE_SELECT = {
+  ...CARD_SELECT,
+  user: { select: { fullName: true } },
+  services: {
+    select: { id: true, name: true, price: true, unit: true },
+    orderBy: [{ createdAt: 'asc' as const }, { id: 'asc' as const }],
+  },
+  areas: { select: { isBase: true, town: { select: { id: true, name: true } } } },
+} satisfies Prisma.ProviderProfileSelect;
+export type ProfileRow = Prisma.ProviderProfileGetPayload<{ select: typeof PROFILE_SELECT }>;
+
+/** S3 public profile; null when the card is incomplete (never for a LISTED_WHERE row). */
+export function toPublicProfile(r: ProfileRow): ProviderPublicProfile | null {
+  const card = toProviderCard(r);
+  if (card === null) return null;
+  return {
+    ...card,
+    ownerName: r.user.fullName,
+    services: r.services.map((s) => ({ id: s.id, name: s.name, price: s.price, unit: s.unit })),
+    areas: orderAreas(r.areas.map((a) => ({ id: a.town.id, name: a.town.name, isBase: a.isBase }))),
+    ratingSummary: { rating: card.rating, reviewCount: card.reviewCount },
   };
 }

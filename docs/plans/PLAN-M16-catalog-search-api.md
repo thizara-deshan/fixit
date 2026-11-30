@@ -464,7 +464,7 @@ describe('toProviderCard', () => {
 ---
 
 ### T5 — Mapper: public profile
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/mappers.ts` (add), `api/src/modules/catalog/mappers.test.ts` (add)
 **Context:** ARCH §2.5 `ProviderPublicProfile`; SPEC S3.E13 areas: base first, rest alphabetical (contracts `orderAreas`); M07 AC1 `Owned & run by Marcus Bell` (= `ownerName`, the owner's full name); `web/src/mocks/lib/profile.ts` `toPublicProfile`.
 **Do:**
