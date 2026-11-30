@@ -45,5 +45,6 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   me_update: () => ({ body: { fullName: 'Matrix Person' } }),
   me_password: () => ({ body: { currentPassword: MATRIX_PASSWORD, newPassword: 'demo5678' } }),
   auth_google: () => ({ query: { next: '/requests' } }),
+  auth_google_callback: () => ({ query: { code: 'matrix', state: 'matrix' } }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

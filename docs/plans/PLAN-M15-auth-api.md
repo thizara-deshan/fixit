@@ -2963,7 +2963,7 @@ describe('GET /api/auth/google', () => {
 **Commit:** `git commit -m "feat(api): GET /auth/google with PKCE state cookie (M15-T33)"`
 
 ### T34 — `GET /auth/google/callback`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/google.service.ts`, `api/src/modules/auth/google.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-google.int.test.ts`
 **Context:** F-02 ("Google email counts as confirmed"), A2; ARCH §6.1 Google (find by `googleSub`, else link by email setting `emailConfirmedAt`, else create confirmed; admin → error; suspended → `/login?error=suspended`; refresh cookie; 302 `/auth/google/done?next=`); D-3; AC7.
 **Do:**
