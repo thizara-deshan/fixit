@@ -1085,7 +1085,7 @@ If `readCookie({ cookies: undefined }, …)` does not type-check, change the tes
 **Commit:** `git commit -m "feat(api): auth cookie helpers (M15-T14)"`
 
 ### T15 — Same-origin check for refresh/logout
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/origin.ts`, `api/src/modules/auth/origin.test.ts`
 **Context:** ARCH §6.1 Refresh ("Requires `Origin`/`Sec-Fetch-Site` same-origin"), D13; D-5; milestone AC8.
 **Do:** `origin.ts`:
