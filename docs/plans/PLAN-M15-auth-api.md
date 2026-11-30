@@ -66,7 +66,7 @@ Planner's decisions the executor must follow (T1 records D-1…D-3 as decision 0
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 008
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/008-auth-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §6.2 (claims), §6.3 (rate limits via `@nestjs/throttler`), §6.1 (Google).
 **Do:**
