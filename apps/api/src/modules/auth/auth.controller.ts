@@ -1,6 +1,6 @@
 import { Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import type { Response } from 'express';
-import { AuthSession, LoginBody, Me } from '@fixit/contracts';
+import { AuthSession, LoginBody, Me, RegisterBody } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { Public } from '../../common/decorators/public';
@@ -53,5 +53,13 @@ export class AuthController {
   @Get('me')
   async me(@CurrentUser() user: AuthUser): Promise<Me> {
     return respond(Me, await this.auth.currentUser(user.id));
+  }
+
+  @Public()
+  @RateLimit('register')
+  @Post('register')
+  @HttpCode(204)
+  async register(@ZBody(RegisterBody) body: RegisterBody): Promise<void> {
+    await this.auth.register(body);
   }
 }

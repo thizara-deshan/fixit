@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type { EndpointId } from '@fixit/contracts';
 import { TEST_ENV_VARS } from './env';
 import type { MatrixWorld } from './world';
@@ -20,5 +21,12 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   health: () => ({}),
   auth_admin_login: (w) => ({ body: { email: w.admin.email, password: w.admin.password } }),
   auth_me: () => ({}),
+  auth_register: () => ({
+    body: {
+      fullName: 'Matrix Signup',
+      email: `m-reg-${randomUUID().slice(0, 8)}@matrix.test`,
+      password: 'demo1234',
+    },
+  }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

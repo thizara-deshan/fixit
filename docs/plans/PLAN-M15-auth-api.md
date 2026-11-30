@@ -1840,7 +1840,7 @@ If a fixture value differs (e.g. Kasun's step or p01's business name), read it f
 **Commit:** `git commit -m "feat(api): GET /auth/me (M15-T22)"`
 
 ### T23 — `POST /auth/register`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-register.int.test.ts`
 **Context:** F-01, A1, BR-35; ARCH §6.1 Register (argon2id, user active + unconfirmed, confirm token 24 h, email the link), D-4, D-6, D-8; SPEC §8.6 subject; M04 AC1.
 **Do:**
@@ -3312,7 +3312,8 @@ describe('resolveActor with a real API access token (AC5, D2)', () => {
   1. Relax the test to `expect.arrayContaining([...])` (still checks the SPEC copy; I did not apply it because it changes a plan-provided assertion).
   2. Dedupe identical messages per field in the contracts error mapping / `ZodValidationPipe` (changes M14 behaviour and its test; outside M15 scope).
   3. Make `Password` in contracts emit one message (contracts change, affects web forms; outside M15 scope).
-- **State:** T23 changes are in the working tree, uncommitted, with the plan's original assertion. T1–T22 are committed.
+- **Resolution:** user chose option 1 (arrayContaining); applied in T23.
+- **State (before resolution):** T23 changes are in the working tree, uncommitted, with the plan's original assertion. T1–T22 are committed.
 
 
 ## Nice-to-haves (not tasks)

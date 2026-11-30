@@ -1,12 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AuthSession, LoginBody, Me } from '@fixit/contracts';
+import type { AuthSession, LoginBody, Me, RegisterBody } from '@fixit/contracts';
 import { AppError } from '../../common/errors/app-error';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env.schema';
+import { Clock } from '../../infra/clock/clock';
 import { hashPassword, verifyPassword } from '../../infra/crypto/password';
 import { randomToken } from '../../infra/crypto/tokens';
+import { prismaErrorCode } from '../../infra/prisma/errors';
 import { PrismaService } from '../../infra/prisma/prisma.service';
 import { MeService } from '../account/me.service';
+import { NotificationsService } from '../notifications/notifications.service';
+import { issueEmailToken } from './email-tokens.repo';
 import { TokensService } from './tokens.service';
 
 export interface IssuedSession {
@@ -27,6 +31,8 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly tokens: TokensService,
     private readonly me: MeService,
+    private readonly clock: Clock,
+    private readonly notifications: NotificationsService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -79,5 +85,27 @@ export class AuthService {
 
   currentUser(userId: string): Promise<Me> {
     return this.me.load(userId);
+  }
+
+  /** A1. Email is lowercased by the contract; the unique index backs up the pre-check. */
+  async register(body: RegisterBody): Promise<void> {
+    const taken = await this.prisma.user.findUnique({ where: { email: body.email }, select: { id: true } });
+    if (taken) throw AppError.conflict('email_taken');
+    const passwordHash = await hashPassword(body.password);
+    const now = this.clock.now();
+    let raw: string;
+    try {
+      raw = await this.prisma.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: { email: body.email, fullName: body.fullName, passwordHash },
+          select: { id: true },
+        });
+        return issueEmailToken(tx, user.id, 'confirm_email', now);
+      });
+    } catch (e) {
+      if (prismaErrorCode(e) === 'P2002') throw AppError.conflict('email_taken');
+      throw e;
+    }
+    await this.notifications.confirmEmail({ email: body.email, fullName: body.fullName }, raw); // after commit, never throws
   }
 }
