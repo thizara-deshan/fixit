@@ -1971,7 +1971,7 @@ describe('POST /api/auth/register', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/register with confirmation email (M15-T23)"`
 
 ### T24 — `POST /auth/confirm-email`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-register.int.test.ts`
 **Context:** A6, S8; ARCH §6.1 Confirm; D-6; M04 AC2 (reopening → already confirmed; tampered → expired state, i.e. `token_invalid`).
 **Do:**

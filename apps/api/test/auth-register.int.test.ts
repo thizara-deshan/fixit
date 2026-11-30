@@ -1,3 +1,4 @@
+import { ConfirmEmailResult } from '@fixit/contracts';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RateLimiter } from '../src/common/rate-limit/rate-limiter';
@@ -68,5 +69,29 @@ describe('POST /api/auth/register', () => {
     expect((await register('mailfail@reg.test')).status).toBe(204);
     expect(await h.prisma.user.count({ where: { email: 'mailfail@reg.test' } })).toBe(1);
     spy.mockRestore();
+  });
+});
+
+describe('POST /api/auth/confirm-email', () => {
+  const confirm = (token: string) => request(h.server).post('/api/auth/confirm-email').send({ token });
+  it('confirms once, then answers already_confirmed (M04 AC2)', async () => {
+    await register('confirm@reg.test');
+    const token = tokenFromMail(h.mail.last()?.text ?? '');
+    const first = await confirm(token);
+    expect([first.status, ConfirmEmailResult.parse(first.body).status]).toEqual([200, 'confirmed']);
+    const user = await h.prisma.user.findUniqueOrThrow({ where: { email: 'confirm@reg.test' } });
+    expect(user.emailConfirmedAt).toEqual(TEST_NOW);
+    expect(ConfirmEmailResult.parse((await confirm(token)).body).status).toBe('already_confirmed');
+  });
+  it('tampered token → 422 token_invalid', async () => {
+    const res = await confirm('x'.repeat(43));
+    expect(res.status).toBe(422);
+    expect(errorOf(res)).toMatchObject({ code: 'RULE_VIOLATION', details: { rule: 'token_invalid' } });
+  });
+  it('expired after 24 h → 422 token_invalid', async () => {
+    await register('late@reg.test');
+    const token = tokenFromMail(h.mail.last()?.text ?? '');
+    h.clock.advance(86_400_000);
+    expect(errorOf(await confirm(token)).details?.rule).toBe('token_invalid');
   });
 });

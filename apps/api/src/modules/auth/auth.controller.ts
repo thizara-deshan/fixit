@@ -1,6 +1,13 @@
 import { Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import type { Response } from 'express';
-import { AuthSession, LoginBody, Me, RegisterBody } from '@fixit/contracts';
+import {
+  AuthSession,
+  LoginBody,
+  Me,
+  RegisterBody,
+  ConfirmEmailBody,
+  ConfirmEmailResult,
+} from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { Public } from '../../common/decorators/public';
@@ -61,5 +68,13 @@ export class AuthController {
   @HttpCode(204)
   async register(@ZBody(RegisterBody) body: RegisterBody): Promise<void> {
     await this.auth.register(body);
+  }
+
+  @Public()
+  @RateLimit('confirmEmail')
+  @Post('confirm-email')
+  @HttpCode(200)
+  async confirmEmail(@ZBody(ConfirmEmailBody) body: ConfirmEmailBody): Promise<ConfirmEmailResult> {
+    return respond(ConfirmEmailResult, await this.auth.confirmEmail(body));
   }
 }

@@ -1,5 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AuthSession, LoginBody, Me, RegisterBody } from '@fixit/contracts';
+import type {
+  AuthSession,
+  LoginBody,
+  Me,
+  RegisterBody,
+  ConfirmEmailBody,
+  ConfirmEmailResult,
+} from '@fixit/contracts';
 import { AppError } from '../../common/errors/app-error';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env.schema';
@@ -10,7 +17,7 @@ import { prismaErrorCode } from '../../infra/prisma/errors';
 import { PrismaService } from '../../infra/prisma/prisma.service';
 import { MeService } from '../account/me.service';
 import { NotificationsService } from '../notifications/notifications.service';
-import { issueEmailToken } from './email-tokens.repo';
+import { issueEmailToken, findEmailToken, isUsable } from './email-tokens.repo';
 import { TokensService } from './tokens.service';
 
 export interface IssuedSession {
@@ -107,5 +114,19 @@ export class AuthService {
       throw e;
     }
     await this.notifications.confirmEmail({ email: body.email, fullName: body.fullName }, raw); // after commit, never throws
+  }
+
+  /** A6. Reopening the link after confirming → already_confirmed (D-6). */
+  async confirmEmail(body: ConfirmEmailBody): Promise<ConfirmEmailResult> {
+    const now = this.clock.now();
+    const token = await findEmailToken(this.prisma, body.token, 'confirm_email');
+    if (!token) throw AppError.rule('token_invalid');
+    if (token.user.emailConfirmedAt !== null) return { status: 'already_confirmed' };
+    if (!isUsable(token, now)) throw AppError.rule('token_invalid');
+    await this.prisma.$transaction([
+      this.prisma.user.update({ where: { id: token.userId }, data: { emailConfirmedAt: now } }),
+      this.prisma.authToken.update({ where: { id: token.id }, data: { usedAt: now } }),
+    ]);
+    return { status: 'confirmed' };
   }
 }

@@ -28,5 +28,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
       password: 'demo1234',
     },
   }),
+  auth_confirm_email: async (w) => ({
+    body: { token: await w.mintEmailToken(w.users.customer.id, 'confirm_email') },
+  }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };
