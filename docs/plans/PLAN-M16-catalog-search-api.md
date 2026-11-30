@@ -630,7 +630,7 @@ describe('toPublicReview', () => {
 ---
 
 ### T7 — Search SQL fragments (`search.repo.ts`, builders)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/search.repo.ts`, `api/src/modules/catalog/search.repo.test.ts`
 **Context:** ARCH §7.6; BR-03 (free text), BR-04 (town via service areas), BR-05 (filters, counts), BR-06 (sorts); D-3, D-4; contracts `NormalizedDiscover` (`search/match.ts`).
 **Do:**
