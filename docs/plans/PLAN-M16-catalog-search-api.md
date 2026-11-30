@@ -958,7 +958,7 @@ export class SearchService {
 ---
 
 ### T11 — `ProfileService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/profile.service.ts`
 **Context:** ARCH §3.2 `/providers/:id` (unlisted/suspended/draft → 404) and `/providers/:id/reviews` (visible only; provider listed); decision 003 (`reviewsWindow`, `reviewsTotalPages`; `page` echoed as `max(page, 1)` like the mock); D-1, D-5; BR-41; `web/src/mocks/lib/profile.ts` (same behaviour, newest first, ties by id desc).
 **Do:** Create `api/src/modules/catalog/profile.service.ts`:
