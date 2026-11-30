@@ -6,4 +6,6 @@ export interface AuthUser {
   roles: Role[];
   providerId: string | null;
   emailConfirmed: boolean;
+  /** Refresh-token family of this access token (`sid`, decision 008); null for tokens without one. */
+  sessionId: string | null;
 }

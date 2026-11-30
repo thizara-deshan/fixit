@@ -136,6 +136,7 @@ describe('JwtAuthGuard', () => {
       roles: ['customer', 'provider'],
       providerId: 'p-prov',
       emailConfirmed: true,
+      sessionId: null,
     });
     const draft = await request(s).get('/probe/me').set(tok('u-draft'));
     expect(draft.body).toEqual({
@@ -143,9 +144,17 @@ describe('JwtAuthGuard', () => {
       roles: ['customer'],
       providerId: 'p-draft',
       emailConfirmed: true,
+      sessionId: null,
     });
     const unconfirmed = await request(s).get('/probe/me').set(tok('u-unconfirmed'));
     expect((unconfirmed.body as AuthUser).emailConfirmed).toBe(false);
+  });
+  it('exposes the sid claim as sessionId', async () => {
+    const s = await boot([JwtAuthGuard]);
+    const res = await request(s)
+      .get('/probe/me')
+      .set(bearer(signAccessToken('u-cust', ['customer'], 'fam-1')));
+    expect((res.body as AuthUser).sessionId).toBe('fam-1');
   });
 });
 

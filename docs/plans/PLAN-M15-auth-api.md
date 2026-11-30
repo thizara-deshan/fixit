@@ -768,7 +768,7 @@ If the AllExceptionsFilter needs other providers to compile, **STOP** and write 
 **Commit:** `git commit -m "feat(api): RateLimit decorator and global guard (M15-T10)"`
 
 ### T11 — `AuthUser.sessionId` from the `sid` claim
-- [ ] done
+- [x] done
 **Files:** `api/src/common/auth/auth-user.ts`, `api/src/common/guards/jwt-auth.guard.ts`, `api/src/common/guards/guards.test.ts`, `api/test/tokens.ts`
 **Context:** D-2.
 **Do:**

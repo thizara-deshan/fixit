@@ -33,13 +33,14 @@ export class JwtAuthGuard implements CanActivate {
     const header = req.headers.authorization;
     if (header === undefined || !header.startsWith('Bearer ')) throw AppError.unauthenticated();
 
-    let sub: string;
+    let claims: { sub: string; sid?: string | undefined };
     try {
       const payload: unknown = await this.jwt.verifyAsync(header.slice('Bearer '.length));
-      sub = AccessTokenClaims.parse(payload).sub;
+      claims = AccessTokenClaims.parse(payload);
     } catch {
       throw AppError.unauthenticated();
     }
+    const sub = claims.sub;
 
     const user = await this.prisma.user.findUnique({
       where: { id: sub },
@@ -62,6 +63,7 @@ export class JwtAuthGuard implements CanActivate {
       }),
       providerId: user.provider?.id ?? null,
       emailConfirmed: user.emailConfirmedAt !== null,
+      sessionId: claims.sid ?? null,
     };
     return true;
   }
