@@ -1238,7 +1238,7 @@ const privateStrings = (w: MatrixWorld): string[] => [
 ---
 
 ### T15 — `GET /catalog` integration test
-- [ ] done
+- [x] done
 **Files:** `api/test/catalog.int.test.ts`
 **Context:** ARCH §3.2 (active only), contracts `CatalogResponse` order rules; M05 AC1 (Location grouped Colombo / Gampaha / Kalutara); ARCH §2.6 (unknown/hidden `cat`/`loc` ignored).
 **Do:** Create `api/test/catalog.int.test.ts`:
