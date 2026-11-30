@@ -39,5 +39,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     headers: { ...SAME_ORIGIN, Cookie: `fx_rt=${await w.mintRefreshToken(w.users.customer.id)}` },
   }),
   auth_forgot_password: (w) => ({ body: { email: w.login.email } }),
+  auth_reset_password: async (w) => ({
+    body: { token: await w.mintEmailToken(w.login.id, 'reset_password'), password: w.login.password },
+  }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

@@ -7,6 +7,7 @@ import type {
   ConfirmEmailBody,
   ConfirmEmailResult,
   ForgotPasswordBody,
+  ResetPasswordBody,
 } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { AppError } from '../../common/errors/app-error';
@@ -178,5 +179,24 @@ export class AuthService {
     if (!user) return;
     const raw = await issueEmailToken(this.prisma, user.id, 'reset_password', this.clock.now());
     await this.notifications.passwordReset(user, raw);
+  }
+
+  /** A8. One transaction: new hash, every unused reset link spent, every session revoked. */
+  async resetPassword(body: ResetPasswordBody): Promise<void> {
+    const now = this.clock.now();
+    const token = await findEmailToken(this.prisma, body.token, 'reset_password');
+    if (!token || !isUsable(token, now)) throw AppError.rule('token_invalid');
+    const passwordHash = await hashPassword(body.password);
+    await this.prisma.$transaction([
+      this.prisma.user.update({ where: { id: token.userId }, data: { passwordHash } }),
+      this.prisma.authToken.updateMany({
+        where: { userId: token.userId, type: 'reset_password', usedAt: null },
+        data: { usedAt: now },
+      }),
+      this.prisma.refreshToken.updateMany({
+        where: { userId: token.userId, revokedAt: null },
+        data: { revokedAt: now },
+      }),
+    ]);
   }
 }

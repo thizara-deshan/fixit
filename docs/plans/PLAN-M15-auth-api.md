@@ -2357,7 +2357,7 @@ describe('POST /api/auth/forgot-password', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/forgot-password (M15-T28)"`
 
 ### T29 — `POST /auth/reset-password`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/auth.service.ts`, `api/src/modules/auth/auth.controller.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-password.int.test.ts`
 **Context:** A8, S10; ARCH §6.1 (token 1 h; new hash; revoke all sessions); D-6; AC2 ("old password rejected"), AC4 ("password reset … revoke other sessions").
 **Do:**

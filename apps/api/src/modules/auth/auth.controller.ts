@@ -8,6 +8,7 @@ import {
   ConfirmEmailBody,
   ConfirmEmailResult,
   ForgotPasswordBody,
+  ResetPasswordBody,
 } from '@fixit/contracts';
 import { AppError } from '../../common/errors/app-error';
 import type { AuthUser } from '../../common/auth/auth-user';
@@ -121,5 +122,13 @@ export class AuthController {
   @HttpCode(204)
   async forgotPassword(@ZBody(ForgotPasswordBody) body: ForgotPasswordBody): Promise<void> {
     await this.auth.forgotPassword(body);
+  }
+
+  @Public()
+  @RateLimit('resetPassword')
+  @Post('reset-password')
+  @HttpCode(204)
+  async resetPassword(@ZBody(ResetPasswordBody) body: ResetPasswordBody): Promise<void> {
+    await this.auth.resetPassword(body);
   }
 }
