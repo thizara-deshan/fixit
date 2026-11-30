@@ -310,7 +310,7 @@ describe('listed predicate (BR-01, decision 009 §1)', () => {
 ---
 
 ### T4 — Mappers: category and provider card
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/mappers.ts`, `api/src/modules/catalog/mappers.test.ts`
 **Context:** ARCH §2.5 `Category`, `ProviderCard`; BR-27 (`rating` null when no visible reviews → "New"); `web/src/mocks/lib/cards.ts` `toProviderCard` (same mapping); `api/src/infra/prisma/enum-map.ts` `fromPrismaIcon`. Seeded providers have no photo (M17 serves `/api/files/photos/:key`).
 **Do:**
