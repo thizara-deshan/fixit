@@ -2535,7 +2535,7 @@ describe('PATCH /api/me', () => {
 **Commit:** `git commit -m "feat(api): PATCH /me (M15-T30)"`
 
 ### T31 — `POST /me/password`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/account.service.ts`, `api/src/modules/account/account.controller.ts`, `api/src/modules/account/account.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/auth-password.int.test.ts`
 **Context:** A9, S18; ARCH §6.1 Change password (current checked, must differ, other families revoked); D-2, D-4; AC4.
 **Do:**

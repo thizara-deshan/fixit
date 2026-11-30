@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { EndpointId } from '@fixit/contracts';
 import { TEST_ENV_VARS } from './env';
-import type { MatrixWorld } from './world';
+import { MATRIX_PASSWORD, type MatrixWorld } from './world';
 
 export const SAME_ORIGIN = { Origin: TEST_ENV_VARS.APP_ORIGIN };
 
@@ -43,5 +43,6 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     body: { token: await w.mintEmailToken(w.login.id, 'reset_password'), password: w.login.password },
   }),
   me_update: () => ({ body: { fullName: 'Matrix Person' } }),
+  me_password: () => ({ body: { currentPassword: MATRIX_PASSWORD, newPassword: 'demo5678' } }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

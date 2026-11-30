@@ -4,6 +4,7 @@ import { RateLimiter } from '../src/common/rate-limit/rate-limiter';
 import { createTestApp, TEST_NOW, type TestHarness } from './app';
 import { createUser, errorOf, login, refreshWith, tokenFromMail } from './auth-helpers';
 import { resetDb } from './db';
+import { signAccessToken } from './tokens';
 
 let h: TestHarness;
 beforeAll(async () => {
@@ -76,5 +77,42 @@ describe('POST /api/auth/reset-password', () => {
     expect(errorOf(res).fieldErrors?.password).toContain(
       'Use at least 8 characters with a letter and a number.',
     );
+  });
+});
+
+describe('POST /api/me/password', () => {
+  const change = (token: string, body: object) =>
+    request(h.server)
+      .post('/api/me/password')
+      .set({ Authorization: `Bearer ${token}` })
+      .send(body);
+  it('204: other sessions end, this one keeps working, old password rejected (AC4)', async () => {
+    await createUser(h.prisma, { email: 'change@pw.test' });
+    const here = await login(h.server, 'change@pw.test');
+    const other = await login(h.server, 'change@pw.test');
+    const res = await change(here.accessToken, { currentPassword: 'demo1234', newPassword: 'changed123' });
+    expect(res.status).toBe(204);
+    expect((await refreshWith(h.server, other.refresh)).status).toBe(401);
+    expect((await refreshWith(h.server, here.refresh)).status).toBe(200);
+    const old = await request(h.server)
+      .post('/api/auth/login')
+      .send({ email: 'change@pw.test', password: 'demo1234' });
+    expect(old.status).toBe(401);
+  });
+  it('wrong current → current_password_wrong; same → password_reused', async () => {
+    const u = await createUser(h.prisma, { email: 'rules@pw.test' });
+    const token = signAccessToken(u.id, ['customer']);
+    const wrong = await change(token, { currentPassword: 'nope12345', newPassword: 'changed123' });
+    expect([wrong.status, errorOf(wrong).details?.rule]).toEqual([422, 'current_password_wrong']);
+    const same = await change(token, { currentPassword: 'demo1234', newPassword: 'demo1234' });
+    expect(errorOf(same).details?.rule).toBe('password_reused');
+  });
+  it('Google-only account → current_password_wrong', async () => {
+    const u = await createUser(h.prisma, { email: 'g2@pw.test', password: null, googleSub: 'g-2' });
+    const res = await change(signAccessToken(u.id, ['customer']), {
+      currentPassword: 'x',
+      newPassword: 'changed123',
+    });
+    expect(errorOf(res).details?.rule).toBe('current_password_wrong');
   });
 });
