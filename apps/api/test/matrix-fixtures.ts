@@ -42,5 +42,6 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   auth_reset_password: async (w) => ({
     body: { token: await w.mintEmailToken(w.login.id, 'reset_password'), password: w.login.password },
   }),
+  me_update: () => ({ body: { fullName: 'Matrix Person' } }),
   auth_login: (w) => ({ body: { email: w.login.email, password: w.login.password } }),
 };

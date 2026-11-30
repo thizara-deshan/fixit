@@ -2439,7 +2439,7 @@ describe('POST /api/auth/reset-password', () => {
 **Commit:** `git commit -m "feat(api): POST /auth/reset-password revokes all sessions (M15-T29)"`
 
 ### T30 — `PATCH /me`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/account/account.service.ts`, `api/src/modules/account/account.controller.ts`, `api/src/modules/account/account.module.ts`, `api/test/matrix-fixtures.ts`, `api/test/account.int.test.ts`
 **Context:** F-03, A9, S18/S12/S19; BR-23 (providers keep a mobile); ARCH §3.1 (U only: admin → 403); mock `me_update` handler (same rule); D-4; AC2 (persist), M04 AC6.
 **Do:**
