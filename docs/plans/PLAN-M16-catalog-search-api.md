@@ -1489,7 +1489,7 @@ describe('Discover query edge cases (AC3)', () => {
 ---
 
 ### T18 — Stored columns, name collation, timing
-- [ ] done
+- [x] done
 **Files:** `api/test/search-columns.int.test.ts`
 **Context:** Milestone AC4 ("Verified only and price steps filter on stored columns"; no-review providers excluded), AC7 (< 100 ms, logged, informational); D-9 in ARCH §11 (aggregates stored); decision 009 §4 (collation). Each test changes one stored value and restores it in `finally`.
 **Do:** Create `api/test/search-columns.int.test.ts`:
