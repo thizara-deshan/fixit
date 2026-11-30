@@ -1302,7 +1302,7 @@ If lint requires an explicit return type on `findEmailToken`, add `: ReturnType<
 **Commit:** `git commit -m "feat(api): hashed email token repo (M15-T17)"`
 
 ### T18 — Test harness options and auth test helpers
-- [ ] done
+- [x] done
 **Files:** `api/test/app.ts`, `api/test/auth-helpers.ts`
 **Context:** ARCH §9.2; D-3 (Google faked in tests); D-1 (limiter reset between tests).
 **Do:**
