@@ -1127,7 +1127,7 @@ describe('isSameOriginRequest (AC8)', () => {
 **Commit:** `git commit -m "feat(api): same-origin check for refresh cookie routes (M15-T15)"`
 
 ### T16 — `TokensService` (access JWT, refresh families)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/auth/tokens.service.ts`, `api/src/modules/auth/tokens.module.ts`
 **Context:** ARCH §6.2 (HS256, TTL, family rotation, reuse → revoke family), D-2, D-5, D-7.
 **Do:**
