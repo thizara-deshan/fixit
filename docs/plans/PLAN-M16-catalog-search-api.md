@@ -58,7 +58,7 @@ Planner's decisions the executor must follow (T1 records them as decision 009):
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 009
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/009-catalog-search-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §7.6 (SQL sketch, `$transaction([...])`), §2.6 (page beyond last → last), §3.2; decision 003.
 **Do:**
