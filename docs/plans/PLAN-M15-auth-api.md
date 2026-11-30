@@ -3165,7 +3165,7 @@ describe('GET /api/auth/google/callback (AC7)', () => {
 **Commit:** `git commit -m "feat(api): Google callback with linking and suspension checks (M15-T34)"`
 
 ### T35 — Rate-limit integration tests (AC6)
-- [ ] done
+- [x] done
 **Files:** `api/test/rate-limit.int.test.ts`
 **Context:** ARCH §6.3 table; D-1; AC6 (6th login within a minute for the same IP+email → `RATE_LIMITED`; resend twice within 60 s → 429).
 **Do:** create the file:
