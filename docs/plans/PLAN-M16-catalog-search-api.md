@@ -1410,7 +1410,7 @@ describe('GET /providers equals compareProviders() + filters over the fixture wo
 ---
 
 ### T17 — Search edge cases (BR-02, escaping, unknown ids, page clamp)
-- [ ] done
+- [x] done
 **Files:** `api/test/search-edge.int.test.ts`
 **Context:** Milestone AC3; ARCH §2.6 (unknown `cat`/`loc` dropped; `page` beyond last → last); M06 AC4 (junk URL → defaults); `DiscoverQuery` `.catch()` defaults.
 **Do:** Create `api/test/search-edge.int.test.ts`:
