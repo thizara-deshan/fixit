@@ -1625,7 +1625,7 @@ describe('timing (AC7, informational)', () => {
 ---
 
 ### T19 — Featured and suspension visibility
-- [ ] done
+- [x] done
 **Files:** `api/test/visibility.int.test.ts`
 **Context:** Milestone AC5; BR-08 (≤ 4 verified, ≥ 1 review, Top rated), BR-01, BR-41 (suspended → hidden from search, featured and direct link; the suspension is done in SQL, as an admin would in M20).
 **Do:** Create `api/test/visibility.int.test.ts`:
