@@ -767,7 +767,7 @@ describe('discoverOrder (BR-06)', () => {
 ---
 
 ### T8 — Search SQL execution (`runDiscover`, `featuredIds`, `loadCards`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/catalog/search.repo.ts` (add)
 **Context:** D-2 (one REPEATABLE READ transaction, page clamp), D-4 (featured SQL order), ARCH §7.6 "load the cards for those ids and keep the SQL order"; `PAGE_SIZE.discover` = 10; `FEATURED_LIMIT` = 4 (contracts `search/compare.ts`). Behaviour is covered by the integration tests in T16–T19.
 **Do:**
