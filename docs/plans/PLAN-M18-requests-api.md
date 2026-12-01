@@ -108,7 +108,7 @@ The real API and the MSW `requests` handlers give the same answers to the M07–
 ---
 
 ### T2 — Add `@nestjs/schedule`
-- [ ] done
+- [x] done
 **Files:** `api/package.json`, `pnpm-lock.yaml`
 **Context:** ARCH D7, D15 (`@nestjs/schedule` for expiry); D-10.
 **Do:**
