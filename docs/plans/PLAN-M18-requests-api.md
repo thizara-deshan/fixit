@@ -465,7 +465,7 @@ const facts: RequestMailFacts = {
 ---
 
 ### T5 — Integration-test factories for requests
-- [ ] done
+- [x] done
 **Files:** `api/test/requests.ts`
 **Context:** ARCH §9.2 (factories per file); existing `api/test/providers.ts` (`createListing`, `authAs`, `seedProviderCatalog`), `api/test/auth-helpers.ts` (`createUser`); contracts `expiresAt`, `colomboToday`, `addDays`. Distinct mobiles per persona make the AC1 privacy probe meaningful (`createListing` defaults every owner to `+94771234567`).
 **Do:** create `api/test/requests.ts`:
