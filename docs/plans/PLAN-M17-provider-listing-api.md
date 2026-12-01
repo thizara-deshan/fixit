@@ -2565,7 +2565,7 @@ describe('PUT /me/provider/onboarding/:step (A21)', () => {
 ---
 
 ### T31 — Integration: publish
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-publish.int.test.ts`
 **Context:** A22, BR-01, BR-23; milestone AC2 ("publishing lists the provider in real Discover as Not yet verified"), AC7; D-8.
 **Do / Test:** create `api/test/providers-publish.int.test.ts`:
