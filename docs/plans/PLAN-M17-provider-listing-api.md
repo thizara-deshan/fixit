@@ -3208,7 +3208,7 @@ describe('seedDocumentFiles (D-14)', () => {
 ---
 
 ### T39 — Web: show the server's file message on a 400 upload
-- [ ] done
+- [x] done
 **Files:** `web/src/lib/upload-errors.ts`, `web/src/lib/upload-errors.test.ts`
 **Context:** D-5 (photo < 400×400 → 400 `fieldErrors.file`); milestone AC3 (`Image must be at least 400 × 400 pixels.` must show even when the server is the one refusing, e.g. a browser that couldn't read the size); `ApiError.fieldErrors` (`web/src/lib/http.ts`); used by `useUpload` → `PhotoUploader`, `DocumentSlot` (no component changes).
 **Do:** replace `web/src/lib/upload-errors.ts` with:
