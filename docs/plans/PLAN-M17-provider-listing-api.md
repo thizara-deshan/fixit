@@ -2729,7 +2729,7 @@ describe('services (A24, AC4)', () => {
 ---
 
 ### T33 — Integration: business details and BR-21
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-business.int.test.ts`
 **Context:** A23, BR-21, decision 006, SPEC §8.5 step 4, §8.6; milestone AC5; D-13; M12 AC3.
 **Do / Test:** create `api/test/providers-business.int.test.ts`:
