@@ -2820,7 +2820,7 @@ describe('PATCH /me/provider/business (A23, BR-21)', () => {
 ---
 
 ### T34 — Integration: service areas
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-areas.int.test.ts`
 **Context:** A25, BR-04, BR-14; M12 AC4 ("Discover with that town's `loc` now includes/excludes Marcus"); D-7.
 **Do / Test:** create `api/test/providers-areas.int.test.ts`:
