@@ -22,7 +22,3 @@ ARCHITECTURE §3.3 lists the own-listing routes; §7.7/§7.6 ask for `startingPr
 
 ## Consequences
 The real API and the MSW `providers` handlers give the same answers to the M11/M12 screens. A PNG renamed `.pdf` is accepted as an image; a text file renamed `.jpg` is refused whatever its name. Documents are never reachable without the owner's or an admin's token.
-**Verify:** `git describe --tags --abbrev=0` → `m17-start`; `git branch --show-current` → `m17-provider-listing-api`.
-**Commit:** `git add docs/decisions/010-provider-listing-api-details.md && git commit -m "docs: decision 010 provider listing API details (M17-T1)"`
-
----
