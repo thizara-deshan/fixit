@@ -605,7 +605,7 @@ export async function createBody(
 ---
 
 ### T6 — Mappers: row → `RequestRecord`, view contexts, mail facts
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/mappers.ts`, `api/src/modules/requests/mappers.test.ts`
 **Context:** ARCH §2.9 projections, D18; milestone note "the mapper builds a `RequestRecord` and nothing else" (views come from contracts `toCustomerView` / `toProviderView`); the MSW `customerViewOf` / `providerViewOf` (`web/src/mocks/lib/requests.ts`) gather the same contexts; `LISTED_WHERE` (`api/src/modules/catalog/listed.repo.ts`) = BR-01; `photoUrlOf` (`providers/mappers.ts`); `fromPrismaIcon`; `RequestMailFacts` (T3).
 **Do:** create `api/src/modules/requests/mappers.ts`:
