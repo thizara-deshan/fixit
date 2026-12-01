@@ -990,7 +990,7 @@ describe('toOwnProvider', () => {
 ---
 
 ### T9 — Mappers: documents and verification state
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/mappers.ts`, `api/src/modules/providers/mappers.test.ts`
 **Context:** contracts `DocumentMeta`, `VerificationState` (`documents`: staged while editable, else the latest submission's), `isVerificationEditable`, `DocumentType` (its `.options` order = slot order nic_front, nic_back, trade_certificate, business_registration); mock `verificationStateOf`.
 **Do:**

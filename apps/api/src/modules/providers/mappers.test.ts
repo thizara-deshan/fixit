@@ -1,6 +1,6 @@
-import { OwnProvider } from '@fixit/contracts';
+import { OwnProvider, VerificationState } from '@fixit/contracts';
 import { describe, expect, it } from 'vitest';
-import { toOwnProvider, type OwnRow } from './mappers';
+import { toOwnProvider, toVerificationState, type DocRow, type OwnRow } from './mappers';
 
 const at = new Date('2026-11-20T04:30:00.000Z');
 const row: OwnRow = {
@@ -64,5 +64,50 @@ describe('toOwnProvider', () => {
       rejectionReason: null,
     });
     expect(OwnProvider.safeParse(o).success).toBe(true);
+  });
+});
+
+const doc = (id: string, type: DocRow['type']): DocRow => ({
+  id,
+  type,
+  fileName: `${type}.png`,
+  mimeType: 'image/png',
+  sizeBytes: 1200,
+  createdAt: at,
+});
+
+describe('toVerificationState', () => {
+  it('orders documents by slot and builds owner-only urls', () => {
+    const s = VerificationState.parse(
+      toVerificationState({ verificationStatus: 'not_submitted', verifiedAt: null, rejectionReason: 'x' }, [
+        doc('d3', 'business_registration'),
+        doc('d2', 'nic_back'),
+        doc('d1', 'nic_front'),
+      ]),
+    );
+    expect(s.documents.map((d) => d.type)).toEqual(['nic_front', 'nic_back', 'business_registration']);
+    expect(s.documents[0]?.url).toBe('/api/files/documents/d1');
+    expect([s.editable, s.rejectionReason]).toEqual([true, null]);
+  });
+  it('pending_review / verified are read-only; rejected shows its reason', () => {
+    expect(
+      toVerificationState(
+        { verificationStatus: 'pending_review', verifiedAt: null, rejectionReason: null },
+        [],
+      ).editable,
+    ).toBe(false);
+    expect(
+      toVerificationState({ verificationStatus: 'verified', verifiedAt: at, rejectionReason: null }, [])
+        .verifiedAt,
+    ).toBe(at.toISOString());
+    expect(
+      toVerificationState(
+        { verificationStatus: 'rejected', verifiedAt: null, rejectionReason: 'Blurry.' },
+        [],
+      ),
+    ).toMatchObject({
+      editable: true,
+      rejectionReason: 'Blurry.',
+    });
   });
 });

@@ -1,5 +1,13 @@
 import type { Prisma } from '@prisma/client';
-import type { OwnProvider, Service } from '@fixit/contracts';
+import {
+  DocumentType,
+  isVerificationEditable,
+  type DocumentMeta,
+  type OwnProvider,
+  type Service,
+  type VerificationState,
+  type VerificationStatus,
+} from '@fixit/contracts';
 import { fromPrismaIcon } from '../../infra/prisma/enum-map';
 import { SERVICES_ORDER } from './provider.repo';
 
@@ -77,5 +85,41 @@ export function toOwnProvider(r: OwnRow): OwnProvider {
       r.startingPrice !== null && r.startingUnit !== null
         ? { amount: r.startingPrice, unit: r.startingUnit }
         : null,
+  };
+}
+
+export const DOC_SELECT = {
+  id: true,
+  type: true,
+  fileName: true,
+  mimeType: true,
+  sizeBytes: true,
+  createdAt: true,
+} satisfies Prisma.VerificationDocumentSelect;
+export type DocRow = Prisma.VerificationDocumentGetPayload<{ select: typeof DOC_SELECT }>;
+
+export const toDocumentMeta = (d: DocRow): DocumentMeta => ({
+  id: d.id,
+  type: d.type,
+  fileName: d.fileName,
+  mimeType: d.mimeType,
+  sizeBytes: d.sizeBytes,
+  url: `/api/files/documents/${d.id}`,
+  createdAt: d.createdAt.toISOString(),
+});
+
+const slot = (t: DocumentType): number => DocumentType.options.indexOf(t);
+
+/** S26: `docs` are the staged rows while editable, else the latest submission's (the caller picks). */
+export function toVerificationState(
+  p: { verificationStatus: VerificationStatus; verifiedAt: Date | null; rejectionReason: string | null },
+  docs: readonly DocRow[],
+): VerificationState {
+  return {
+    status: p.verificationStatus,
+    editable: isVerificationEditable(p.verificationStatus),
+    verifiedAt: p.verifiedAt?.toISOString() ?? null,
+    rejectionReason: p.verificationStatus === 'rejected' ? p.rejectionReason : null,
+    documents: [...docs].sort((a, b) => slot(a.type) - slot(b.type)).map(toDocumentMeta),
   };
 }
