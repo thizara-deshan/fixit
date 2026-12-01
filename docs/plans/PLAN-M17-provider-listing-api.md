@@ -1164,7 +1164,7 @@ describe('badgeRemovedMail', () => {
 ---
 
 ### T11 — `BlobsService`: keys and blob lifecycle
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/blobs.service.ts`, `api/src/modules/providers/blobs.service.test.ts`
 **Context:** D-6; ARCH §7.8 keys; `StorageService` (`api/src/infra/storage/storage.service.ts`, global module); D8 spirit (side effects after commit never fail the request).
 **Do:** create `api/src/modules/providers/blobs.service.ts`:
