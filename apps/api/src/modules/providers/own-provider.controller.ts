@@ -16,6 +16,7 @@ import {
   AreasBody,
   OwnProvider,
   PhotoResult,
+  ProviderDashboard,
   Service,
   ServiceBody,
   UpdateBusinessBody,
@@ -27,6 +28,7 @@ import { ZBody } from '../../common/decorators/zod';
 import { UPLOAD_MULTER_OPTIONS, UploadPipe, type CheckedUpload } from '../../common/pipes/upload.pipe';
 import { Roles } from '../../common/decorators/roles';
 import { respond } from '../../common/http/respond';
+import { DashboardService } from './dashboard.service';
 import { ListingService } from './listing.service';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderService } from './own-provider.service';
@@ -42,6 +44,7 @@ export class OwnProviderController {
     private readonly services: ServicesService,
     private readonly listing: ListingService,
     private readonly photos: PhotoService,
+    private readonly dashboard: DashboardService,
   ) {}
 
   @Roles('user')
@@ -126,5 +129,11 @@ export class OwnProviderController {
   @HttpCode(204)
   async deletePhoto(@CurrentUser() user: AuthUser): Promise<void> {
     await this.photos.remove(user);
+  }
+
+  @Roles('provider')
+  @Get('dashboard')
+  async getDashboard(@CurrentUser() user: AuthUser): Promise<ProviderDashboard> {
+    return respond(ProviderDashboard, await this.dashboard.get(user));
   }
 }

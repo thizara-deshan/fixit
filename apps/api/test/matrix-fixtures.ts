@@ -95,4 +95,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   }),
   provider_photo_delete: () => ({}),
   files_photo: async (w) => ({ params: { key: await w.mintPhoto() } }),
+  provider_dashboard: () => ({}),
 };

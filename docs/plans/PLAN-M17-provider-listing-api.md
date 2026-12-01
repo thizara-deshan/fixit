@@ -2090,7 +2090,7 @@ export class FilesController {
 ---
 
 ### T24 — `GET /me/provider/dashboard`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/dashboard.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-17, S20.E6, L3; ARCH §3.3 (P, self); contracts `dashboardStats` (D-2 accepted = every Accepted; completed this month in Colombo time), `ProviderDashboard` (`checklist: null` until M24); mock `provider_dashboard`; D-12; milestone AC6.
 **Do:**

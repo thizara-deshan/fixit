@@ -3,6 +3,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { BlobsService } from './blobs.service';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderController } from './own-provider.controller';
+import { DashboardService } from './dashboard.service';
 import { FilesController } from './files.controller';
 import { ListingService } from './listing.service';
 import { OwnProviderService } from './own-provider.service';
@@ -19,6 +20,7 @@ import { ServicesService } from './services.service';
     ServicesService,
     ListingService,
     PhotoService,
+    DashboardService,
     BlobsService,
   ],
 })
