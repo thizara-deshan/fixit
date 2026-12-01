@@ -97,4 +97,13 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   files_photo: async (w) => ({ params: { key: await w.mintPhoto() } }),
   provider_dashboard: () => ({}),
   verification_get: () => ({}),
+  verification_document_upload: () => ({
+    fields: { type: 'nic_front' },
+    upload: {
+      field: 'file',
+      buffer: solidPng(400, 400),
+      filename: 'nic-front.png',
+      contentType: 'image/png',
+    },
+  }),
 };

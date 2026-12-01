@@ -1,15 +1,28 @@
 import { Injectable } from '@nestjs/common';
-import { isVerificationEditable, type VerificationState } from '@fixit/contracts';
+import {
+  isVerificationEditable,
+  type DocumentMeta,
+  type DocumentType,
+  type VerificationState,
+} from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { AppError } from '../../common/errors/app-error';
+import type { CheckedUpload } from '../../common/pipes/upload.pipe';
+import { Clock } from '../../infra/clock/clock';
 import { PrismaService } from '../../infra/prisma/prisma.service';
-import { DOC_SELECT, toVerificationState } from './mappers';
+import { BlobsService, newDocumentStorageKey } from './blobs.service';
+import { DOC_SELECT, toDocumentMeta, toVerificationState } from './mappers';
 import { requireProviderId } from './own-provider.service';
+import { lockProvider } from './provider.repo';
 
 /** S26 (F-16, BR-17, BR-18) and the private document stream (BR-17, D-9). */
 @Injectable()
 export class VerificationService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly clock: Clock,
+    private readonly blobs: BlobsService,
+  ) {}
 
   get(user: AuthUser): Promise<VerificationState> {
     return this.state(requireProviderId(user));
@@ -43,5 +56,42 @@ export class VerificationService {
       },
       docs,
     );
+  }
+
+  /** S26.E1: stages a document; replaces a staged one of the same type. Not editable → 422 (D-8). */
+  async upload(user: AuthUser, type: DocumentType, file: CheckedUpload): Promise<DocumentMeta> {
+    const id = requireProviderId(user);
+    const key = newDocumentStorageKey(id, file.ext);
+    const now = this.clock.now();
+    const { doc, replacedKeys } = await this.blobs.withNewBlob(key, file.buffer, file.mimeType, () =>
+      this.prisma.$transaction(async (tx) => {
+        await lockProvider(tx, id);
+        const p = await tx.providerProfile.findUniqueOrThrow({
+          where: { id },
+          select: { verificationStatus: true },
+        });
+        if (!isVerificationEditable(p.verificationStatus)) throw AppError.rule('verification_not_editable');
+        const old = await tx.verificationDocument.findMany({
+          where: { providerId: id, submissionId: null, type },
+          select: { id: true, storageKey: true },
+        });
+        await tx.verificationDocument.deleteMany({ where: { id: { in: old.map((o) => o.id) } } });
+        const created = await tx.verificationDocument.create({
+          data: {
+            providerId: id,
+            type,
+            storageKey: key,
+            fileName: file.fileName,
+            mimeType: file.mimeType,
+            sizeBytes: file.sizeBytes,
+            createdAt: now,
+          },
+          select: DOC_SELECT,
+        });
+        return { doc: created, replacedKeys: old.map((o) => o.storageKey) };
+      }),
+    );
+    await this.blobs.discardUnreferencedDocuments(replacedKeys);
+    return toDocumentMeta(doc);
   }
 }

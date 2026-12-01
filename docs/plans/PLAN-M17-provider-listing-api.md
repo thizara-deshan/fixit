@@ -2231,7 +2231,7 @@ export class VerificationController {
 ---
 
 ### T26 — `POST /me/provider/verification/documents`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** S26.E1, BR-17; ARCH §3.3 (P, status not_submitted|rejected, JPG/PNG/PDF ≤ 5 MB, multipart `file` + `type`); contracts `DocumentUploadFields`, `DocumentMeta`; mock `stageDocument` (replaces a staged doc of the same type); D-5, D-6, D-8.
 **Do:**
