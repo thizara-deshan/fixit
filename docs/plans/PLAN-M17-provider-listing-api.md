@@ -1084,7 +1084,7 @@ describe('toVerificationState', () => {
 ---
 
 ### T10 — Badge-removed email
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/mail/templates/auth.ts`, `api/src/infra/mail/templates/provider.ts`, `api/src/infra/mail/templates/provider.test.ts`, `api/src/modules/notifications/notifications.service.ts`, `api/src/modules/notifications/notifications.service.test.ts`
 **Context:** SPEC §8.6 "Badge removed (re-verification) → Provider → `We're checking your documents again`" (bodies are ours); SPEC §8.5 step 4; ARCH §7.8 (after commit, never throws); web route `/dashboard/verification`.
 **Do:**

@@ -1,13 +1,13 @@
 import type { MailMessage } from '../mail.service';
 
-const escapeHtml = (s: string): string =>
+export const escapeHtml = (s: string): string =>
   s
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-const firstName = (fullName: string): string => fullName.trim().split(/\s+/)[0] ?? '';
+export const firstName = (fullName: string): string => fullName.trim().split(/\s+/)[0] ?? '';
 
 interface AuthMailInput {
   to: string;

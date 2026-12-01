@@ -1,8 +1,10 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { ReverificationReason } from '@fixit/contracts';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env.schema';
 import { MailService, type MailMessage } from '../../infra/mail/mail.service';
 import { confirmEmailMail, passwordResetMail } from '../../infra/mail/templates/auth';
+import { badgeRemovedMail } from '../../infra/mail/templates/provider';
 
 export interface MailRecipient {
   email: string;
@@ -29,6 +31,15 @@ export class NotificationsService {
     await this.safeSend(
       'password_reset',
       passwordResetMail({ to: user.email, fullName: user.fullName, link }),
+    );
+  }
+
+  /** A23 / BR-21: the Verified badge was removed for re-verification. */
+  async badgeRemoved(user: MailRecipient, reason: ReverificationReason): Promise<void> {
+    const link = new URL('/dashboard/verification', this.env.APP_ORIGIN).toString();
+    await this.safeSend(
+      'badge_removed',
+      badgeRemovedMail({ to: user.email, fullName: user.fullName, reason, link }),
     );
   }
 

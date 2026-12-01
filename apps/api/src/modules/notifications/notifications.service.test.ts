@@ -23,6 +23,12 @@ describe('NotificationsService', () => {
     await new NotificationsService(mail, testEnv()).passwordReset(user, 'tok_456');
     expect(mail.last()?.text).toContain('http://localhost:5173/reset-password?token=tok_456');
   });
+  it('sends the badge-removed email with the verification link', async () => {
+    const mail = new MemoryMailService();
+    await new NotificationsService(mail, testEnv()).badgeRemoved(user, 'category');
+    expect(mail.last()?.subject).toBe("We're checking your documents again");
+    expect(mail.last()?.text).toContain('http://localhost:5173/dashboard/verification');
+  });
   it('never throws when the mail transport fails (D8)', async () => {
     await expect(
       new NotificationsService(new FailingMail(), testEnv()).confirmEmail(user, 't'),
