@@ -229,12 +229,18 @@ importers:
       cookie-parser:
         specifier: ^1.4.7
         version: 1.4.7
+      file-type:
+        specifier: ^21.3.4
+        version: 21.3.4(supports-color@7.2.0)
       google-auth-library:
         specifier: ^11.3.4
         version: 11.3.4(supports-color@7.2.0)
       helmet:
         specifier: ^8.3.0
         version: 8.3.0
+      image-size:
+        specifier: ^2.2.0
+        version: 2.2.0
       nodemailer:
         specifier: ^10.6.1
         version: 10.6.1
@@ -3975,6 +3981,11 @@ packages:
   ignore@7.0.16:
     resolution: {integrity: sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==}
     engines: {node: '>= 4'}
+
+  image-size@2.2.0:
+    resolution: {integrity: sha512-93QTtmEv0UD26RTJfmxQvWzhlauWO1TizNPjCumqzlACXYmI7TlwRWWT2+M4at7kZwnj+WkMOW9XKI76eX0dWw==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -9161,6 +9172,8 @@ snapshots:
   ignore@5.3.2: {}
 
   ignore@7.0.16: {}
+
+  image-size@2.2.0: {}
 
   import-fresh@3.3.1:
     dependencies:

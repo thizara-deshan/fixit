@@ -127,7 +127,7 @@ The real API and the MSW `providers` handlers give the same answers to the M11/M
 ---
 
 ### T3 — Upload libraries and a PNG builder
-- [ ] done
+- [x] done
 **Files:** `api/package.json`, `pnpm-lock.yaml`, `api/src/infra/storage/png.ts`, `api/src/infra/storage/png.test.ts`
 **Context:** ARCH D12, D15 (`file-type` + `image-size`); D-5; D-14.
 **Do:**
