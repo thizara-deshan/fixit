@@ -120,7 +120,7 @@ The real API and the MSW `requests` handlers give the same answers to the M07–
 ---
 
 ### T3 — Request email templates
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/mail/templates/requests.ts`, `api/src/infra/mail/templates/requests.test.ts`
 **Context:** SPEC §8.6 subjects (`New request {FX-2061}: {Service} on {Sat, 21 Nov}`, `{Business} accepted your request {FX-2061}`, `{Business} declined your request {FX-2061}`, `{Olivia M.} cancelled request {FX-2061}`, `Request {FX-2061} expired`, `How did {Business} do? Leave a review`); PRODUCT §8 (accepted with phone + agreed price, declined with reason, completed with review link), §6.3 privacy; PRODUCT A-11 phone format; D-9. Reuse `escapeHtml`, `firstName` (`templates/auth.ts`), `displayNameOf`, `formatInColombo`, `colomboStartOfDay` (contracts).
 **Do:** create `api/src/infra/mail/templates/requests.ts`:
