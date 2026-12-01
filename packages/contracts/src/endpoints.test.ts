@@ -164,6 +164,7 @@ describe('ENDPOINTS', () => {
     expect('response' in ENDPOINTS.provider_service_delete).toBe(false); // 204
     expect(ENDPOINTS.provider_service_update.owner).toBe('resource_provider');
     expect(ENDPOINTS.provider_service_delete.owner).toBe('resource_provider');
+    expect(ENDPOINTS.verification_document_delete.owner).toBe('resource_provider'); // decision 010 §10
   });
   it('M13 admin rows match ARCHITECTURE §3.6', () => {
     const admin = Object.values(ENDPOINTS).filter((d) => d.domain === 'admin');

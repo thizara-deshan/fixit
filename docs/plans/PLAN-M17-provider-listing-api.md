@@ -111,7 +111,7 @@ The real API and the MSW `providers` handlers give the same answers to the M11/M
 ---
 
 ### T2 — Registry: document delete is resource-owned
-- [ ] done
+- [x] done
 **Files:** `contracts/src/endpoints.ts`, `contracts/src/endpoints.test.ts`
 **Context:** D-10; ARCH §3.3 row `DELETE /me/provider/verification/documents/:id` "staged doc of mine"; `api/test/matrix.ts` `OWNERS.resource_provider = ['provider']`.
 **Do:**
