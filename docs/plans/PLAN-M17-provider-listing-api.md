@@ -543,7 +543,7 @@ export async function addRequest(
 ---
 
 ### T6 — `provider.repo.ts`: lock, derived fields, areas, services, category
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/provider.repo.ts`, `api/test/providers-repo.int.test.ts`
 **Context:** D-3, D-4, D-8; ARCH §7.4, §7.6 (`searchText`), §7.7; contracts `computeStartingPrice`, `providerSearchText`, `serviceNameKey`, `AreasBody`, `BASE_TOWN_MESSAGE`, `CATEGORY_MESSAGE`; mock `replaceAreas` in `web/src/mocks/lib/own-provider.ts` (same field messages).
 **Do:** create `api/src/modules/providers/provider.repo.ts`:
