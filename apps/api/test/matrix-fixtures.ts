@@ -71,4 +71,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
       yearsExperience: 3,
     },
   }),
+  provider_publish: () => ({}),
 };

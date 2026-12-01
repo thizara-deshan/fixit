@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, Post, Put } from '@nestjs/common';
 import { OwnProvider } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
@@ -30,5 +30,12 @@ export class OwnProviderController {
     @Body() body: unknown,
   ): Promise<OwnProvider> {
     return respond(OwnProvider, await this.onboarding.saveStep(user, step, body));
+  }
+
+  @Roles('user')
+  @Post('publish')
+  @HttpCode(200)
+  async publish(@CurrentUser() user: AuthUser): Promise<OwnProvider> {
+    return respond(OwnProvider, await this.onboarding.publish(user));
   }
 }

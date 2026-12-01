@@ -1595,7 +1595,7 @@ export class OnboardingService {
 ---
 
 ### T15 — `POST /me/provider/publish`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/onboarding.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-15, A22, BR-01, BR-23; ARCH §3.3 (U, steps 1–4 valid, mobile set); mock `publishDraft`; contracts `OnboardingStep1Body`, `ONBOARDING_STEPS`; D-8; milestone AC7.
 **Do:**
