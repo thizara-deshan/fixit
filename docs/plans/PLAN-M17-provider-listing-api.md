@@ -743,7 +743,7 @@ describe('provider.repo', () => {
 ---
 
 ### T7 — `verification.repo.ts`: attempts and BR-21 requeue
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.repo.ts`, `api/test/verification-repo.int.test.ts`
 **Context:** D-13; ARCH §8.1 notes ("Re-verification … copies the last approved submission's document rows (same `storageKey`)"); SPEC §8.5 step 4; mock `requeueForReverification` in `web/src/mocks/lib/verification.ts`.
 **Do:** create `api/src/modules/providers/verification.repo.ts`:
