@@ -481,7 +481,7 @@ export const ENDPOINTS = {
     method: 'DELETE',
     path: '/me/provider/verification/documents/:id',
     access: ['provider'],
-    owner: 'self',
+    owner: 'resource_provider',
     refs: ['S26.E1'],
   },
   verification_submit: {

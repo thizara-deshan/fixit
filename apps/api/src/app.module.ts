@@ -16,6 +16,7 @@ import { PrismaModule } from './infra/prisma/prisma.module';
 import { StorageModule } from './infra/storage/storage.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
+import { ProvidersModule } from './modules/providers/providers.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({})
@@ -35,6 +36,7 @@ export class AppModule {
         HealthModule,
         AuthModule,
         CatalogModule,
+        ProvidersModule,
       ],
       providers: [
         // Global guard order = registration order (ARCH §6.3): Throttler → JwtAuth → Roles → RateLimit

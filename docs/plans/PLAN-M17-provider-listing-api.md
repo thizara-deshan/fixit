@@ -73,7 +73,7 @@ Planner's decisions the executor must follow (T1 records them as decision 010):
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 010
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/010-provider-listing-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §3.3, §7.4, §7.7, §7.8, D12; decisions 006, 009; milestone M17 AC1, AC3.
 **Do:**
@@ -111,7 +111,7 @@ The real API and the MSW `providers` handlers give the same answers to the M11/M
 ---
 
 ### T2 — Registry: document delete is resource-owned
-- [ ] done
+- [x] done
 **Files:** `contracts/src/endpoints.ts`, `contracts/src/endpoints.test.ts`
 **Context:** D-10; ARCH §3.3 row `DELETE /me/provider/verification/documents/:id` "staged doc of mine"; `api/test/matrix.ts` `OWNERS.resource_provider = ['provider']`.
 **Do:**
@@ -127,7 +127,7 @@ The real API and the MSW `providers` handlers give the same answers to the M11/M
 ---
 
 ### T3 — Upload libraries and a PNG builder
-- [ ] done
+- [x] done
 **Files:** `api/package.json`, `pnpm-lock.yaml`, `api/src/infra/storage/png.ts`, `api/src/infra/storage/png.test.ts`
 **Context:** ARCH D12, D15 (`file-type` + `image-size`); D-5; D-14.
 **Do:**
@@ -190,7 +190,7 @@ describe('solidPng', () => {
 ---
 
 ### T4 — Upload inspection and `UploadPipe`
-- [ ] done
+- [x] done
 **Files:** `api/src/common/pipes/upload.pipe.ts`, `api/src/common/pipes/upload.pipe.test.ts`, `api/test/files.ts`
 **Context:** D-5; contracts `UPLOAD_LIMITS`, `UPLOAD_COPY` (`contracts/src/providers/uploads.ts`); `AppError` (`api/src/common/errors/app-error.ts`); SPEC §8.7 Photo / Documents rows; milestone AC3.
 **Do:**
@@ -362,7 +362,7 @@ describe('cleanFileName', () => {
 ---
 
 ### T5 — Integration-test factories for providers
-- [ ] done
+- [x] done
 **Files:** `api/test/providers.ts`
 **Context:** ARCH §9.2 (factories per test file); existing `api/test/auth-helpers.ts` (`createUser`), `api/test/tokens.ts`, `api/prisma/seed-world.ts` (`seedCatalog`); fixtures `CATEGORIES`, `DISTRICTS`, `TOWNS`; D5 (the guard re-derives roles, so the token's roles are only a hint).
 **Do:** create `api/test/providers.ts`:
@@ -543,7 +543,7 @@ export async function addRequest(
 ---
 
 ### T6 — `provider.repo.ts`: lock, derived fields, areas, services, category
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/provider.repo.ts`, `api/test/providers-repo.int.test.ts`
 **Context:** D-3, D-4, D-8; ARCH §7.4, §7.6 (`searchText`), §7.7; contracts `computeStartingPrice`, `providerSearchText`, `serviceNameKey`, `AreasBody`, `BASE_TOWN_MESSAGE`, `CATEGORY_MESSAGE`; mock `replaceAreas` in `web/src/mocks/lib/own-provider.ts` (same field messages).
 **Do:** create `api/src/modules/providers/provider.repo.ts`:
@@ -743,7 +743,7 @@ describe('provider.repo', () => {
 ---
 
 ### T7 — `verification.repo.ts`: attempts and BR-21 requeue
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.repo.ts`, `api/test/verification-repo.int.test.ts`
 **Context:** D-13; ARCH §8.1 notes ("Re-verification … copies the last approved submission's document rows (same `storageKey`)"); SPEC §8.5 step 4; mock `requeueForReverification` in `web/src/mocks/lib/verification.ts`.
 **Do:** create `api/src/modules/providers/verification.repo.ts`:
@@ -842,7 +842,7 @@ describe('verification.repo', () => {
 ---
 
 ### T8 — Mappers: own provider and service
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/mappers.ts`, `api/src/modules/providers/mappers.test.ts`
 **Context:** contracts `OwnProvider` (`contracts/src/providers/own.ts`), `Service`; mock `toOwnProvider` (`web/src/mocks/lib/own-provider.ts`): other towns alphabetical, `rejectionReason` only while `rejected` (latest rejected attempt), `photoUrl` = `/api/files/photos/{photoKey}`; `fromPrismaIcon`; `SERVICES_ORDER` (T6).
 **Do:** create `api/src/modules/providers/mappers.ts`:
@@ -990,7 +990,7 @@ describe('toOwnProvider', () => {
 ---
 
 ### T9 — Mappers: documents and verification state
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/mappers.ts`, `api/src/modules/providers/mappers.test.ts`
 **Context:** contracts `DocumentMeta`, `VerificationState` (`documents`: staged while editable, else the latest submission's), `isVerificationEditable`, `DocumentType` (its `.options` order = slot order nic_front, nic_back, trade_certificate, business_registration); mock `verificationStateOf`.
 **Do:**
@@ -1084,7 +1084,7 @@ describe('toVerificationState', () => {
 ---
 
 ### T10 — Badge-removed email
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/mail/templates/auth.ts`, `api/src/infra/mail/templates/provider.ts`, `api/src/infra/mail/templates/provider.test.ts`, `api/src/modules/notifications/notifications.service.ts`, `api/src/modules/notifications/notifications.service.test.ts`
 **Context:** SPEC §8.6 "Badge removed (re-verification) → Provider → `We're checking your documents again`" (bodies are ours); SPEC §8.5 step 4; ARCH §7.8 (after commit, never throws); web route `/dashboard/verification`.
 **Do:**
@@ -1164,7 +1164,7 @@ describe('badgeRemovedMail', () => {
 ---
 
 ### T11 — `BlobsService`: keys and blob lifecycle
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/blobs.service.ts`, `api/src/modules/providers/blobs.service.test.ts`
 **Context:** D-6; ARCH §7.8 keys; `StorageService` (`api/src/infra/storage/storage.service.ts`, global module); D8 spirit (side effects after commit never fail the request).
 **Do:** create `api/src/modules/providers/blobs.service.ts`:
@@ -1296,7 +1296,7 @@ describe('BlobsService (D-6)', () => {
 ---
 
 ### T12 — Matrix harness: drafts, photo, minting helpers, multipart calls
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`, `api/test/matrix-fixtures.ts`, `api/test/authz-matrix.int.test.ts`
 **Context:** D-11; ARCH §9.3; `api/test/matrix.ts` (`OWNERS.self = 'any'`: every user-access persona must get 2xx or a rule 4xx, never 404 — so the customer personas need a draft); supertest 7 `.field()` / `.attach()`.
 **Do:**
@@ -1388,7 +1388,7 @@ export interface MatrixCall {
 ---
 
 ### T13 — `GET /me/provider` and the providers module
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/own-provider.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.3 row `GET /me/provider` (U, self, 404 if never started); ENDPOINTS `provider_me` (access `['user']`); `AuthUser.providerId` (set for drafts too); D-1.
 **Do:**
@@ -1473,7 +1473,7 @@ export class ProvidersModule {}
 ---
 
 ### T14 — `PUT /me/provider/onboarding/:step`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/onboarding.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-15, A21, S19; ARCH §3.3 (U, email confirmed, draft only, published → 409 `already_in_state`); contracts `OnboardingStepParam`, `parseOnboardingBody`, `nextOnboardingStep`, `toFieldErrors`; mock `applyOnboardingStep`; D-3, D-4, D-8.
 **Do:**
@@ -1595,7 +1595,7 @@ export class OnboardingService {
 ---
 
 ### T15 — `POST /me/provider/publish`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/onboarding.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-15, A22, BR-01, BR-23; ARCH §3.3 (U, steps 1–4 valid, mobile set); mock `publishDraft`; contracts `OnboardingStep1Body`, `ONBOARDING_STEPS`; D-8; milestone AC7.
 **Do:**
@@ -1662,7 +1662,7 @@ export class OnboardingService {
 ---
 
 ### T16 — `POST /me/provider/services`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/services.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-20, A24, S23, BR-09/10/14; ARCH §3.3 (P, ≤ 20, unique name), §7.7; mock `createService`; contracts `ServiceBody`, `SERVICES_MAX`, `serviceNameKey`; D-3, D-4, D-7.
 **Do:**
@@ -1727,7 +1727,7 @@ export class ServicesService {
 ---
 
 ### T17 — `PATCH /me/provider/services/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/services.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A24, S23; ARCH §3.3 (`service.providerId = mine`, other → 404); mock `updateService`; decision 009 §5 (malformed id → 404, same as unknown).
 **Do:**
@@ -1779,7 +1779,7 @@ export class ServicesService {
 ---
 
 ### T18 — `DELETE /me/provider/services/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/services.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A24, S23.E2 (`You need at least one service.` = rule `services_min`); mock `deleteService` (404 before 422); BR-14.
 **Do:**
@@ -1814,7 +1814,7 @@ export class ServicesService {
 ---
 
 ### T19 — `PUT /me/provider/areas`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/listing.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-20, A25, S25, BR-04, BR-14; ARCH §3.3 (P, base + ≤ 9); contracts `AreasBody` (transform drops duplicates and the base from others); `replaceAreas` (T6); D-7.
 **Do:**
@@ -1862,7 +1862,7 @@ export class ListingService {
 ---
 
 ### T20 — `PATCH /me/provider/business` with BR-21 re-verification
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/listing.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-20, A23, S24, BR-21, decision 006; ARCH §3.3; contracts `UpdateBusinessBody`, `UpdateBusinessResult`, `reverificationFor`; `requeueForReverification` (T7); `NotificationsService.badgeRemoved` (T10); mock `updateBusiness`; D-3, D-13; milestone AC5.
 **Do:**
@@ -1944,7 +1944,7 @@ export class ListingService {
 ---
 
 ### T21 — `PUT /me/provider/photo`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/photo.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A26, S19 step 5, S24 photo card; ARCH §3.3 (U, has draft or listing, JPG/PNG/WebP ≤ 5 MB ≥ 400×400), §7.8; `UploadPipe`, `UPLOAD_MULTER_OPTIONS` (T4); `BlobsService` (T11); contracts `PhotoResult`; D-5, D-6.
 **Do:**
@@ -2010,7 +2010,7 @@ export class PhotoService {
 ---
 
 ### T22 — `DELETE /me/provider/photo`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/photo.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A26, S24 `Remove your photo?`; ARCH §3.3 (U, has draft or listing); D-6.
 **Do:**
@@ -2044,7 +2044,7 @@ export class PhotoService {
 ---
 
 ### T23 — `GET /files/photos/:key`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/photo.service.ts`, `api/src/modules/providers/files.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.3 (Pub, image, long cache), §7.8 (private bucket, served via /api/files); milestone notes "Photos are public via `/api/files/photos/:key` (long cache)"; mock `files_photo` (only keys a provider holds); D-6, D-9; Nest `StreamableFile` options `{ type, length }`.
 **Do:**
@@ -2090,7 +2090,7 @@ export class FilesController {
 ---
 
 ### T24 — `GET /me/provider/dashboard`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/dashboard.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-17, S20.E6, L3; ARCH §3.3 (P, self); contracts `dashboardStats` (D-2 accepted = every Accepted; completed this month in Colombo time), `ProviderDashboard` (`checklist: null` until M24); mock `provider_dashboard`; D-12; milestone AC6.
 **Do:**
@@ -2154,7 +2154,7 @@ export class DashboardService {
 ---
 
 ### T25 — `GET /me/provider/verification`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-16, S26; ARCH §3.3 (P, self); contracts `VerificationState` (documents: staged while editable, else the latest submission's; `rejectionReason` = latest rejected attempt while rejected); mock `verificationStateOf`; `toVerificationState`, `DOC_SELECT` (T9).
 **Do:**
@@ -2231,7 +2231,7 @@ export class VerificationController {
 ---
 
 ### T26 — `POST /me/provider/verification/documents`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** S26.E1, BR-17; ARCH §3.3 (P, status not_submitted|rejected, JPG/PNG/PDF ≤ 5 MB, multipart `file` + `type`); contracts `DocumentUploadFields`, `DocumentMeta`; mock `stageDocument` (replaces a staged doc of the same type); D-5, D-6, D-8.
 **Do:**
@@ -2307,7 +2307,7 @@ export class VerificationController {
 ---
 
 ### T27 — `DELETE /me/provider/verification/documents/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** S26.E1 `Remove`; ARCH §3.3 (staged doc of mine); D-10 (owner `resource_provider`); mock `unstageDocument` (404 first, then 422); D-6.
 **Do:**
@@ -2348,7 +2348,7 @@ export class VerificationController {
 ---
 
 ### T28 — `POST /me/provider/verification/submit`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-16, A27, BR-17, BR-18, SPEC §8.5 steps 1 and 3; ARCH §3.3 (NIC front+back staged); contracts `missingRequiredDocuments`; mock `submitVerification`; `nextAttempt` (T7).
 **Do:**
@@ -2399,7 +2399,7 @@ export class VerificationController {
 ---
 
 ### T29 — `GET /files/documents/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/files.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** BR-17, §6.3, S26, S32; ARCH §3.3 (P, A; uploader provider or any admin; else 404; `Cache-Control: no-store`); D-9; milestone AC1.
 **Do:**
@@ -2449,7 +2449,7 @@ export class VerificationController {
 ---
 
 ### T30 — Integration: onboarding steps and resume after restart
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-onboarding.int.test.ts`
 **Context:** A21, S19; milestone AC2 ("saves and resumes after an API restart"), AC7; D-7, D-8; M11 AC1–AC3 copy.
 **Do / Test:** create `api/test/providers-onboarding.int.test.ts`:
@@ -2565,7 +2565,7 @@ describe('PUT /me/provider/onboarding/:step (A21)', () => {
 ---
 
 ### T31 — Integration: publish
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-publish.int.test.ts`
 **Context:** A22, BR-01, BR-23; milestone AC2 ("publishing lists the provider in real Discover as Not yet verified"), AC7; D-8.
 **Do / Test:** create `api/test/providers-publish.int.test.ts`:
@@ -2634,7 +2634,7 @@ describe('POST /me/provider/publish (A22)', () => {
 ---
 
 ### T32 — Integration: services, starting price and search text
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-services.int.test.ts`
 **Context:** A24, BR-09/10/14; milestone AC4; D-3, D-7; M12 AC1–AC2, AC7.
 **Do / Test:** create `api/test/providers-services.int.test.ts`:
@@ -2729,7 +2729,7 @@ describe('services (A24, AC4)', () => {
 ---
 
 ### T33 — Integration: business details and BR-21
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-business.int.test.ts`
 **Context:** A23, BR-21, decision 006, SPEC §8.5 step 4, §8.6; milestone AC5; D-13; M12 AC3.
 **Do / Test:** create `api/test/providers-business.int.test.ts`:
@@ -2820,7 +2820,7 @@ describe('PATCH /me/provider/business (A23, BR-21)', () => {
 ---
 
 ### T34 — Integration: service areas
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-areas.int.test.ts`
 **Context:** A25, BR-04, BR-14; M12 AC4 ("Discover with that town's `loc` now includes/excludes Marcus"); D-7.
 **Do / Test:** create `api/test/providers-areas.int.test.ts`:
@@ -2875,7 +2875,7 @@ describe('PUT /me/provider/areas (A25)', () => {
 ---
 
 ### T35 — Integration: photo upload, replace, remove, serve
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-photo.int.test.ts`
 **Context:** A26; milestone AC3 (6 MB → 413, 300×300 → dimension copy, spoofed type); D-5, D-6, D-9.
 **Do / Test:** create `api/test/providers-photo.int.test.ts`:
@@ -2956,7 +2956,7 @@ describe('PUT/DELETE /me/provider/photo, GET /files/photos/:key (A26)', () => {
 ---
 
 ### T36 — Integration: verification documents and private files
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-verification.int.test.ts`
 **Context:** F-16, A27, BR-17, BR-18; milestone AC1, AC3; D-5, D-6, D-8, D-9; M11 AC5–AC6, AC9.
 **Do / Test:** create `api/test/providers-verification.int.test.ts`:
@@ -3066,7 +3066,7 @@ describe('verification documents (S26, AC1, AC3)', () => {
 ---
 
 ### T37 — Integration: dashboard counts
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-dashboard.int.test.ts`
 **Context:** F-17, S20.E6; milestone AC6 (pending, accepted, completed this month in Colombo time, rating); D-12; `TEST_NOW` = 2026-11-22 10:00 Colombo.
 **Do / Test:** create `api/test/providers-dashboard.int.test.ts`:
@@ -3125,7 +3125,7 @@ describe('GET /me/provider/dashboard (S20, AC6)', () => {
 ---
 
 ### T38 — Dev seed: placeholder blobs for seeded documents
-- [ ] done
+- [x] done
 **Files:** `api/prisma/seed-files.ts`, `api/prisma/seed.ts`, `api/test/seed-files.int.test.ts`
 **Context:** D-14; ARCH §8.3 (seed refuses production — `assertSeedAllowed` already runs first); `LocalStorageService`; dev `STORAGE_LOCAL_DIR` default `./var/storage` (relative to `apps/api`, where both `pnpm db:seed` and the API run).
 **Do:**
@@ -3208,7 +3208,7 @@ describe('seedDocumentFiles (D-14)', () => {
 ---
 
 ### T39 — Web: show the server's file message on a 400 upload
-- [ ] done
+- [x] done
 **Files:** `web/src/lib/upload-errors.ts`, `web/src/lib/upload-errors.test.ts`
 **Context:** D-5 (photo < 400×400 → 400 `fieldErrors.file`); milestone AC3 (`Image must be at least 400 × 400 pixels.` must show even when the server is the one refusing, e.g. a browser that couldn't read the size); `ApiError.fieldErrors` (`web/src/lib/http.ts`); used by `useUpload` → `PhotoUploader`, `DocumentSlot` (no component changes).
 **Do:** replace `web/src/lib/upload-errors.ts` with:
@@ -3251,7 +3251,7 @@ export function uploadErrorCopy(err: unknown, kind: UploadKind): string | null {
 ---
 
 ### T40 — Web: `providers` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`requests,reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time"; ARCH §4.4, D23. MSW `providers` handlers stay registered for web tests.
 **Do:**
@@ -3272,7 +3272,7 @@ VITE_MOCK_DOMAINS=requests,reviews,admin
 ---
 
 ### T41 — M17 acceptance checks
-- [ ] done
+- [x] done
 **Files:** none (results go in your final report; a human records the manual ones in the M17 review)
 **Context:** `docs/milestones/M17-provider-listing-api.md` acceptance criteria; M11 and M12 acceptance criteria; decision 010.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.
