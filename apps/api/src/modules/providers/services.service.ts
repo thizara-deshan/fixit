@@ -57,4 +57,18 @@ export class ServicesService {
     });
     return toService(row);
   }
+
+  /** A24 delete. 404 when not mine; the last service → 422 services_min (BR-14). */
+  async remove(user: AuthUser, serviceId: string): Promise<void> {
+    const providerId = requireProviderId(user);
+    if (!Id.safeParse(serviceId).success) throw AppError.notFound('Service');
+    await this.prisma.$transaction(async (tx) => {
+      await lockProvider(tx, providerId);
+      if ((await tx.service.count({ where: { id: serviceId, providerId } })) === 0)
+        throw AppError.notFound('Service');
+      if ((await tx.service.count({ where: { providerId } })) <= 1) throw AppError.rule('services_min');
+      await tx.service.delete({ where: { id: serviceId } });
+      await refreshDerived(tx, providerId);
+    });
+  }
 }

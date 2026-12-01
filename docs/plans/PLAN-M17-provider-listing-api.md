@@ -1779,7 +1779,7 @@ export class ServicesService {
 ---
 
 ### T18 — `DELETE /me/provider/services/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/services.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A24, S23.E2 (`You need at least one service.` = rule `services_min`); mock `deleteService` (404 before 422); BR-14.
 **Do:**
