@@ -1013,7 +1013,7 @@ describe('transitionOrThrow (D-3)', () => {
 ---
 
 ### T8 — `request.repo.ts`: locks, sequence, machine, status write
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/request.repo.ts`, `api/test/request-repo.int.test.ts`
 **Context:** ARCH §7.4 (lock + `assertTransition` + event in one transaction), §7.5 (`nextval('request_ref_seq')` → `FX-n`); D-6, D-7; MSW `applyTransition` (status, closedBy, reason, completedAt, updatedAt, event) in `web/src/mocks/lib/requests.ts`; `lockProvider` style in `providers/provider.repo.ts`.
 **Do:** create `api/src/modules/requests/request.repo.ts`:
