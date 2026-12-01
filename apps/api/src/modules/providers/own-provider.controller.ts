@@ -120,4 +120,11 @@ export class OwnProviderController {
   ): Promise<PhotoResult> {
     return respond(PhotoResult, await this.photos.put(user, file));
   }
+
+  @Roles('user')
+  @Delete('photo')
+  @HttpCode(204)
+  async deletePhoto(@CurrentUser() user: AuthUser): Promise<void> {
+    await this.photos.remove(user);
+  }
 }

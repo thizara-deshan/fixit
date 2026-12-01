@@ -2010,7 +2010,7 @@ export class PhotoService {
 ---
 
 ### T22 — `DELETE /me/provider/photo`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/photo.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A26, S24 `Remove your photo?`; ARCH §3.3 (U, has draft or listing); D-6.
 **Do:**

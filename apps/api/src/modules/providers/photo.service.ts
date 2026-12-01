@@ -30,4 +30,16 @@ export class PhotoService {
     if (old !== null) await this.blobs.discard([photoStorageKey(id, old)]);
     return { photoUrl: photoUrlOf(photoKey) };
   }
+
+  /** A26 remove. Idempotent: no photo → 204 as well. */
+  async remove(user: AuthUser): Promise<void> {
+    const id = requireProviderId(user);
+    const old = await this.prisma.$transaction(async (tx) => {
+      await lockProvider(tx, id);
+      const p = await tx.providerProfile.findUniqueOrThrow({ where: { id }, select: { photoKey: true } });
+      await tx.providerProfile.update({ where: { id }, data: { photoKey: null } });
+      return p.photoKey;
+    });
+    if (old !== null) await this.blobs.discard([photoStorageKey(id, old)]);
+  }
 }

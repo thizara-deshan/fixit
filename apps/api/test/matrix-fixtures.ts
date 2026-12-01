@@ -93,4 +93,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   provider_photo_put: () => ({
     upload: { field: 'file', buffer: solidPng(400, 400), filename: 'photo.png', contentType: 'image/png' },
   }),
+  provider_photo_delete: () => ({}),
 };
