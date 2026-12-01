@@ -190,7 +190,7 @@ describe('solidPng', () => {
 ---
 
 ### T4 — Upload inspection and `UploadPipe`
-- [ ] done
+- [x] done
 **Files:** `api/src/common/pipes/upload.pipe.ts`, `api/src/common/pipes/upload.pipe.test.ts`, `api/test/files.ts`
 **Context:** D-5; contracts `UPLOAD_LIMITS`, `UPLOAD_COPY` (`contracts/src/providers/uploads.ts`); `AppError` (`api/src/common/errors/app-error.ts`); SPEC §8.7 Photo / Documents rows; milestone AC3.
 **Do:**
