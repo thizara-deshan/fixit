@@ -3272,7 +3272,7 @@ VITE_MOCK_DOMAINS=requests,reviews,admin
 ---
 
 ### T41 — M17 acceptance checks
-- [ ] done
+- [x] done
 **Files:** none (results go in your final report; a human records the manual ones in the M17 review)
 **Context:** `docs/milestones/M17-provider-listing-api.md` acceptance criteria; M11 and M12 acceptance criteria; decision 010.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.
