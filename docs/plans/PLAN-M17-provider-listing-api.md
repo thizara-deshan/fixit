@@ -2634,7 +2634,7 @@ describe('POST /me/provider/publish (A22)', () => {
 ---
 
 ### T32 — Integration: services, starting price and search text
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-services.int.test.ts`
 **Context:** A24, BR-09/10/14; milestone AC4; D-3, D-7; M12 AC1–AC2, AC7.
 **Do / Test:** create `api/test/providers-services.int.test.ts`:
