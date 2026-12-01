@@ -94,4 +94,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     upload: { field: 'file', buffer: solidPng(400, 400), filename: 'photo.png', contentType: 'image/png' },
   }),
   provider_photo_delete: () => ({}),
+  files_photo: async (w) => ({ params: { key: await w.mintPhoto() } }),
 };

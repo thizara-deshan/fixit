@@ -2044,7 +2044,7 @@ export class PhotoService {
 ---
 
 ### T23 — `GET /files/photos/:key`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/photo.service.ts`, `api/src/modules/providers/files.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.3 (Pub, image, long cache), §7.8 (private bucket, served via /api/files); milestone notes "Photos are public via `/api/files/photos/:key` (long cache)"; mock `files_photo` (only keys a provider holds); D-6, D-9; Nest `StreamableFile` options `{ type, length }`.
 **Do:**
