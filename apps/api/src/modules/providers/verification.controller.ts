@@ -1,4 +1,13 @@
-import { Controller, Get, HttpCode, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import {
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { DocumentMeta, DocumentUploadFields, VerificationState, type DocumentType } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
@@ -31,5 +40,12 @@ export class VerificationController {
     @UploadedFile(new UploadPipe('document')) file: CheckedUpload,
   ): Promise<DocumentMeta> {
     return respond(DocumentMeta, await this.verification.upload(user, fields.type, file));
+  }
+
+  @Roles('provider')
+  @Delete('documents/:id')
+  @HttpCode(204)
+  async unstage(@CurrentUser() user: AuthUser, @Param('id') id: string): Promise<void> {
+    await this.verification.unstage(user, id);
   }
 }

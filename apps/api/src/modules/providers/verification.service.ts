@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import {
+  Id,
   isVerificationEditable,
   type DocumentMeta,
   type DocumentType,
@@ -93,5 +94,27 @@ export class VerificationService {
     );
     await this.blobs.discardUnreferencedDocuments(replacedKeys);
     return toDocumentMeta(doc);
+  }
+
+  /** S26.E1 remove: only my staged document (else 404), only while editable (else 422). */
+  async unstage(user: AuthUser, docId: string): Promise<void> {
+    const id = requireProviderId(user);
+    if (!Id.safeParse(docId).success) throw AppError.notFound('Document');
+    const key = await this.prisma.$transaction(async (tx) => {
+      await lockProvider(tx, id);
+      const doc = await tx.verificationDocument.findFirst({
+        where: { id: docId, providerId: id, submissionId: null },
+        select: { storageKey: true },
+      });
+      if (doc === null) throw AppError.notFound('Document');
+      const p = await tx.providerProfile.findUniqueOrThrow({
+        where: { id },
+        select: { verificationStatus: true },
+      });
+      if (!isVerificationEditable(p.verificationStatus)) throw AppError.rule('verification_not_editable');
+      await tx.verificationDocument.delete({ where: { id: docId } });
+      return doc.storageKey;
+    });
+    await this.blobs.discardUnreferencedDocuments([key]);
   }
 }

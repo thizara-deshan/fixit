@@ -2307,7 +2307,7 @@ export class VerificationController {
 ---
 
 ### T27 — `DELETE /me/provider/verification/documents/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** S26.E1 `Remove`; ARCH §3.3 (staged doc of mine); D-10 (owner `resource_provider`); mock `unstageDocument` (404 first, then 422); D-6.
 **Do:**

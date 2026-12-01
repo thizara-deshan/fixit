@@ -106,4 +106,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
       contentType: 'image/png',
     },
   }),
+  verification_document_delete: async (w) => ({ params: { id: await w.mintDocument() } }),
 };
