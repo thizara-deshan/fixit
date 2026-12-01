@@ -2154,7 +2154,7 @@ export class DashboardService {
 ---
 
 ### T25 — `GET /me/provider/verification`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-16, S26; ARCH §3.3 (P, self); contracts `VerificationState` (documents: staged while editable, else the latest submission's; `rejectionReason` = latest rejected attempt while rejected); mock `verificationStateOf`; `toVerificationState`, `DOC_SELECT` (T9).
 **Do:**
