@@ -2449,7 +2449,7 @@ export class VerificationController {
 ---
 
 ### T30 — Integration: onboarding steps and resume after restart
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-onboarding.int.test.ts`
 **Context:** A21, S19; milestone AC2 ("saves and resumes after an API restart"), AC7; D-7, D-8; M11 AC1–AC3 copy.
 **Do / Test:** create `api/test/providers-onboarding.int.test.ts`:
