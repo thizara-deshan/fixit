@@ -3066,7 +3066,7 @@ describe('verification documents (S26, AC1, AC3)', () => {
 ---
 
 ### T37 — Integration: dashboard counts
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-dashboard.int.test.ts`
 **Context:** F-17, S20.E6; milestone AC6 (pending, accepted, completed this month in Colombo time, rating); D-12; `TEST_NOW` = 2026-11-22 10:00 Colombo.
 **Do / Test:** create `api/test/providers-dashboard.int.test.ts`:
