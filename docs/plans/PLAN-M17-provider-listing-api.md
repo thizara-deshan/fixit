@@ -1662,7 +1662,7 @@ export class OnboardingService {
 ---
 
 ### T16 — `POST /me/provider/services`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/services.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-20, A24, S23, BR-09/10/14; ARCH §3.3 (P, ≤ 20, unique name), §7.7; mock `createService`; contracts `ServiceBody`, `SERVICES_MAX`, `serviceNameKey`; D-3, D-4, D-7.
 **Do:**

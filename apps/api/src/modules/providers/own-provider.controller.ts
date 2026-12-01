@@ -1,11 +1,13 @@
 import { Body, Controller, Get, HttpCode, Param, Post, Put } from '@nestjs/common';
-import { OwnProvider } from '@fixit/contracts';
+import { OwnProvider, Service, ServiceBody } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
+import { ZBody } from '../../common/decorators/zod';
 import { Roles } from '../../common/decorators/roles';
 import { respond } from '../../common/http/respond';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderService } from './own-provider.service';
+import { ServicesService } from './services.service';
 
 /** ARCH §3.3 routes under /me/provider (pause is M24). "My" ids come from the token only. */
 @Controller('me/provider')
@@ -13,6 +15,7 @@ export class OwnProviderController {
   constructor(
     private readonly own: OwnProviderService,
     private readonly onboarding: OnboardingService,
+    private readonly services: ServicesService,
   ) {}
 
   @Roles('user')
@@ -37,5 +40,15 @@ export class OwnProviderController {
   @HttpCode(200)
   async publish(@CurrentUser() user: AuthUser): Promise<OwnProvider> {
     return respond(OwnProvider, await this.onboarding.publish(user));
+  }
+
+  @Roles('provider')
+  @Post('services')
+  @HttpCode(200)
+  async createService(
+    @CurrentUser() user: AuthUser,
+    @ZBody(ServiceBody) body: ServiceBody,
+  ): Promise<Service> {
+    return respond(Service, await this.services.create(user, body));
   }
 }

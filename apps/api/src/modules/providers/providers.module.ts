@@ -4,11 +4,12 @@ import { BlobsService } from './blobs.service';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderController } from './own-provider.controller';
 import { OwnProviderService } from './own-provider.service';
+import { ServicesService } from './services.service';
 
 /** ARCH §3.3 own listing + §3.3 file routes (D-1). Later tasks add services and controllers here. */
 @Module({
   imports: [NotificationsModule],
   controllers: [OwnProviderController],
-  providers: [OwnProviderService, OnboardingService, BlobsService],
+  providers: [OwnProviderService, OnboardingService, ServicesService, BlobsService],
 })
 export class ProvidersModule {}

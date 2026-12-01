@@ -72,4 +72,7 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     },
   }),
   provider_publish: () => ({}),
+  provider_service_create: () => ({
+    body: { name: `Matrix service ${randomUUID().slice(0, 8)}`, price: 1500, unit: 'per_visit' },
+  }),
 };
