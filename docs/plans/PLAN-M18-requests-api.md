@@ -927,7 +927,7 @@ describe('requests mappers', () => {
 ---
 
 ### T7 — `transitionOrThrow`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/transitions.ts`, `api/src/modules/requests/transitions.test.ts`
 **Context:** CLAUDE.md "status changes only through `assertTransition()`"; ARCH §7.3 mapping; D-3; MSW `transitionOr409` (`web/src/mocks/lib/requests.ts`).
 **Do:** create `api/src/modules/requests/transitions.ts`:
