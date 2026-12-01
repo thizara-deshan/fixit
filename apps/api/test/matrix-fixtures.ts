@@ -81,4 +81,12 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   }),
   provider_service_delete: async (w) => ({ params: { id: await w.mintService() } }),
   provider_areas_put: () => ({ body: { baseTownId: 'colombo', otherTownIds: ['dehiwala-mount-lavinia'] } }),
+  provider_business_update: () => ({
+    body: {
+      businessName: 'Matrix Plumbing Co',
+      bio: 'Matrix test listing with a bio long enough to pass.',
+      yearsExperience: 5,
+      categoryId: 'plumbing',
+    },
+  }),
 };

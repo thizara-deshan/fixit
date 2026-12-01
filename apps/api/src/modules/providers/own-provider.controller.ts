@@ -1,5 +1,12 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put } from '@nestjs/common';
-import { AreasBody, OwnProvider, Service, ServiceBody } from '@fixit/contracts';
+import {
+  AreasBody,
+  OwnProvider,
+  Service,
+  ServiceBody,
+  UpdateBusinessBody,
+  UpdateBusinessResult,
+} from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { ZBody } from '../../common/decorators/zod';
@@ -75,5 +82,14 @@ export class OwnProviderController {
   @Put('areas')
   async updateAreas(@CurrentUser() user: AuthUser, @ZBody(AreasBody) body: AreasBody): Promise<OwnProvider> {
     return respond(OwnProvider, await this.listing.updateAreas(user, body));
+  }
+
+  @Roles('provider')
+  @Patch('business')
+  async updateBusiness(
+    @CurrentUser() user: AuthUser,
+    @ZBody(UpdateBusinessBody) body: UpdateBusinessBody,
+  ): Promise<UpdateBusinessResult> {
+    return respond(UpdateBusinessResult, await this.listing.updateBusiness(user, body));
   }
 }

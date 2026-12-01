@@ -1862,7 +1862,7 @@ export class ListingService {
 ---
 
 ### T20 — `PATCH /me/provider/business` with BR-21 re-verification
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/listing.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-20, A23, S24, BR-21, decision 006; ARCH §3.3; contracts `UpdateBusinessBody`, `UpdateBusinessResult`, `reverificationFor`; `requeueForReverification` (T7); `NotificationsService.badgeRemoved` (T10); mock `updateBusiness`; D-3, D-13; milestone AC5.
 **Do:**
