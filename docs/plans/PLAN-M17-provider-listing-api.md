@@ -1727,7 +1727,7 @@ export class ServicesService {
 ---
 
 ### T17 — `PATCH /me/provider/services/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/services.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A24, S23; ARCH §3.3 (`service.providerId = mine`, other → 404); mock `updateService`; decision 009 §5 (malformed id → 404, same as unknown).
 **Do:**

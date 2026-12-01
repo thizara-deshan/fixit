@@ -75,4 +75,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   provider_service_create: () => ({
     body: { name: `Matrix service ${randomUUID().slice(0, 8)}`, price: 1500, unit: 'per_visit' },
   }),
+  provider_service_update: async (w) => ({
+    params: { id: await w.mintService() },
+    body: { name: `Matrix edit ${randomUUID().slice(0, 8)}`, price: 2000, unit: 'per_hour' },
+  }),
 };

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { SERVICES_MAX, serviceNameKey, type Service, type ServiceBody } from '@fixit/contracts';
+import { Id, SERVICES_MAX, serviceNameKey, type Service, type ServiceBody } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { AppError } from '../../common/errors/app-error';
 import { Clock } from '../../infra/clock/clock';
@@ -28,6 +28,28 @@ export class ServicesService {
         throw AppError.conflict('service_name_taken');
       const s = await tx.service.create({
         data: { providerId, name: body.name, nameKey, price: body.price, unit: body.unit, createdAt: now },
+        select: SERVICE_SELECT,
+      });
+      await refreshDerived(tx, providerId);
+      return s;
+    });
+    return toService(row);
+  }
+
+  /** A24 edit. Another provider's, unknown or malformed id → 404 (owner in the where). */
+  async update(user: AuthUser, serviceId: string, body: ServiceBody): Promise<Service> {
+    const providerId = requireProviderId(user);
+    if (!Id.safeParse(serviceId).success) throw AppError.notFound('Service');
+    const row = await this.prisma.$transaction(async (tx) => {
+      await lockProvider(tx, providerId);
+      if ((await tx.service.count({ where: { id: serviceId, providerId } })) === 0)
+        throw AppError.notFound('Service');
+      const nameKey = serviceNameKey(body.name);
+      if ((await tx.service.count({ where: { providerId, nameKey, NOT: { id: serviceId } } })) > 0)
+        throw AppError.conflict('service_name_taken');
+      const s = await tx.service.update({
+        where: { id: serviceId },
+        data: { name: body.name, nameKey, price: body.price, unit: body.unit },
         select: SERVICE_SELECT,
       });
       await refreshDerived(tx, providerId);

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, Patch, Post, Put } from '@nestjs/common';
 import { OwnProvider, Service, ServiceBody } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
@@ -50,5 +50,15 @@ export class OwnProviderController {
     @ZBody(ServiceBody) body: ServiceBody,
   ): Promise<Service> {
     return respond(Service, await this.services.create(user, body));
+  }
+
+  @Roles('provider')
+  @Patch('services/:id')
+  async updateService(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @ZBody(ServiceBody) body: ServiceBody,
+  ): Promise<Service> {
+    return respond(Service, await this.services.update(user, id, body));
   }
 }
