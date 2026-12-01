@@ -1,10 +1,11 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put } from '@nestjs/common';
-import { OwnProvider, Service, ServiceBody } from '@fixit/contracts';
+import { AreasBody, OwnProvider, Service, ServiceBody } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { ZBody } from '../../common/decorators/zod';
 import { Roles } from '../../common/decorators/roles';
 import { respond } from '../../common/http/respond';
+import { ListingService } from './listing.service';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderService } from './own-provider.service';
 import { ServicesService } from './services.service';
@@ -16,6 +17,7 @@ export class OwnProviderController {
     private readonly own: OwnProviderService,
     private readonly onboarding: OnboardingService,
     private readonly services: ServicesService,
+    private readonly listing: ListingService,
   ) {}
 
   @Roles('user')
@@ -67,5 +69,11 @@ export class OwnProviderController {
   @HttpCode(204)
   async deleteService(@CurrentUser() user: AuthUser, @Param('id') id: string): Promise<void> {
     await this.services.remove(user, id);
+  }
+
+  @Roles('provider')
+  @Put('areas')
+  async updateAreas(@CurrentUser() user: AuthUser, @ZBody(AreasBody) body: AreasBody): Promise<OwnProvider> {
+    return respond(OwnProvider, await this.listing.updateAreas(user, body));
   }
 }

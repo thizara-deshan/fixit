@@ -1814,7 +1814,7 @@ export class ServicesService {
 ---
 
 ### T19 — `PUT /me/provider/areas`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/listing.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-20, A25, S25, BR-04, BR-14; ARCH §3.3 (P, base + ≤ 9); contracts `AreasBody` (transform drops duplicates and the base from others); `replaceAreas` (T6); D-7.
 **Do:**

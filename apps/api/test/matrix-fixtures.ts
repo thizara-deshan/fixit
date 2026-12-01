@@ -80,4 +80,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     body: { name: `Matrix edit ${randomUUID().slice(0, 8)}`, price: 2000, unit: 'per_hour' },
   }),
   provider_service_delete: async (w) => ({ params: { id: await w.mintService() } }),
+  provider_areas_put: () => ({ body: { baseTownId: 'colombo', otherTownIds: ['dehiwala-mount-lavinia'] } }),
 };

@@ -3,6 +3,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { BlobsService } from './blobs.service';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderController } from './own-provider.controller';
+import { ListingService } from './listing.service';
 import { OwnProviderService } from './own-provider.service';
 import { ServicesService } from './services.service';
 
@@ -10,6 +11,6 @@ import { ServicesService } from './services.service';
 @Module({
   imports: [NotificationsModule],
   controllers: [OwnProviderController],
-  providers: [OwnProviderService, OnboardingService, ServicesService, BlobsService],
+  providers: [OwnProviderService, OnboardingService, ServicesService, ListingService, BlobsService],
 })
 export class ProvidersModule {}
