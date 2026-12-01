@@ -2399,7 +2399,7 @@ export class VerificationController {
 ---
 
 ### T29 — `GET /files/documents/:id`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/files.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** BR-17, §6.3, S26, S32; ARCH §3.3 (P, A; uploader provider or any admin; else 404; `Cache-Control: no-store`); D-9; milestone AC1.
 **Do:**

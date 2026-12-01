@@ -12,6 +12,7 @@ import { AppError } from '../../common/errors/app-error';
 import type { CheckedUpload } from '../../common/pipes/upload.pipe';
 import { Clock } from '../../infra/clock/clock';
 import { PrismaService } from '../../infra/prisma/prisma.service';
+import { StorageService, type StoredFile } from '../../infra/storage/storage.service';
 import { BlobsService, newDocumentStorageKey } from './blobs.service';
 import { DOC_SELECT, toDocumentMeta, toVerificationState } from './mappers';
 import { requireProviderId } from './own-provider.service';
@@ -25,6 +26,7 @@ export class VerificationService {
     private readonly prisma: PrismaService,
     private readonly clock: Clock,
     private readonly blobs: BlobsService,
+    private readonly storage: StorageService,
   ) {}
 
   get(user: AuthUser): Promise<VerificationState> {
@@ -157,5 +159,21 @@ export class VerificationService {
       });
     });
     return this.state(id);
+  }
+
+  /** D-9: the owner provider or any admin. Another provider, unknown id or a missing blob → 404. */
+  async openDocument(user: AuthUser, docId: string): Promise<StoredFile & { fileName: string }> {
+    if (!Id.safeParse(docId).success) throw AppError.notFound('Document');
+    const where = user.roles.includes('admin')
+      ? { id: docId }
+      : { id: docId, providerId: requireProviderId(user) };
+    const doc = await this.prisma.verificationDocument.findFirst({
+      where,
+      select: { storageKey: true, fileName: true },
+    });
+    if (doc === null) throw AppError.notFound('Document');
+    const file = await this.storage.get(doc.storageKey);
+    if (file === null) throw AppError.notFound('Document');
+    return { ...file, fileName: doc.fileName };
   }
 }
