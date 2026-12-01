@@ -358,7 +358,7 @@ describe('request mails (SPEC §8.6)', () => {
 ---
 
 ### T4 — `NotificationsService`: request events
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/notifications/notifications.service.ts`, `api/src/modules/notifications/notifications.service.test.ts`
 **Context:** ARCH §7.8 (one method per SPEC §8.6 event, after commit, never throws); D-9; existing `safeSend`.
 **Do:**
