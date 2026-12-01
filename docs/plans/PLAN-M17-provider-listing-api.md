@@ -3125,7 +3125,7 @@ describe('GET /me/provider/dashboard (S20, AC6)', () => {
 ---
 
 ### T38 — Dev seed: placeholder blobs for seeded documents
-- [ ] done
+- [x] done
 **Files:** `api/prisma/seed-files.ts`, `api/prisma/seed.ts`, `api/test/seed-files.int.test.ts`
 **Context:** D-14; ARCH §8.3 (seed refuses production — `assertSeedAllowed` already runs first); `LocalStorageService`; dev `STORAGE_LOCAL_DIR` default `./var/storage` (relative to `apps/api`, where both `pnpm db:seed` and the API run).
 **Do:**
@@ -3251,7 +3251,7 @@ export function uploadErrorCopy(err: unknown, kind: UploadKind): string | null {
 ---
 
 ### T40 — Web: `providers` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`requests,reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time"; ARCH §4.4, D23. MSW `providers` handlers stay registered for web tests.
 **Do:**
