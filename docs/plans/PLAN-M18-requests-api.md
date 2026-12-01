@@ -1401,7 +1401,7 @@ export class RequestViewsService {
 ---
 
 ### T11 — `RequestMailer`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/request-mailer.service.ts`
 **Context:** ARCH §7.8 / D8 (after commit, never fails the request); D-9; T4 notifications; T6 `MAIL_SELECT` / `toMailFacts`.
 **Do:** create `api/src/modules/requests/request-mailer.service.ts`:
