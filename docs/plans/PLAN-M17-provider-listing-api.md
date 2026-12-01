@@ -842,7 +842,7 @@ describe('verification.repo', () => {
 ---
 
 ### T8 — Mappers: own provider and service
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/mappers.ts`, `api/src/modules/providers/mappers.test.ts`
 **Context:** contracts `OwnProvider` (`contracts/src/providers/own.ts`), `Service`; mock `toOwnProvider` (`web/src/mocks/lib/own-provider.ts`): other towns alphabetical, `rejectionReason` only while `rejected` (latest rejected attempt), `photoUrl` = `/api/files/photos/{photoKey}`; `fromPrismaIcon`; `SERVICES_ORDER` (T6).
 **Do:** create `api/src/modules/providers/mappers.ts`:
