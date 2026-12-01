@@ -48,4 +48,11 @@ export class VerificationController {
   async unstage(@CurrentUser() user: AuthUser, @Param('id') id: string): Promise<void> {
     await this.verification.unstage(user, id);
   }
+
+  @Roles('provider')
+  @Post('submit')
+  @HttpCode(200)
+  async submit(@CurrentUser() user: AuthUser): Promise<VerificationState> {
+    return respond(VerificationState, await this.verification.submit(user));
+  }
 }

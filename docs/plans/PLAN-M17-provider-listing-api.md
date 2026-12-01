@@ -2348,7 +2348,7 @@ export class VerificationController {
 ---
 
 ### T28 — `POST /me/provider/verification/submit`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/verification.service.ts`, `api/src/modules/providers/verification.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-16, A27, BR-17, BR-18, SPEC §8.5 steps 1 and 3; ARCH §3.3 (NIC front+back staged); contracts `missingRequiredDocuments`; mock `submitVerification`; `nextAttempt` (T7).
 **Do:**

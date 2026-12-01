@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {
   Id,
   isVerificationEditable,
+  missingRequiredDocuments,
   type DocumentMeta,
   type DocumentType,
   type VerificationState,
@@ -15,6 +16,7 @@ import { BlobsService, newDocumentStorageKey } from './blobs.service';
 import { DOC_SELECT, toDocumentMeta, toVerificationState } from './mappers';
 import { requireProviderId } from './own-provider.service';
 import { lockProvider } from './provider.repo';
+import { nextAttempt } from './verification.repo';
 
 /** S26 (F-16, BR-17, BR-18) and the private document stream (BR-17, D-9). */
 @Injectable()
@@ -116,5 +118,44 @@ export class VerificationService {
       return doc.storageKey;
     });
     await this.blobs.discardUnreferencedDocuments([key]);
+  }
+
+  /** A27: staged → new attempt (trigger provider), status pending_review (BR-18). */
+  async submit(user: AuthUser): Promise<VerificationState> {
+    const id = requireProviderId(user);
+    const now = this.clock.now();
+    await this.prisma.$transaction(async (tx) => {
+      await lockProvider(tx, id);
+      const p = await tx.providerProfile.findUniqueOrThrow({
+        where: { id },
+        select: { verificationStatus: true },
+      });
+      if (!isVerificationEditable(p.verificationStatus)) throw AppError.rule('verification_not_editable');
+      const staged = await tx.verificationDocument.findMany({
+        where: { providerId: id, submissionId: null },
+        select: { id: true, type: true },
+      });
+      if (missingRequiredDocuments(staged.map((d) => d.type)).length > 0)
+        throw AppError.rule('documents_missing');
+      const submission = await tx.verificationSubmission.create({
+        data: {
+          providerId: id,
+          attempt: await nextAttempt(tx, id),
+          trigger: 'provider',
+          status: 'pending_review',
+          submittedAt: now,
+        },
+        select: { id: true },
+      });
+      await tx.verificationDocument.updateMany({
+        where: { id: { in: staged.map((d) => d.id) } },
+        data: { submissionId: submission.id },
+      });
+      await tx.providerProfile.update({
+        where: { id },
+        data: { verificationStatus: 'pending_review', reverificationReason: null },
+      });
+    });
+    return this.state(id);
   }
 }

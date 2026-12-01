@@ -107,4 +107,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     },
   }),
   verification_document_delete: async (w) => ({ params: { id: await w.mintDocument() } }),
+  verification_submit: () => ({}),
 };
