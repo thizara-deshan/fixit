@@ -1177,7 +1177,7 @@ describe('request.repo', () => {
 ---
 
 ### T9 — `requests.policies.ts`: create and eligibility inputs
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/requests.policies.ts`, `api/test/requests-policies.int.test.ts`
 **Context:** ARCH §7.1 (`*.policies.ts` gathers inputs for contracts checks), §7.4 create; contracts `CreateRequestContext` / `checkCreateRequest` and `EligibilityInput` / `evaluateEligibility`; the MSW create handler and `eligibilityFor` gather the same inputs (unknown provider → `{ userId: '', listed: false, … }`); `LISTED_WHERE` (BR-01).
 **Do:** create `api/src/modules/requests/requests.policies.ts`:
