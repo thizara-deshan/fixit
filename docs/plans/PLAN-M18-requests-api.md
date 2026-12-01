@@ -1346,7 +1346,7 @@ describe('requests.policies', () => {
 ---
 
 ### T10 — `RequestViewsService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/request-views.service.ts`
 **Context:** ARCH §7.4 ("respond(…, toProviderView(await this.records.load(id), now))"), D4 (other owner → 404); T6 mappers. Views are always read after commit.
 **Do:** create `api/src/modules/requests/request-views.service.ts`:
