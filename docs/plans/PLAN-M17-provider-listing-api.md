@@ -2956,7 +2956,7 @@ describe('PUT/DELETE /me/provider/photo, GET /files/photos/:key (A26)', () => {
 ---
 
 ### T36 — Integration: verification documents and private files
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-verification.int.test.ts`
 **Context:** F-16, A27, BR-17, BR-18; milestone AC1, AC3; D-5, D-6, D-8, D-9; M11 AC5–AC6, AC9.
 **Do / Test:** create `api/test/providers-verification.int.test.ts`:
