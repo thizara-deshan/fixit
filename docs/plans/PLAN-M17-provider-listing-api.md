@@ -1944,7 +1944,7 @@ export class ListingService {
 ---
 
 ### T21 — `PUT /me/provider/photo`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/photo.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** A26, S19 step 5, S24 photo card; ARCH §3.3 (U, has draft or listing, JPG/PNG/WebP ≤ 5 MB ≥ 400×400), §7.8; `UploadPipe`, `UPLOAD_MULTER_OPTIONS` (T4); `BlobsService` (T11); contracts `PhotoResult`; D-5, D-6.
 **Do:**

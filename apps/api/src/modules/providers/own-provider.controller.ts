@@ -1,7 +1,21 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Patch,
+  Post,
+  Put,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import {
   AreasBody,
   OwnProvider,
+  PhotoResult,
   Service,
   ServiceBody,
   UpdateBusinessBody,
@@ -10,11 +24,13 @@ import {
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { ZBody } from '../../common/decorators/zod';
+import { UPLOAD_MULTER_OPTIONS, UploadPipe, type CheckedUpload } from '../../common/pipes/upload.pipe';
 import { Roles } from '../../common/decorators/roles';
 import { respond } from '../../common/http/respond';
 import { ListingService } from './listing.service';
 import { OnboardingService } from './onboarding.service';
 import { OwnProviderService } from './own-provider.service';
+import { PhotoService } from './photo.service';
 import { ServicesService } from './services.service';
 
 /** ARCH §3.3 routes under /me/provider (pause is M24). "My" ids come from the token only. */
@@ -25,6 +41,7 @@ export class OwnProviderController {
     private readonly onboarding: OnboardingService,
     private readonly services: ServicesService,
     private readonly listing: ListingService,
+    private readonly photos: PhotoService,
   ) {}
 
   @Roles('user')
@@ -91,5 +108,16 @@ export class OwnProviderController {
     @ZBody(UpdateBusinessBody) body: UpdateBusinessBody,
   ): Promise<UpdateBusinessResult> {
     return respond(UpdateBusinessResult, await this.listing.updateBusiness(user, body));
+  }
+
+  /** A26. Multer (413) and UploadPipe (400/415) run before the handler (D-5). */
+  @Roles('user')
+  @Put('photo')
+  @UseInterceptors(FileInterceptor('file', UPLOAD_MULTER_OPTIONS))
+  async putPhoto(
+    @CurrentUser() user: AuthUser,
+    @UploadedFile(new UploadPipe('photo')) file: CheckedUpload,
+  ): Promise<PhotoResult> {
+    return respond(PhotoResult, await this.photos.put(user, file));
   }
 }

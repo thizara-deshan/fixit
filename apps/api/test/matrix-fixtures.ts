@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { EndpointId } from '@fixit/contracts';
+import { solidPng } from './files';
 import { TEST_ENV_VARS } from './env';
 import { MATRIX_PASSWORD, type MatrixWorld } from './world';
 
@@ -88,5 +89,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
       yearsExperience: 5,
       categoryId: 'plumbing',
     },
+  }),
+  provider_photo_put: () => ({
+    upload: { field: 'file', buffer: solidPng(400, 400), filename: 'photo.png', contentType: 'image/png' },
   }),
 };
