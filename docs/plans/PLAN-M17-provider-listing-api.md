@@ -1388,7 +1388,7 @@ export interface MatrixCall {
 ---
 
 ### T13 — `GET /me/provider` and the providers module
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/own-provider.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.3 row `GET /me/provider` (U, self, 404 if never started); ENDPOINTS `provider_me` (access `['user']`); `AuthUser.providerId` (set for drafts too); D-1.
 **Do:**

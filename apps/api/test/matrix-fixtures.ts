@@ -62,4 +62,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   providers_featured: () => ({}),
   providers_get: (w) => ({ params: { id: w.listings.provider } }),
   providers_reviews: (w) => ({ params: { id: w.listings.provider }, query: { page: '1' } }),
+  provider_me: () => ({}),
 };
