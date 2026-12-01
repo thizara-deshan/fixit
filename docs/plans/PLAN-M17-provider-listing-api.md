@@ -1473,7 +1473,7 @@ export class ProvidersModule {}
 ---
 
 ### T14 — `PUT /me/provider/onboarding/:step`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/providers/onboarding.service.ts`, `api/src/modules/providers/own-provider.controller.ts`, `api/src/modules/providers/providers.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** F-15, A21, S19; ARCH §3.3 (U, email confirmed, draft only, published → 409 `already_in_state`); contracts `OnboardingStepParam`, `parseOnboardingBody`, `nextOnboardingStep`, `toFieldErrors`; mock `applyOnboardingStep`; D-3, D-4, D-8.
 **Do:**

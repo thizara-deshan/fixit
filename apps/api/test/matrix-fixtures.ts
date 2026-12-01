@@ -63,4 +63,12 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   providers_get: (w) => ({ params: { id: w.listings.provider } }),
   providers_reviews: (w) => ({ params: { id: w.listings.provider }, query: { page: '1' } }),
   provider_me: () => ({}),
+  provider_onboarding_save: () => ({
+    params: { step: '1' },
+    body: {
+      businessName: 'Matrix Draft',
+      bio: 'Matrix draft bio, long enough to pass validation.',
+      yearsExperience: 3,
+    },
+  }),
 };
