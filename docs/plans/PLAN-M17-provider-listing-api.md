@@ -362,7 +362,7 @@ describe('cleanFileName', () => {
 ---
 
 ### T5 — Integration-test factories for providers
-- [ ] done
+- [x] done
 **Files:** `api/test/providers.ts`
 **Context:** ARCH §9.2 (factories per test file); existing `api/test/auth-helpers.ts` (`createUser`), `api/test/tokens.ts`, `api/prisma/seed-world.ts` (`seedCatalog`); fixtures `CATEGORIES`, `DISTRICTS`, `TOWNS`; D5 (the guard re-derives roles, so the token's roles are only a hint).
 **Do:** create `api/test/providers.ts`:
