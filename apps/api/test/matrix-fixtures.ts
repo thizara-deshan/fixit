@@ -5,11 +5,21 @@ import { MATRIX_PASSWORD, type MatrixWorld } from './world';
 
 export const SAME_ORIGIN = { Origin: TEST_ENV_VARS.APP_ORIGIN };
 
+export interface MatrixUpload {
+  field: string;
+  buffer: Buffer;
+  filename: string;
+  contentType: string;
+}
 export interface MatrixCall {
   params?: Record<string, string>;
   query?: Record<string, string>;
   body?: unknown;
   headers?: Record<string, string>;
+  /** Multipart text fields (sent with `upload`). */
+  fields?: Record<string, string>;
+  /** Multipart file part; when set the call is multipart and `body` is ignored. */
+  upload?: MatrixUpload;
 }
 export type MatrixFixture = (world: MatrixWorld) => MatrixCall | Promise<MatrixCall>;
 

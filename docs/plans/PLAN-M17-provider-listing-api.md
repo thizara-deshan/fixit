@@ -1296,7 +1296,7 @@ describe('BlobsService (D-6)', () => {
 ---
 
 ### T12 — Matrix harness: drafts, photo, minting helpers, multipart calls
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`, `api/test/matrix-fixtures.ts`, `api/test/authz-matrix.int.test.ts`
 **Context:** D-11; ARCH §9.3; `api/test/matrix.ts` (`OWNERS.self = 'any'`: every user-access persona must get 2xx or a rule 4xx, never 404 — so the customer personas need a draft); supertest 7 `.field()` / `.attach()`.
 **Do:**

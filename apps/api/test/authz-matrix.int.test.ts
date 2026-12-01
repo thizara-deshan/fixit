@@ -2,6 +2,7 @@ import { ENDPOINTS, type EndpointDef, type EndpointId } from '@fixit/contracts';
 import request, { type Test } from 'supertest';
 import { afterAll, describe, expect, it } from 'vitest';
 import { RouteAuditService } from '../src/common/boot/route-audit.service';
+import { StorageService } from '../src/infra/storage/storage.service';
 import { createTestApp } from './app';
 import { resetDb } from './db';
 import { expectedFor, PERSONA_ROLES, PERSONAS, type Persona } from './matrix';
@@ -12,7 +13,7 @@ import { createMatrixWorld, type MatrixWorld } from './world';
 // Top-level await: the routed ids must be known while tests are being declared.
 const h = await createTestApp();
 await resetDb(h.prisma);
-const world = await createMatrixWorld(h.prisma);
+const world = await createMatrixWorld(h.prisma, h.app.get(StorageService));
 const routed = new Set(h.app.get(RouteAuditService).routedEndpointIds());
 afterAll(async () => {
   await h.close();
@@ -42,6 +43,13 @@ function send(ep: EndpointDef, call: MatrixCall, persona: Persona, w: MatrixWorl
   if (persona !== 'anon') req.set(bearer(signAccessToken(w.users[persona].id, PERSONA_ROLES[persona])));
   if (call.headers) req.set(call.headers);
   if (call.query) req.query(call.query);
+  if (call.upload) {
+    for (const [name, value] of Object.entries(call.fields ?? {})) req.field(name, value);
+    return req.attach(call.upload.field, call.upload.buffer, {
+      filename: call.upload.filename,
+      contentType: call.upload.contentType,
+    });
+  }
   return call.body === undefined ? req : req.send(call.body as object);
 }
 
