@@ -2875,7 +2875,7 @@ describe('PUT /me/provider/areas (A25)', () => {
 ---
 
 ### T35 — Integration: photo upload, replace, remove, serve
-- [ ] done
+- [x] done
 **Files:** `api/test/providers-photo.int.test.ts`
 **Context:** A26; milestone AC3 (6 MB → 413, 300×300 → dimension copy, spoofed type); D-5, D-6, D-9.
 **Do / Test:** create `api/test/providers-photo.int.test.ts`:
