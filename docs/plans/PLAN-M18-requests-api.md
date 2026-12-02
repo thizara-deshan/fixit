@@ -2701,7 +2701,7 @@ describe('GET /me/request-eligibility/:providerId (F-14, S3.E7)', () => {
 ---
 
 ### T28 — Integration: concurrency (AC4)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-concurrency.int.test.ts`
 **Context:** milestone AC4; ARCH §7.4 (customer row lock on create; request row lock on transitions), D6; D-6. The two creates must target **different** providers (the same provider would fail `open_with_provider` first).
 **Do:** create `api/test/requests-concurrency.int.test.ts`:
