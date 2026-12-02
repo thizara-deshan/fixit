@@ -1,5 +1,6 @@
 import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
 import {
+  CancelBody,
   CreateRequestBody,
   CustomerRequestView,
   Eligibility,
@@ -50,5 +51,16 @@ export class CustomerRequestsController {
   @Get('requests/:ref')
   async get(@CurrentUser() user: AuthUser, @Param('ref') ref: string): Promise<CustomerRequestView> {
     return respond(CustomerRequestView, await this.requests.get(user, ref));
+  }
+
+  @Roles('user')
+  @Post('requests/:ref/cancel')
+  @HttpCode(200)
+  async cancel(
+    @CurrentUser() user: AuthUser,
+    @Param('ref') ref: string,
+    @ZBody(CancelBody) body: CancelBody,
+  ): Promise<CustomerRequestView> {
+    return respond(CustomerRequestView, await this.requests.cancel(user, ref, body));
   }
 }

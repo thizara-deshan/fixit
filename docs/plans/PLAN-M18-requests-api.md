@@ -1927,7 +1927,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T18 — `POST /me/requests/:ref/cancel`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 5; A12, F-13, BR-30; state machine (pending any time before expiry; accepted until `cancelDeadline`); D-3, D-6; MSW cancel handler (reason → `reason`, `closedBy: 'customer'`, event with the reason).
 **Do:**

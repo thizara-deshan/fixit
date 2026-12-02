@@ -123,4 +123,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   }),
   requests_list: () => ({ query: { status: 'all', page: '1' } }),
   requests_get: (w) => ({ params: { ref: w.r1.ref } }),
+  requests_cancel: async (w) => ({
+    params: { ref: await w.mintRequest('pending') },
+    body: { reason: 'Plans changed.' },
+  }),
 };

@@ -6,6 +6,7 @@ import {
   groupOf,
   PAGE_SIZE,
   statusesOf,
+  type CancelBody,
   type CreateRequestBody,
   type CustomerRequestView,
   type Eligibility,
@@ -18,10 +19,11 @@ import { AppError } from '../../common/errors/app-error';
 import { Clock } from '../../infra/clock/clock';
 import { PrismaService } from '../../infra/prisma/prisma.service';
 import { REQUEST_SELECT, toCustomerViewOf, toDateColumn } from './mappers';
-import { lockUser, nextRequestRef } from './request.repo';
+import { applyStatus, loadMachine, lockRequest, lockUser, nextRequestRef } from './request.repo';
 import { RequestMailer } from './request-mailer.service';
 import { RequestViewsService } from './request-views.service';
 import { gatherCreateInputs, gatherEligibility } from './requests.policies';
+import { transitionOrThrow } from './transitions';
 
 /** ARCH §3.4 customer routes. "My" ids always come from the token (D3). */
 @Injectable()
@@ -128,5 +130,28 @@ export class CustomerRequestsService {
   /** S13 / S15: another customer's ref → 404. */
   get(user: AuthUser, ref: string): Promise<CustomerRequestView> {
     return this.views.customerByRef(ref, user.id, this.clock.now());
+  }
+
+  /** A12 (BR-30): lock "my" request, state machine, cancel + event; email the provider after commit. */
+  async cancel(user: AuthUser, ref: string, body: CancelBody): Promise<CustomerRequestView> {
+    const now = this.clock.now();
+    const id = await this.prisma.$transaction(async (tx) => {
+      const found = await lockRequest(tx, ref, { customerId: user.id });
+      if (found === null) throw AppError.notFound('Request'); // other customer → 404 (D4)
+      const machine = await loadMachine(tx, found);
+      transitionOrThrow(machine, 'cancelled', { kind: 'customer', userId: user.id }, now, {
+        reason: body.reason,
+      });
+      await applyStatus(tx, found, {
+        to: 'cancelled',
+        actor: 'customer',
+        actorUserId: user.id,
+        now,
+        reason: body.reason ?? null,
+      });
+      return found;
+    });
+    await this.mailer.cancelledByCustomer(id);
+    return this.views.customer(id, now);
   }
 }
