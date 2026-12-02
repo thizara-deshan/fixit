@@ -1715,7 +1715,7 @@ export class RequestsModule {}
 ---
 
 ### T15 — `POST /me/requests`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 2 (U; `checkCreateRequest`), §7.2 (plain `CreateRequestBody`, decision 004), §7.4 create pattern, §7.5; A11, BR-16/23/31/33/34; D-6, D-7, D-12; MSW create handler (`web/src/mocks/handlers/requests.ts`).
 **Do:**

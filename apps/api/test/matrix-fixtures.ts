@@ -110,4 +110,15 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   verification_submit: () => ({}),
   files_document: async (w) => ({ params: { id: await w.mintDocument() } }),
   requests_eligibility: (w) => ({ params: { providerId: w.listings.otherProvider } }),
+  requests_create: () => ({
+    body: {
+      providerId: 'm-l2',
+      serviceId: 'm-l2-s1',
+      preferredDate: '2026-11-25',
+      slot: 'morning',
+      townId: 'colombo',
+      addressLine1: '12 Matrix Lane',
+      description: 'Matrix request: the kitchen tap is leaking.',
+    },
+  }),
 };
