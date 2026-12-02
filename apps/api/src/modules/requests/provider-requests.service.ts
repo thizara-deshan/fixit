@@ -4,6 +4,7 @@ import {
   matchesInboxSearch,
   PAGE_SIZE,
   type AcceptBody,
+  type DeclineBody,
   type InboxCounts,
   type ProviderRequestList,
   type ProviderRequestView,
@@ -112,6 +113,27 @@ export class ProviderRequestsService {
       return found;
     });
     await this.mailer.accepted(id);
+    return this.views.provider(id, now);
+  }
+
+  /** A14: decline with an optional reason (shown to the customer); email the customer after commit. */
+  async decline(user: AuthUser, ref: string, body: DeclineBody): Promise<ProviderRequestView> {
+    const providerId = requireProviderId(user);
+    const now = this.clock.now();
+    const id = await this.prisma.$transaction(async (tx) => {
+      const found = await lockRequest(tx, ref, { providerId });
+      if (found === null) throw AppError.notFound('Request');
+      transitionOrThrow(await loadMachine(tx, found), 'declined', { kind: 'provider', userId: user.id }, now);
+      await applyStatus(tx, found, {
+        to: 'declined',
+        actor: 'provider',
+        actorUserId: user.id,
+        now,
+        reason: body.reason ?? null,
+      });
+      return found;
+    });
+    await this.mailer.declined(id);
     return this.views.provider(id, now);
   }
 }

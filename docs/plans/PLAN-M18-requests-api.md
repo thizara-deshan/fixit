@@ -2186,7 +2186,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T22 — `POST /me/provider/requests/:ref/decline`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 9; A14, F-18; MSW decline (reason on the request and the event, `closedBy: 'provider'`).
 **Do:**

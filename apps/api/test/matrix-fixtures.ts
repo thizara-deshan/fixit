@@ -133,4 +133,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     params: { ref: await w.mintRequest('pending') },
     body: { agreedPrice: 6500 },
   }),
+  requests_decline: async (w) => ({
+    params: { ref: await w.mintRequest('pending') },
+    body: { reason: 'Fully booked.' },
+  }),
 };

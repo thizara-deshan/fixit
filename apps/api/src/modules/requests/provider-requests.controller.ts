@@ -1,6 +1,7 @@
 import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
 import {
   AcceptBody,
+  DeclineBody,
   ProviderRequestList,
   ProviderRequestListQuery,
   ProviderRequestView,
@@ -41,5 +42,16 @@ export class ProviderRequestsController {
     @ZBody(AcceptBody) body: AcceptBody,
   ): Promise<ProviderRequestView> {
     return respond(ProviderRequestView, await this.requests.accept(user, ref, body));
+  }
+
+  @Roles('provider')
+  @Post(':ref/decline')
+  @HttpCode(200)
+  async decline(
+    @CurrentUser() user: AuthUser,
+    @Param('ref') ref: string,
+    @ZBody(DeclineBody) body: DeclineBody,
+  ): Promise<ProviderRequestView> {
+    return respond(ProviderRequestView, await this.requests.decline(user, ref, body));
   }
 }
