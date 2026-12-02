@@ -1640,7 +1640,7 @@ for (const ep of endpoints) {
 ---
 
 ### T14 — `GET /me/request-eligibility/:providerId` and the requests module
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/src/modules/requests/requests.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 1 (U, self), F-14, S3.E7; contracts `evaluateEligibility` (= mock `eligibilityFor`); `AuthUser.emailConfirmed`; matrix expectations: anon/suspended 401, admin 403, the four user personas 200.
 **Do:**

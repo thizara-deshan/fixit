@@ -17,6 +17,7 @@ import { StorageModule } from './infra/storage/storage.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { ProvidersModule } from './modules/providers/providers.module';
+import { RequestsModule } from './modules/requests/requests.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({})
@@ -37,6 +38,7 @@ export class AppModule {
         AuthModule,
         CatalogModule,
         ProvidersModule,
+        RequestsModule,
       ],
       providers: [
         // Global guard order = registration order (ARCH §6.3): Throttler → JwtAuth → Roles → RateLimit

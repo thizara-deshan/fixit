@@ -109,4 +109,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   verification_document_delete: async (w) => ({ params: { id: await w.mintDocument() } }),
   verification_submit: () => ({}),
   files_document: async (w) => ({ params: { id: await w.mintDocument() } }),
+  requests_eligibility: (w) => ({ params: { providerId: w.listings.otherProvider } }),
 };
