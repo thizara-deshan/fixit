@@ -1458,7 +1458,7 @@ export class RequestMailer {
 ---
 
 ### T12 — Matrix harness: shared HTTP helper and a `requests` matrix file
-- [ ] done
+- [x] done
 **Files:** `api/test/matrix-http.ts`, `api/test/authz-matrix.int.test.ts`, `api/test/authz-matrix-requests.int.test.ts`
 **Context:** ARCH §9.3 (matrix + privacy probe); D-11 (throttle 300/min per IP in `app.module.ts`); existing `fill`/`send` in `authz-matrix.int.test.ts`.
 **Do:**
