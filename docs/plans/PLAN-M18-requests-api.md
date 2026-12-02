@@ -2098,7 +2098,7 @@ export class ProviderRequestsController {
 ---
 
 ### T20 — `GET /me/provider/requests/:ref`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 7 (providerId = mine else 404); S22; T10 `providerByRef`.
 **Do:**

@@ -1,5 +1,5 @@
-import { Controller, Get } from '@nestjs/common';
-import { ProviderRequestList, ProviderRequestListQuery } from '@fixit/contracts';
+import { Controller, Get, Param } from '@nestjs/common';
+import { ProviderRequestList, ProviderRequestListQuery, ProviderRequestView } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { Roles } from '../../common/decorators/roles';
@@ -19,5 +19,11 @@ export class ProviderRequestsController {
     @ZQuery(ProviderRequestListQuery) q: ProviderRequestListQuery,
   ): Promise<ProviderRequestList> {
     return respond(ProviderRequestList, await this.requests.list(user, q));
+  }
+
+  @Roles('provider')
+  @Get(':ref')
+  async get(@CurrentUser() user: AuthUser, @Param('ref') ref: string): Promise<ProviderRequestView> {
+    return respond(ProviderRequestView, await this.requests.get(user, ref));
   }
 }

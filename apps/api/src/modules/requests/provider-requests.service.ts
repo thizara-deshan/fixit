@@ -5,6 +5,7 @@ import {
   PAGE_SIZE,
   type InboxCounts,
   type ProviderRequestList,
+  type ProviderRequestView,
   type ProviderRequestListQuery,
 } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
@@ -12,6 +13,7 @@ import { Clock } from '../../infra/clock/clock';
 import { PrismaService } from '../../infra/prisma/prisma.service';
 import { requireProviderId } from '../providers/own-provider.service';
 import { REQUEST_SELECT, toProviderViewOf } from './mappers';
+import { RequestViewsService } from './request-views.service';
 
 /** ARCH §3.4 provider routes. The provider id comes from the token (D3); RolesGuard already required a listing. */
 @Injectable()
@@ -19,6 +21,7 @@ export class ProviderRequestsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly clock: Clock,
+    private readonly views: RequestViewsService,
   ) {}
 
   /** S20/S21 (D-8): search what the provider may see, counts after search, S21 order, 20 per page (= mock inboxList). */
@@ -78,5 +81,10 @@ export class ProviderRequestsService {
       totalPages: Math.ceil(filtered.length / pageSize),
       counts,
     };
+  }
+
+  /** S22: another provider's ref → 404. */
+  get(user: AuthUser, ref: string): Promise<ProviderRequestView> {
+    return this.views.providerByRef(ref, requireProviderId(user), this.clock.now());
   }
 }

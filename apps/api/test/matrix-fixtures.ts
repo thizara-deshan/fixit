@@ -128,4 +128,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     body: { reason: 'Plans changed.' },
   }),
   requests_inbox_list: () => ({ query: { status: 'all', q: '', page: '1' } }),
+  requests_inbox_get: (w) => ({ params: { ref: w.r1.ref } }),
 };
