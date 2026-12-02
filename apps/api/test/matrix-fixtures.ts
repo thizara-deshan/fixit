@@ -121,4 +121,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
       description: 'Matrix request: the kitchen tap is leaking.',
     },
   }),
+  requests_list: () => ({ query: { status: 'all', page: '1' } }),
 };

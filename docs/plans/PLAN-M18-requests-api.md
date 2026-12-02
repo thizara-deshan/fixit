@@ -1832,7 +1832,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T16 — `GET /me/requests`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 3 (customerId = me); F-12, S14; D-8; contracts `RequestListQuery`, `MyRequestList`, `statusesOf`, `groupOf`, `PAGE_SIZE.myRequests`; MSW `myRequestList`.
 **Do:**

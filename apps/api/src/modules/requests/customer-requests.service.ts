@@ -3,15 +3,21 @@ import {
   checkCreateRequest,
   evaluateEligibility,
   expiresAt as requestExpiry,
+  groupOf,
+  PAGE_SIZE,
+  statusesOf,
   type CreateRequestBody,
   type CustomerRequestView,
   type Eligibility,
+  type MyRequestList,
+  type RequestCounts,
+  type RequestListQuery,
 } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { AppError } from '../../common/errors/app-error';
 import { Clock } from '../../infra/clock/clock';
 import { PrismaService } from '../../infra/prisma/prisma.service';
-import { toDateColumn } from './mappers';
+import { REQUEST_SELECT, toCustomerViewOf, toDateColumn } from './mappers';
 import { lockUser, nextRequestRef } from './request.repo';
 import { RequestMailer } from './request-mailer.service';
 import { RequestViewsService } from './request-views.service';
@@ -80,5 +86,42 @@ export class CustomerRequestsService {
     });
     await this.mailer.created(id);
     return this.views.customer(id, now);
+  }
+
+  /** F-12 / S14: own rows only, newest update first, counts per group, 20 per page (= mock). */
+  async list(user: AuthUser, q: RequestListQuery): Promise<MyRequestList> {
+    const now = this.clock.now();
+    const pageSize = PAGE_SIZE.myRequests;
+    const where = { customerId: user.id, status: { in: [...statusesOf(q.status)] } };
+    const [groups, total, rows] = await this.prisma.$transaction([
+      this.prisma.serviceRequest.groupBy({
+        by: ['status'],
+        where: { customerId: user.id },
+        _count: { _all: true },
+        orderBy: { status: 'asc' },
+      }),
+      this.prisma.serviceRequest.count({ where }),
+      this.prisma.serviceRequest.findMany({
+        where,
+        orderBy: [{ updatedAt: 'desc' }, { ref: 'desc' }],
+        skip: (q.page - 1) * pageSize,
+        take: pageSize,
+        select: REQUEST_SELECT,
+      }),
+    ]);
+    const counts: RequestCounts = { all: 0, open: 0, completed: 0, closed: 0 };
+    for (const g of groups) {
+      const n = typeof g._count === 'object' ? (g._count._all ?? 0) : 0;
+      counts.all += n;
+      counts[groupOf(g.status)] += n;
+    }
+    return {
+      items: rows.map((r) => toCustomerViewOf(r, now)),
+      page: q.page,
+      pageSize,
+      total,
+      totalPages: Math.ceil(total / pageSize),
+      counts,
+    };
   }
 }

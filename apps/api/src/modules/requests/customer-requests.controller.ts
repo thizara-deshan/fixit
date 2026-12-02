@@ -1,8 +1,14 @@
 import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
-import { CreateRequestBody, CustomerRequestView, Eligibility } from '@fixit/contracts';
+import {
+  CreateRequestBody,
+  CustomerRequestView,
+  Eligibility,
+  MyRequestList,
+  RequestListQuery,
+} from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
-import { ZBody } from '../../common/decorators/zod';
+import { ZBody, ZQuery } from '../../common/decorators/zod';
 import { Roles } from '../../common/decorators/roles';
 import { respond } from '../../common/http/respond';
 import { CustomerRequestsService } from './customer-requests.service';
@@ -29,5 +35,14 @@ export class CustomerRequestsController {
     @ZBody(CreateRequestBody) body: CreateRequestBody,
   ): Promise<CustomerRequestView> {
     return respond(CustomerRequestView, await this.requests.create(user, body));
+  }
+
+  @Roles('user')
+  @Get('requests')
+  async list(
+    @CurrentUser() user: AuthUser,
+    @ZQuery(RequestListQuery) q: RequestListQuery,
+  ): Promise<MyRequestList> {
+    return respond(MyRequestList, await this.requests.list(user, q));
   }
 }
