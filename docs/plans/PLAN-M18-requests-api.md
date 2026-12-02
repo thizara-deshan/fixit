@@ -2903,7 +2903,7 @@ describe('POST /me/requests/:ref/cancel (A12, BR-30)', () => {
 ---
 
 ### T30 — Integration: provider inbox, accept, decline, agreed price
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-provider.int.test.ts`
 **Context:** F-17, F-18, F-19, F-27, A13–A15; S21 (Pending tab most urgent first, search by name/ref, counts after search); M10 D-3 (search sees only what the provider sees); milestone AC3 (accept with LKR 6,500 → email with phone and price, S15 shows mobile + price, S22 full contact), AC7 (tiles and sidebar badge); `Me.provider.pendingRequestCount` (`account/me.service.ts`), dashboard (decision 010 §12).
 **Do:** create `api/test/requests-provider.int.test.ts`:
