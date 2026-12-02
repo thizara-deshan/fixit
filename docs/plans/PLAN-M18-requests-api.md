@@ -2332,7 +2332,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T25 — `ExpiryJob.run(now)`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/expiry.job.ts`, `api/src/modules/requests/requests.module.ts`
 **Context:** ARCH §7.4 expiry bullet (≤ 200/run, transaction + lock + `assertTransition(system → expired)` + event, emails after commit, idempotent), §3.4 last row; F-25, A17, BR-31; D-10; MSW `expireDue` (event reason null, `closedBy: 'system'`).
 **Do:**
