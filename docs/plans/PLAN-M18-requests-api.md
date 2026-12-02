@@ -1582,7 +1582,7 @@ for (const ep of endpoints) {
 ---
 
 ### T13 — Matrix world: `mintRequest`
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`
 **Context:** ARCH §9.3 personas (customer owns R1 with L1); transition rows consume a request per call (like `mintService`). `TEST_NOW` = 2026-11-22 10:00 Colombo, so preferred date 2026-11-25 is in the window and 2026-11-22 is "today" (completion allowed).
 **Do:**
