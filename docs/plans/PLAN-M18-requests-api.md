@@ -2288,7 +2288,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T24 — `PUT /me/provider/requests/:ref/agreed-price`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 11 (status accepted); A15, F-19, BR-12 (no email, no event); D-3 (not Accepted → 409 `invalid_transition`); MSW agreed-price handler.
 **Do:**

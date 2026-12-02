@@ -1,6 +1,7 @@
-import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
+import { Controller, Get, HttpCode, Param, Post, Put } from '@nestjs/common';
 import {
   AcceptBody,
+  AgreedPriceBody,
   CompleteBody,
   DeclineBody,
   ProviderRequestList,
@@ -65,5 +66,15 @@ export class ProviderRequestsController {
     @ZBody(CompleteBody) body: CompleteBody,
   ): Promise<ProviderRequestView> {
     return respond(ProviderRequestView, await this.requests.complete(user, ref, body));
+  }
+
+  @Roles('provider')
+  @Put(':ref/agreed-price')
+  async setAgreedPrice(
+    @CurrentUser() user: AuthUser,
+    @Param('ref') ref: string,
+    @ZBody(AgreedPriceBody) body: AgreedPriceBody,
+  ): Promise<ProviderRequestView> {
+    return respond(ProviderRequestView, await this.requests.setAgreedPrice(user, ref, body));
   }
 }

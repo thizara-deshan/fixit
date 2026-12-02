@@ -141,4 +141,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     params: { ref: await w.mintRequest('accepted', '2026-11-22') },
     body: {},
   }),
+  requests_agreed_price: async (w) => ({
+    params: { ref: await w.mintRequest('accepted') },
+    body: { agreedPrice: 7000 },
+  }),
 };
