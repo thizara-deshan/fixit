@@ -45,4 +45,10 @@ export class CustomerRequestsController {
   ): Promise<MyRequestList> {
     return respond(MyRequestList, await this.requests.list(user, q));
   }
+
+  @Roles('user')
+  @Get('requests/:ref')
+  async get(@CurrentUser() user: AuthUser, @Param('ref') ref: string): Promise<CustomerRequestView> {
+    return respond(CustomerRequestView, await this.requests.get(user, ref));
+  }
 }

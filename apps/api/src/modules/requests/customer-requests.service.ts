@@ -124,4 +124,9 @@ export class CustomerRequestsService {
       counts,
     };
   }
+
+  /** S13 / S15: another customer's ref → 404. */
+  get(user: AuthUser, ref: string): Promise<CustomerRequestView> {
+    return this.views.customerByRef(ref, user.id, this.clock.now());
+  }
 }

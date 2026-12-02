@@ -122,4 +122,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     },
   }),
   requests_list: () => ({ query: { status: 'all', page: '1' } }),
+  requests_get: (w) => ({ params: { ref: w.r1.ref } }),
 };

@@ -1897,7 +1897,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T17 — `GET /me/requests/:ref`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 4 (customerId = me else 404); S13, S15; D4; T10 `customerByRef`. Matrix: otherCustomer, provider, otherProvider → 404; admin 403.
 **Do:**
