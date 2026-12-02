@@ -4,6 +4,7 @@ import {
   matchesInboxSearch,
   PAGE_SIZE,
   type AcceptBody,
+  type CompleteBody,
   type DeclineBody,
   type InboxCounts,
   type ProviderRequestList,
@@ -134,6 +135,32 @@ export class ProviderRequestsService {
       return found;
     });
     await this.mailer.declined(id);
+    return this.views.provider(id, now);
+  }
+
+  /** A16 (BR-32): on/after the preferred date; agreed price omitted = unchanged; email the review link after commit. */
+  async complete(user: AuthUser, ref: string, body: CompleteBody): Promise<ProviderRequestView> {
+    const providerId = requireProviderId(user);
+    const now = this.clock.now();
+    const id = await this.prisma.$transaction(async (tx) => {
+      const found = await lockRequest(tx, ref, { providerId });
+      if (found === null) throw AppError.notFound('Request');
+      transitionOrThrow(
+        await loadMachine(tx, found),
+        'completed',
+        { kind: 'provider', userId: user.id },
+        now,
+      );
+      await applyStatus(tx, found, {
+        to: 'completed',
+        actor: 'provider',
+        actorUserId: user.id,
+        now,
+        ...(body.agreedPrice === undefined ? {} : { agreedPrice: body.agreedPrice }),
+      });
+      return found;
+    });
+    await this.mailer.completed(id);
     return this.views.provider(id, now);
   }
 }

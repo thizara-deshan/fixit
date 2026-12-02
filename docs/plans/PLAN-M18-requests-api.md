@@ -2237,7 +2237,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T23 — `POST /me/provider/requests/:ref/complete`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 10; A16, F-19, BR-32 (state machine `before_preferred_date`); MSW complete (`agreedPrice` omitted = unchanged, M10 D-11; `completedAt`, `closedBy: 'provider'`).
 **Do:**
