@@ -127,4 +127,5 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     params: { ref: await w.mintRequest('pending') },
     body: { reason: 'Plans changed.' },
   }),
+  requests_inbox_list: () => ({ query: { status: 'all', q: '', page: '1' } }),
 };

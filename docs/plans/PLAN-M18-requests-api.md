@@ -1978,7 +1978,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T19 — `GET /me/provider/requests` and the provider controller
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/src/modules/requests/requests.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 6 (P; providerId = mine); F-17, S20, S21; D-8; contracts `ProviderRequestListQuery`, `ProviderRequestList`, `InboxCounts`, `matchesInboxSearch`, `compareInbox`, `PAGE_SIZE.providerRequests`; `requireProviderId` (`providers/own-provider.service.ts`); MSW `inboxList`. Matrix: customer/otherCustomer → 403 (no listing), provider/otherProvider 200.
 **Do:**
