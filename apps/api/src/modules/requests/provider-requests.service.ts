@@ -3,17 +3,22 @@ import {
   compareInbox,
   matchesInboxSearch,
   PAGE_SIZE,
+  type AcceptBody,
   type InboxCounts,
   type ProviderRequestList,
   type ProviderRequestView,
   type ProviderRequestListQuery,
 } from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
+import { AppError } from '../../common/errors/app-error';
 import { Clock } from '../../infra/clock/clock';
 import { PrismaService } from '../../infra/prisma/prisma.service';
 import { requireProviderId } from '../providers/own-provider.service';
 import { REQUEST_SELECT, toProviderViewOf } from './mappers';
+import { applyStatus, loadMachine, lockRequest } from './request.repo';
+import { RequestMailer } from './request-mailer.service';
 import { RequestViewsService } from './request-views.service';
+import { transitionOrThrow } from './transitions';
 
 /** ARCH §3.4 provider routes. The provider id comes from the token (D3); RolesGuard already required a listing. */
 @Injectable()
@@ -22,6 +27,7 @@ export class ProviderRequestsService {
     private readonly prisma: PrismaService,
     private readonly clock: Clock,
     private readonly views: RequestViewsService,
+    private readonly mailer: RequestMailer,
   ) {}
 
   /** S20/S21 (D-8): search what the provider may see, counts after search, S21 order, 20 per page (= mock inboxList). */
@@ -86,5 +92,26 @@ export class ProviderRequestsService {
   /** S22: another provider's ref → 404. */
   get(user: AuthUser, ref: string): Promise<ProviderRequestView> {
     return this.views.providerByRef(ref, requireProviderId(user), this.clock.now());
+  }
+
+  /** A13: lock, state machine (a lapsed pending → 409 expired), accept + event; email the customer after commit. */
+  async accept(user: AuthUser, ref: string, body: AcceptBody): Promise<ProviderRequestView> {
+    const providerId = requireProviderId(user);
+    const now = this.clock.now();
+    const id = await this.prisma.$transaction(async (tx) => {
+      const found = await lockRequest(tx, ref, { providerId });
+      if (found === null) throw AppError.notFound('Request'); // another provider's → 404 (D4)
+      transitionOrThrow(await loadMachine(tx, found), 'accepted', { kind: 'provider', userId: user.id }, now);
+      await applyStatus(tx, found, {
+        to: 'accepted',
+        actor: 'provider',
+        actorUserId: user.id,
+        now,
+        agreedPrice: body.agreedPrice ?? null,
+      });
+      return found;
+    });
+    await this.mailer.accepted(id);
+    return this.views.provider(id, now);
   }
 }

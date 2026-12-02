@@ -1,9 +1,14 @@
-import { Controller, Get, Param } from '@nestjs/common';
-import { ProviderRequestList, ProviderRequestListQuery, ProviderRequestView } from '@fixit/contracts';
+import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
+import {
+  AcceptBody,
+  ProviderRequestList,
+  ProviderRequestListQuery,
+  ProviderRequestView,
+} from '@fixit/contracts';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { CurrentUser } from '../../common/decorators/current-user';
 import { Roles } from '../../common/decorators/roles';
-import { ZQuery } from '../../common/decorators/zod';
+import { ZBody, ZQuery } from '../../common/decorators/zod';
 import { respond } from '../../common/http/respond';
 import { ProviderRequestsService } from './provider-requests.service';
 
@@ -25,5 +30,16 @@ export class ProviderRequestsController {
   @Get(':ref')
   async get(@CurrentUser() user: AuthUser, @Param('ref') ref: string): Promise<ProviderRequestView> {
     return respond(ProviderRequestView, await this.requests.get(user, ref));
+  }
+
+  @Roles('provider')
+  @Post(':ref/accept')
+  @HttpCode(200)
+  async accept(
+    @CurrentUser() user: AuthUser,
+    @Param('ref') ref: string,
+    @ZBody(AcceptBody) body: AcceptBody,
+  ): Promise<ProviderRequestView> {
+    return respond(ProviderRequestView, await this.requests.accept(user, ref, body));
   }
 }

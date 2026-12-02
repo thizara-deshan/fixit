@@ -2128,7 +2128,7 @@ export class ProviderRequestsController {
 ---
 
 ### T21 — `POST /me/provider/requests/:ref/accept`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 8, §7.4 (this is the documented pattern); A13, F-18, F-27, BR-12; D-3, D-6; MSW accept (no sweep first; `agreedPrice = body.agreedPrice ?? null`).
 **Do:**

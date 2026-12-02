@@ -129,4 +129,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   }),
   requests_inbox_list: () => ({ query: { status: 'all', q: '', page: '1' } }),
   requests_inbox_get: (w) => ({ params: { ref: w.r1.ref } }),
+  requests_accept: async (w) => ({
+    params: { ref: await w.mintRequest('pending') },
+    body: { agreedPrice: 6500 },
+  }),
 };
