@@ -2521,7 +2521,7 @@ describe('ENABLE_JOBS=true (D-10)', () => {
 ---
 
 ### T27 — Integration: create and eligibility
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-create.int.test.ts`
 **Context:** A11, BR-16/23/31/33/34; milestone AC3 (API side), AC6 (`own_listing`, `town_not_served`, date window per D-4); S3.E7 order; SPEC §8.6 new-request subject; decision 004.
 **Do:** create `api/test/requests-create.int.test.ts`:
