@@ -2764,7 +2764,7 @@ describe('races (AC4)', () => {
 ---
 
 ### T29 — Integration: my requests, detail, cancel
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-customer.int.test.ts`
 **Context:** F-12, F-13, A12, BR-30; S14 (counts, groups, 20 per page, newest update first), S15; milestone AC6 (`past_cancel_deadline` at 00:00 Colombo on the preferred date); D-3, D-5; SPEC §8.6 `{Olivia M.} cancelled request {ref}`.
 **Do:** create `api/test/requests-customer.int.test.ts`:
