@@ -1,5 +1,6 @@
 import { Module, type DynamicModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, DiscoveryModule } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { RouteAuditService } from './common/boot/route-audit.service';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
@@ -17,6 +18,7 @@ import { StorageModule } from './infra/storage/storage.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { ProvidersModule } from './modules/providers/providers.module';
+import { JobsModule } from './modules/requests/jobs.module';
 import { RequestsModule } from './modules/requests/requests.module';
 import { HealthModule } from './modules/health/health.module';
 
@@ -39,6 +41,7 @@ export class AppModule {
         CatalogModule,
         ProvidersModule,
         RequestsModule,
+        ...(env.ENABLE_JOBS ? [ScheduleModule.forRoot(), JobsModule] : []), // tests: ENABLE_JOBS=false, call ExpiryJob.run directly
       ],
       providers: [
         // Global guard order = registration order (ARCH §6.3): Throttler → JwtAuth → Roles → RateLimit

@@ -2401,7 +2401,7 @@ export class ExpiryJob {
 ---
 
 ### T26 — `ExpiryScheduler` every minute, only when `ENABLE_JOBS`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/expiry.scheduler.ts`, `api/src/modules/requests/expiry.scheduler.test.ts`, `api/src/modules/requests/jobs.module.ts`, `api/src/app.module.ts`, `api/test/jobs.int.test.ts`
 **Context:** ARCH §7.4 (`@Cron('* * * * *')`), §7.10 / §10.3 `ENABLE_JOBS` (true in dev/prod, false in tests); D-10; `Clock`.
 **Do:**
