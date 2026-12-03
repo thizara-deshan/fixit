@@ -399,7 +399,7 @@ export class ReviewsService {
 ---
 
 ### T6 — Route `POST /me/requests/:ref/review` with its matrix rows (AC1)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/reviews.controller.ts`, `api/src/modules/reviews/reviews.module.ts`, `api/src/app.module.ts`, `api/test/world.ts`, `api/test/matrix-fixtures.ts`, `api/test/authz-matrix.int.test.ts`, `api/test/authz-matrix-requests.int.test.ts`
 **Context:** ARCH §3.5 row 1 (Roles **U**, `CreateReviewBody` → `Review`); `ENDPOINTS.reviews_create` (`access: ['user']`, `owner: 'request_customer'`, path `/me/requests/:ref/review`); D-2 (200), D-7; pattern: `modules/requests/customer-requests.controller.ts`. The boot route audit refuses a route without `@Roles`/`@Public` or without an ENDPOINTS row, and the matrix guard test fails if a routed endpoint has no matrix fixture (or a fixture has no route) — so the route and its rows land in one commit. ARCH §9.3; milestone AC1 (provider-of-the-request and other customers → 404, admin → 403, anon → 401); `expectedFor` in `test/matrix.ts` (`request_customer` → only `customer` succeeds; `suspended` → 401).
 **Do:**

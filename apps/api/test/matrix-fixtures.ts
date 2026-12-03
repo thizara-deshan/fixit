@@ -145,4 +145,8 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
     params: { ref: await w.mintRequest('accepted') },
     body: { agreedPrice: 7000 },
   }),
+  reviews_create: async (w) => ({
+    params: { ref: await w.mintRequest('completed') },
+    body: { rating: 4, text: 'Matrix review: quick and tidy work.' },
+  }),
 };

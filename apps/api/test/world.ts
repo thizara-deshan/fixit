@@ -22,8 +22,8 @@ export interface MatrixWorld {
   mintService: () => Promise<string>;
   /** A new staged trade_certificate on L1 per call, blob included (document delete + files rows). */
   mintDocument: () => Promise<string>;
-  /** A fresh request customer → L1 per call (M18 transition rows). Pending ones expire 25 Nov 00:00 Colombo. */
-  mintRequest: (status: 'pending' | 'accepted', preferredDate?: string) => Promise<string>;
+  /** A fresh request customer → L1 per call (M18 transition rows; M19 review row). Pending ones expire 25 Nov 00:00 Colombo; completed ones were completed 21 Nov and are not reviewed. */
+  mintRequest: (status: 'pending' | 'accepted' | 'completed', preferredDate?: string) => Promise<string>;
   /** Not a persona: only the login rows use it, so no other row can change its password (D-9). */
   login: { id: string; email: string; password: string };
   admin: { email: string; password: string };
@@ -214,6 +214,8 @@ export async function createMatrixWorld(prisma: PrismaClient, storage: StorageSe
       mintRefSeq += 1;
       const ref = `FX-${String(mintRefSeq)}`;
       const createdAt = new Date('2026-11-22T03:30:00.000Z'); // 1 h before TEST_NOW
+      const completedAt = new Date('2026-11-21T10:00:00.000Z'); // inside the 30-day window at TEST_NOW
+      const accepted = status === 'accepted' || status === 'completed';
       await prisma.serviceRequest.create({
         data: {
           ref,
@@ -223,7 +225,7 @@ export async function createMatrixWorld(prisma: PrismaClient, storage: StorageSe
           serviceName: 'Leak repair',
           servicePrice: 2500,
           serviceUnit: 'per_hour',
-          preferredDate: new Date(`${preferredDate}T00:00:00.000Z`),
+          preferredDate: new Date(`${status === 'completed' ? '2026-11-21' : preferredDate}T00:00:00.000Z`),
           slot: 'morning',
           townId: 'colombo',
           addressLine1: '12 Matrix Lane',
@@ -231,23 +233,34 @@ export async function createMatrixWorld(prisma: PrismaClient, storage: StorageSe
           customerMobile: '+94771234567',
           status,
           expiresAt: new Date('2026-11-24T18:30:00.000Z'),
-          createdAt,
-          updatedAt: createdAt,
+          ...(status === 'completed' ? { completedAt, closedBy: 'provider' as const } : {}),
+          createdAt: status === 'completed' ? new Date('2026-11-19T03:30:00.000Z') : createdAt,
+          updatedAt: status === 'completed' ? completedAt : createdAt,
           events: {
             create: [
               {
                 status: 'pending' as const,
                 actor: 'customer' as const,
                 actorUserId: ID.customer,
-                at: createdAt,
+                at: status === 'completed' ? new Date('2026-11-19T03:30:00.000Z') : createdAt,
               },
-              ...(status === 'accepted'
+              ...(accepted
                 ? [
                     {
                       status: 'accepted' as const,
                       actor: 'provider' as const,
                       actorUserId: ID.provider,
-                      at: createdAt,
+                      at: status === 'completed' ? new Date('2026-11-19T05:00:00.000Z') : createdAt,
+                    },
+                  ]
+                : []),
+              ...(status === 'completed'
+                ? [
+                    {
+                      status: 'completed' as const,
+                      actor: 'provider' as const,
+                      actorUserId: ID.provider,
+                      at: completedAt,
                     },
                   ]
                 : []),

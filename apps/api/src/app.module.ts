@@ -20,6 +20,7 @@ import { CatalogModule } from './modules/catalog/catalog.module';
 import { ProvidersModule } from './modules/providers/providers.module';
 import { JobsModule } from './modules/requests/jobs.module';
 import { RequestsModule } from './modules/requests/requests.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({})
@@ -41,6 +42,7 @@ export class AppModule {
         CatalogModule,
         ProvidersModule,
         RequestsModule,
+        ReviewsModule,
         ...(env.ENABLE_JOBS ? [ScheduleModule.forRoot(), JobsModule] : []), // tests: ENABLE_JOBS=false, call ExpiryJob.run directly
       ],
       providers: [
