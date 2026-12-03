@@ -829,7 +829,7 @@ describe('race (D-4)', () => {
 ---
 
 ### T10 — Integration: seeded world — profile, Discover, S20 tile, S15/S16 states (AC2, AC3, AC5)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews-aggregates.int.test.ts`
 **Context:** milestone AC2 (Olivia reviews the seeded completed request; 30+-day request window closed), AC3 (`GET /providers/p01`, Discover, S20 Average rating), AC5; fixtures: `FX-2046` (Olivia → p01, completed 48 h before `now`, not reviewed), `FX-2029` (Olivia → p09, completed 35 days before `now`); p01 owner `u-marcus`; seeding as in `test/profile-reviews.int.test.ts` (`seedWorld(h.prisma, TEST_NOW)`, 120 s timeout).
 **Do:** create `api/test/reviews-aggregates.int.test.ts`:
