@@ -3260,7 +3260,7 @@ describe('CustomerRequestView privacy (AC1, §6.3)', () => {
 ---
 
 ### T33 — Integration: expiry job (AC5)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-expiry.int.test.ts`
 **Context:** milestone AC5; ARCH §7.4 (≤ 200/run, idempotent, refresh-token cleanup), §9.2 (FakeClock, `ENABLE_JOBS=false`); D-10; SPEC §8.6 `Request {ref} expired` to both.
 **Do:** create `api/test/requests-expiry.int.test.ts`:
