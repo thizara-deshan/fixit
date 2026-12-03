@@ -765,7 +765,7 @@ describe('rules (BR-24, BR-25) → 422, ownership → 404; aggregates unchanged'
 ---
 
 ### T9 — Integration: concurrent double post → one review
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews-concurrency.int.test.ts`
 **Context:** milestone scope "concurrent double post → one 201" (= one 200, D-2); D-4 (request lock serialises; `requestId @unique` backstop); pattern: `test/requests-concurrency.int.test.ts`.
 **Do:** create `api/test/reviews-concurrency.int.test.ts`:
