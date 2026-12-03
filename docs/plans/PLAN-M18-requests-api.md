@@ -3451,7 +3451,7 @@ describe('mail failures (AC8, D8)', () => {
 ---
 
 ### T35 — Web: `requests` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time"; ARCH §4.4, D23. MSW `requests` handlers stay registered for web tests.
 **Do:**
