@@ -3077,7 +3077,7 @@ describe('PUT …/agreed-price (A15)', () => {
 ---
 
 ### T31 — Integration: complete
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-complete.int.test.ts`
 **Context:** A16, F-19, BR-32; milestone AC6 (`before_preferred_date`), AC7 (review link email `{APP_ORIGIN}/requests/{ref}/review`); contracts `reviewDeadline` (30 days); M10 D-11 (omitted price = unchanged).
 **Do:** create `api/test/requests-complete.int.test.ts`:
