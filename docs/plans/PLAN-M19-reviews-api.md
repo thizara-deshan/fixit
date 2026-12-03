@@ -943,7 +943,7 @@ If the first test returns 422 `already_reviewed` (FX-2046 already reviewed in th
 ---
 
 ### T11 — Integration: Top rated order changes after a review (AC3)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews-rank.int.test.ts`
 **Context:** milestone AC3 "sorting Top rated reflects it"; ARCH §7.6 order (`ratingAvg DESC NULLS LAST, reviewCount DESC, businessName`); BR-06.
 **Do:** create `api/test/reviews-rank.int.test.ts`:
