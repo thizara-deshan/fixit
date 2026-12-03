@@ -3473,7 +3473,7 @@ VITE_MOCK_DOMAINS=reviews,admin
 ---
 
 ### T36 — M18 acceptance checks
-- [ ] done
+- [x] done
 **Files:** none (results go in your final report; a human records the manual ones in the M18 review)
 **Context:** `docs/milestones/M18-requests-api.md` acceptance criteria; M07 AC4, M08, M09 (except posting the review), M10 acceptance criteria; decisions 004 and 011.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.
