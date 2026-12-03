@@ -560,7 +560,7 @@ it('covers the 11 §3.4 endpoints and the §3.5 review post', () => {
 ---
 
 ### T7 — Integration: post, validation, privacy (AC4, AC5)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews.int.test.ts`
 **Context:** PRODUCT F-28, BR-26, BR-27; SPEC S16 messages (`Choose a star rating.`, `Write at least 10 characters.`, `Keep your review under 1,000 characters.`); milestone AC4, AC5; D-5, D-6. `createCustomer` defaults to `Olivia Martinez`.
 **Do:** create `api/test/reviews.int.test.ts`:
