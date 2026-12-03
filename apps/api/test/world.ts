@@ -22,6 +22,8 @@ export interface MatrixWorld {
   mintService: () => Promise<string>;
   /** A new staged trade_certificate on L1 per call, blob included (document delete + files rows). */
   mintDocument: () => Promise<string>;
+  /** A fresh request customer → L1 per call (M18 transition rows). Pending ones expire 25 Nov 00:00 Colombo. */
+  mintRequest: (status: 'pending' | 'accepted', preferredDate?: string) => Promise<string>;
   /** Not a persona: only the login rows use it, so no other row can change its password (D-9). */
   login: { id: string; email: string; password: string };
   admin: { email: string; password: string };
@@ -170,6 +172,7 @@ export async function createMatrixWorld(prisma: PrismaClient, storage: StorageSe
     },
   });
   await prisma.providerProfile.update({ where: { id: 'm-l1' }, data: { ratingAvg: 5, reviewCount: 1 } }); // = ratingFrom([5])
+  let mintRefSeq = 8000; // FX-8001…: never clashes with request_ref_seq (2062+) or R1 (FX-0901)
   return {
     users: Object.fromEntries(
       (Object.keys(ID) as SignedInPersona[]).map((p) => [p, { id: ID[p] }]),
@@ -206,6 +209,53 @@ export async function createMatrixWorld(prisma: PrismaClient, storage: StorageSe
         select: { id: true },
       });
       return d.id;
+    },
+    mintRequest: async (status, preferredDate = '2026-11-25') => {
+      mintRefSeq += 1;
+      const ref = `FX-${String(mintRefSeq)}`;
+      const createdAt = new Date('2026-11-22T03:30:00.000Z'); // 1 h before TEST_NOW
+      await prisma.serviceRequest.create({
+        data: {
+          ref,
+          customerId: ID.customer,
+          providerId: 'm-l1',
+          serviceId: 'm-l1-s1',
+          serviceName: 'Leak repair',
+          servicePrice: 2500,
+          serviceUnit: 'per_hour',
+          preferredDate: new Date(`${preferredDate}T00:00:00.000Z`),
+          slot: 'morning',
+          townId: 'colombo',
+          addressLine1: '12 Matrix Lane',
+          description: 'Matrix request for a transition row.',
+          customerMobile: '+94771234567',
+          status,
+          expiresAt: new Date('2026-11-24T18:30:00.000Z'),
+          createdAt,
+          updatedAt: createdAt,
+          events: {
+            create: [
+              {
+                status: 'pending' as const,
+                actor: 'customer' as const,
+                actorUserId: ID.customer,
+                at: createdAt,
+              },
+              ...(status === 'accepted'
+                ? [
+                    {
+                      status: 'accepted' as const,
+                      actor: 'provider' as const,
+                      actorUserId: ID.provider,
+                      at: createdAt,
+                    },
+                  ]
+                : []),
+            ],
+          },
+        },
+      });
+      return ref;
     },
     login: { id: 'm-login', email: 'm-login@matrix.test', password: MATRIX_PASSWORD },
     admin: { email: `${ID.admin}@matrix.test`, password: MATRIX_PASSWORD },

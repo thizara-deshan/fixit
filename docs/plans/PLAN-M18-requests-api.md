@@ -71,7 +71,7 @@ Planner's decisions the executor must follow (T1 records them as decision 011):
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 011
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/011-requests-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §3.4, §7.3, §7.4, §7.5, D6–D8, D18; decisions 004, 010; milestone M18 AC5, AC6.
 **Do:**
@@ -108,7 +108,7 @@ The real API and the MSW `requests` handlers give the same answers to the M07–
 ---
 
 ### T2 — Add `@nestjs/schedule`
-- [ ] done
+- [x] done
 **Files:** `api/package.json`, `pnpm-lock.yaml`
 **Context:** ARCH D7, D15 (`@nestjs/schedule` for expiry); D-10.
 **Do:**
@@ -120,7 +120,7 @@ The real API and the MSW `requests` handlers give the same answers to the M07–
 ---
 
 ### T3 — Request email templates
-- [ ] done
+- [x] done
 **Files:** `api/src/infra/mail/templates/requests.ts`, `api/src/infra/mail/templates/requests.test.ts`
 **Context:** SPEC §8.6 subjects (`New request {FX-2061}: {Service} on {Sat, 21 Nov}`, `{Business} accepted your request {FX-2061}`, `{Business} declined your request {FX-2061}`, `{Olivia M.} cancelled request {FX-2061}`, `Request {FX-2061} expired`, `How did {Business} do? Leave a review`); PRODUCT §8 (accepted with phone + agreed price, declined with reason, completed with review link), §6.3 privacy; PRODUCT A-11 phone format; D-9. Reuse `escapeHtml`, `firstName` (`templates/auth.ts`), `displayNameOf`, `formatInColombo`, `colomboStartOfDay` (contracts).
 **Do:** create `api/src/infra/mail/templates/requests.ts`:
@@ -358,7 +358,7 @@ describe('request mails (SPEC §8.6)', () => {
 ---
 
 ### T4 — `NotificationsService`: request events
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/notifications/notifications.service.ts`, `api/src/modules/notifications/notifications.service.test.ts`
 **Context:** ARCH §7.8 (one method per SPEC §8.6 event, after commit, never throws); D-9; existing `safeSend`.
 **Do:**
@@ -465,7 +465,7 @@ const facts: RequestMailFacts = {
 ---
 
 ### T5 — Integration-test factories for requests
-- [ ] done
+- [x] done
 **Files:** `api/test/requests.ts`
 **Context:** ARCH §9.2 (factories per file); existing `api/test/providers.ts` (`createListing`, `authAs`, `seedProviderCatalog`), `api/test/auth-helpers.ts` (`createUser`); contracts `expiresAt`, `colomboToday`, `addDays`. Distinct mobiles per persona make the AC1 privacy probe meaningful (`createListing` defaults every owner to `+94771234567`).
 **Do:** create `api/test/requests.ts`:
@@ -605,7 +605,7 @@ export async function createBody(
 ---
 
 ### T6 — Mappers: row → `RequestRecord`, view contexts, mail facts
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/mappers.ts`, `api/src/modules/requests/mappers.test.ts`
 **Context:** ARCH §2.9 projections, D18; milestone note "the mapper builds a `RequestRecord` and nothing else" (views come from contracts `toCustomerView` / `toProviderView`); the MSW `customerViewOf` / `providerViewOf` (`web/src/mocks/lib/requests.ts`) gather the same contexts; `LISTED_WHERE` (`api/src/modules/catalog/listed.repo.ts`) = BR-01; `photoUrlOf` (`providers/mappers.ts`); `fromPrismaIcon`; `RequestMailFacts` (T3).
 **Do:** create `api/src/modules/requests/mappers.ts`:
@@ -927,7 +927,7 @@ describe('requests mappers', () => {
 ---
 
 ### T7 — `transitionOrThrow`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/transitions.ts`, `api/src/modules/requests/transitions.test.ts`
 **Context:** CLAUDE.md "status changes only through `assertTransition()`"; ARCH §7.3 mapping; D-3; MSW `transitionOr409` (`web/src/mocks/lib/requests.ts`).
 **Do:** create `api/src/modules/requests/transitions.ts`:
@@ -1013,7 +1013,7 @@ describe('transitionOrThrow (D-3)', () => {
 ---
 
 ### T8 — `request.repo.ts`: locks, sequence, machine, status write
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/request.repo.ts`, `api/test/request-repo.int.test.ts`
 **Context:** ARCH §7.4 (lock + `assertTransition` + event in one transaction), §7.5 (`nextval('request_ref_seq')` → `FX-n`); D-6, D-7; MSW `applyTransition` (status, closedBy, reason, completedAt, updatedAt, event) in `web/src/mocks/lib/requests.ts`; `lockProvider` style in `providers/provider.repo.ts`.
 **Do:** create `api/src/modules/requests/request.repo.ts`:
@@ -1177,7 +1177,7 @@ describe('request.repo', () => {
 ---
 
 ### T9 — `requests.policies.ts`: create and eligibility inputs
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/requests.policies.ts`, `api/test/requests-policies.int.test.ts`
 **Context:** ARCH §7.1 (`*.policies.ts` gathers inputs for contracts checks), §7.4 create; contracts `CreateRequestContext` / `checkCreateRequest` and `EligibilityInput` / `evaluateEligibility`; the MSW create handler and `eligibilityFor` gather the same inputs (unknown provider → `{ userId: '', listed: false, … }`); `LISTED_WHERE` (BR-01).
 **Do:** create `api/src/modules/requests/requests.policies.ts`:
@@ -1346,7 +1346,7 @@ describe('requests.policies', () => {
 ---
 
 ### T10 — `RequestViewsService`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/request-views.service.ts`
 **Context:** ARCH §7.4 ("respond(…, toProviderView(await this.records.load(id), now))"), D4 (other owner → 404); T6 mappers. Views are always read after commit.
 **Do:** create `api/src/modules/requests/request-views.service.ts`:
@@ -1401,7 +1401,7 @@ export class RequestViewsService {
 ---
 
 ### T11 — `RequestMailer`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/request-mailer.service.ts`
 **Context:** ARCH §7.8 / D8 (after commit, never fails the request); D-9; T4 notifications; T6 `MAIL_SELECT` / `toMailFacts`.
 **Do:** create `api/src/modules/requests/request-mailer.service.ts`:
@@ -1458,7 +1458,7 @@ export class RequestMailer {
 ---
 
 ### T12 — Matrix harness: shared HTTP helper and a `requests` matrix file
-- [ ] done
+- [x] done
 **Files:** `api/test/matrix-http.ts`, `api/test/authz-matrix.int.test.ts`, `api/test/authz-matrix-requests.int.test.ts`
 **Context:** ARCH §9.3 (matrix + privacy probe); D-11 (throttle 300/min per IP in `app.module.ts`); existing `fill`/`send` in `authz-matrix.int.test.ts`.
 **Do:**
@@ -1582,7 +1582,7 @@ for (const ep of endpoints) {
 ---
 
 ### T13 — Matrix world: `mintRequest`
-- [ ] done
+- [x] done
 **Files:** `api/test/world.ts`
 **Context:** ARCH §9.3 personas (customer owns R1 with L1); transition rows consume a request per call (like `mintService`). `TEST_NOW` = 2026-11-22 10:00 Colombo, so preferred date 2026-11-25 is in the window and 2026-11-22 is "today" (completion allowed).
 **Do:**
@@ -1640,7 +1640,7 @@ for (const ep of endpoints) {
 ---
 
 ### T14 — `GET /me/request-eligibility/:providerId` and the requests module
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/src/modules/requests/requests.module.ts`, `api/src/app.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 1 (U, self), F-14, S3.E7; contracts `evaluateEligibility` (= mock `eligibilityFor`); `AuthUser.emailConfirmed`; matrix expectations: anon/suspended 401, admin 403, the four user personas 200.
 **Do:**
@@ -1715,7 +1715,7 @@ export class RequestsModule {}
 ---
 
 ### T15 — `POST /me/requests`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 2 (U; `checkCreateRequest`), §7.2 (plain `CreateRequestBody`, decision 004), §7.4 create pattern, §7.5; A11, BR-16/23/31/33/34; D-6, D-7, D-12; MSW create handler (`web/src/mocks/handlers/requests.ts`).
 **Do:**
@@ -1832,7 +1832,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T16 — `GET /me/requests`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 3 (customerId = me); F-12, S14; D-8; contracts `RequestListQuery`, `MyRequestList`, `statusesOf`, `groupOf`, `PAGE_SIZE.myRequests`; MSW `myRequestList`.
 **Do:**
@@ -1897,7 +1897,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T17 — `GET /me/requests/:ref`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 4 (customerId = me else 404); S13, S15; D4; T10 `customerByRef`. Matrix: otherCustomer, provider, otherProvider → 404; admin 403.
 **Do:**
@@ -1927,7 +1927,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T18 — `POST /me/requests/:ref/cancel`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/customer-requests.service.ts`, `api/src/modules/requests/customer-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 5; A12, F-13, BR-30; state machine (pending any time before expiry; accepted until `cancelDeadline`); D-3, D-6; MSW cancel handler (reason → `reason`, `closedBy: 'customer'`, event with the reason).
 **Do:**
@@ -1978,7 +1978,7 @@ import { RequestViewsService } from './request-views.service';
 ---
 
 ### T19 — `GET /me/provider/requests` and the provider controller
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/src/modules/requests/requests.module.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 6 (P; providerId = mine); F-17, S20, S21; D-8; contracts `ProviderRequestListQuery`, `ProviderRequestList`, `InboxCounts`, `matchesInboxSearch`, `compareInbox`, `PAGE_SIZE.providerRequests`; `requireProviderId` (`providers/own-provider.service.ts`); MSW `inboxList`. Matrix: customer/otherCustomer → 403 (no listing), provider/otherProvider 200.
 **Do:**
@@ -2098,7 +2098,7 @@ export class ProviderRequestsController {
 ---
 
 ### T20 — `GET /me/provider/requests/:ref`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 7 (providerId = mine else 404); S22; T10 `providerByRef`.
 **Do:**
@@ -2128,7 +2128,7 @@ export class ProviderRequestsController {
 ---
 
 ### T21 — `POST /me/provider/requests/:ref/accept`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 8, §7.4 (this is the documented pattern); A13, F-18, F-27, BR-12; D-3, D-6; MSW accept (no sweep first; `agreedPrice = body.agreedPrice ?? null`).
 **Do:**
@@ -2186,7 +2186,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T22 — `POST /me/provider/requests/:ref/decline`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 9; A14, F-18; MSW decline (reason on the request and the event, `closedBy: 'provider'`).
 **Do:**
@@ -2237,7 +2237,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T23 — `POST /me/provider/requests/:ref/complete`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 10; A16, F-19, BR-32 (state machine `before_preferred_date`); MSW complete (`agreedPrice` omitted = unchanged, M10 D-11; `completedAt`, `closedBy: 'provider'`).
 **Do:**
@@ -2288,7 +2288,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T24 — `PUT /me/provider/requests/:ref/agreed-price`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/provider-requests.service.ts`, `api/src/modules/requests/provider-requests.controller.ts`, `api/test/matrix-fixtures.ts`
 **Context:** ARCH §3.4 row 11 (status accepted); A15, F-19, BR-12 (no email, no event); D-3 (not Accepted → 409 `invalid_transition`); MSW agreed-price handler.
 **Do:**
@@ -2332,7 +2332,7 @@ import { transitionOrThrow } from './transitions';
 ---
 
 ### T25 — `ExpiryJob.run(now)`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/expiry.job.ts`, `api/src/modules/requests/requests.module.ts`
 **Context:** ARCH §7.4 expiry bullet (≤ 200/run, transaction + lock + `assertTransition(system → expired)` + event, emails after commit, idempotent), §3.4 last row; F-25, A17, BR-31; D-10; MSW `expireDue` (event reason null, `closedBy: 'system'`).
 **Do:**
@@ -2401,7 +2401,7 @@ export class ExpiryJob {
 ---
 
 ### T26 — `ExpiryScheduler` every minute, only when `ENABLE_JOBS`
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/requests/expiry.scheduler.ts`, `api/src/modules/requests/expiry.scheduler.test.ts`, `api/src/modules/requests/jobs.module.ts`, `api/src/app.module.ts`, `api/test/jobs.int.test.ts`
 **Context:** ARCH §7.4 (`@Cron('* * * * *')`), §7.10 / §10.3 `ENABLE_JOBS` (true in dev/prod, false in tests); D-10; `Clock`.
 **Do:**
@@ -2521,7 +2521,7 @@ describe('ENABLE_JOBS=true (D-10)', () => {
 ---
 
 ### T27 — Integration: create and eligibility
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-create.int.test.ts`
 **Context:** A11, BR-16/23/31/33/34; milestone AC3 (API side), AC6 (`own_listing`, `town_not_served`, date window per D-4); S3.E7 order; SPEC §8.6 new-request subject; decision 004.
 **Do:** create `api/test/requests-create.int.test.ts`:
@@ -2701,7 +2701,7 @@ describe('GET /me/request-eligibility/:providerId (F-14, S3.E7)', () => {
 ---
 
 ### T28 — Integration: concurrency (AC4)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-concurrency.int.test.ts`
 **Context:** milestone AC4; ARCH §7.4 (customer row lock on create; request row lock on transitions), D6; D-6. The two creates must target **different** providers (the same provider would fail `open_with_provider` first).
 **Do:** create `api/test/requests-concurrency.int.test.ts`:
@@ -2764,7 +2764,7 @@ describe('races (AC4)', () => {
 ---
 
 ### T29 — Integration: my requests, detail, cancel
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-customer.int.test.ts`
 **Context:** F-12, F-13, A12, BR-30; S14 (counts, groups, 20 per page, newest update first), S15; milestone AC6 (`past_cancel_deadline` at 00:00 Colombo on the preferred date); D-3, D-5; SPEC §8.6 `{Olivia M.} cancelled request {ref}`.
 **Do:** create `api/test/requests-customer.int.test.ts`:
@@ -2903,7 +2903,7 @@ describe('POST /me/requests/:ref/cancel (A12, BR-30)', () => {
 ---
 
 ### T30 — Integration: provider inbox, accept, decline, agreed price
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-provider.int.test.ts`
 **Context:** F-17, F-18, F-19, F-27, A13–A15; S21 (Pending tab most urgent first, search by name/ref, counts after search); M10 D-3 (search sees only what the provider sees); milestone AC3 (accept with LKR 6,500 → email with phone and price, S15 shows mobile + price, S22 full contact), AC7 (tiles and sidebar badge); `Me.provider.pendingRequestCount` (`account/me.service.ts`), dashboard (decision 010 §12).
 **Do:** create `api/test/requests-provider.int.test.ts`:
@@ -3077,7 +3077,7 @@ describe('PUT …/agreed-price (A15)', () => {
 ---
 
 ### T31 — Integration: complete
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-complete.int.test.ts`
 **Context:** A16, F-19, BR-32; milestone AC6 (`before_preferred_date`), AC7 (review link email `{APP_ORIGIN}/requests/{ref}/review`); contracts `reviewDeadline` (30 days); M10 D-11 (omitted price = unchanged).
 **Do:** create `api/test/requests-complete.int.test.ts`:
@@ -3149,7 +3149,7 @@ describe('POST …/complete (A16, BR-32)', () => {
 ---
 
 ### T32 — Integration: privacy probe on every view (AC1)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-privacy.int.test.ts`
 **Context:** milestone AC1 (no customer mobile/address/full name in a pending/declined/cancelled/expired `ProviderRequestView`; no provider mobile in a pending `CustomerRequestView`); PRODUCT §6.3 (emails never shown to the other party); D18; distinct mobiles from T5.
 **Do:** create `api/test/requests-privacy.int.test.ts`:
@@ -3260,7 +3260,7 @@ describe('CustomerRequestView privacy (AC1, §6.3)', () => {
 ---
 
 ### T33 — Integration: expiry job (AC5)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-expiry.int.test.ts`
 **Context:** milestone AC5; ARCH §7.4 (≤ 200/run, idempotent, refresh-token cleanup), §9.2 (FakeClock, `ENABLE_JOBS=false`); D-10; SPEC §8.6 `Request {ref} expired` to both.
 **Do:** create `api/test/requests-expiry.int.test.ts`:
@@ -3390,7 +3390,7 @@ describe('ExpiryJob.run (AC5, A17)', () => {
 ---
 
 ### T34 — Integration: email failures never fail a request (AC8)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-mail-failure.int.test.ts`
 **Context:** milestone AC8; ARCH D8, §7.8; D-9; `NotificationsService.safeSend` logs `"<event> email failed: …"` with Nest `Logger`.
 **Do:** create `api/test/requests-mail-failure.int.test.ts`:
@@ -3451,7 +3451,7 @@ describe('mail failures (AC8, D8)', () => {
 ---
 
 ### T35 — Web: `requests` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`reviews,admin`); `docs/milestones/M00-index.md` "Mock domains over time"; ARCH §4.4, D23. MSW `requests` handlers stay registered for web tests.
 **Do:**
@@ -3473,7 +3473,7 @@ VITE_MOCK_DOMAINS=reviews,admin
 ---
 
 ### T36 — M18 acceptance checks
-- [ ] done
+- [x] done
 **Files:** none (results go in your final report; a human records the manual ones in the M18 review)
 **Context:** `docs/milestones/M18-requests-api.md` acceptance criteria; M07 AC4, M08, M09 (except posting the review), M10 acceptance criteria; decisions 004 and 011.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.

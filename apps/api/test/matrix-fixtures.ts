@@ -109,4 +109,40 @@ export const matrixFixtures: Partial<Record<EndpointId, MatrixFixture>> = {
   verification_document_delete: async (w) => ({ params: { id: await w.mintDocument() } }),
   verification_submit: () => ({}),
   files_document: async (w) => ({ params: { id: await w.mintDocument() } }),
+  requests_eligibility: (w) => ({ params: { providerId: w.listings.otherProvider } }),
+  requests_create: () => ({
+    body: {
+      providerId: 'm-l2',
+      serviceId: 'm-l2-s1',
+      preferredDate: '2026-11-25',
+      slot: 'morning',
+      townId: 'colombo',
+      addressLine1: '12 Matrix Lane',
+      description: 'Matrix request: the kitchen tap is leaking.',
+    },
+  }),
+  requests_list: () => ({ query: { status: 'all', page: '1' } }),
+  requests_get: (w) => ({ params: { ref: w.r1.ref } }),
+  requests_cancel: async (w) => ({
+    params: { ref: await w.mintRequest('pending') },
+    body: { reason: 'Plans changed.' },
+  }),
+  requests_inbox_list: () => ({ query: { status: 'all', q: '', page: '1' } }),
+  requests_inbox_get: (w) => ({ params: { ref: w.r1.ref } }),
+  requests_accept: async (w) => ({
+    params: { ref: await w.mintRequest('pending') },
+    body: { agreedPrice: 6500 },
+  }),
+  requests_decline: async (w) => ({
+    params: { ref: await w.mintRequest('pending') },
+    body: { reason: 'Fully booked.' },
+  }),
+  requests_complete: async (w) => ({
+    params: { ref: await w.mintRequest('accepted', '2026-11-22') },
+    body: {},
+  }),
+  requests_agreed_price: async (w) => ({
+    params: { ref: await w.mintRequest('accepted') },
+    body: { agreedPrice: 7000 },
+  }),
 };
