@@ -1022,7 +1022,7 @@ VITE_MOCK_DOMAINS=admin
 ---
 
 ### T13 — M19 acceptance checks
-- [ ] done
+- [x] done
 **Files:** this plan (tick boxes only); results go in your final report (a human records the manual ones in the M19 review)
 **Context:** `docs/milestones/M19-reviews-api.md` acceptance criteria; M09 AC7–AC8; decision 012.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.
