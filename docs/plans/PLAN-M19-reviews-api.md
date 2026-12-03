@@ -682,7 +682,7 @@ describe('validation (AC4, BR-26) → 400 with the SPEC copy, nothing stored', (
 ---
 
 ### T8 — Integration: eligibility rules and ownership (BR-24, BR-25)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews.int.test.ts` (add a `describe`)
 **Context:** PRODUCT BR-24 (own Completed request, within 30 days), BR-25 (one per request); decision 005; D-3 (404 before 422); milestone scope `review_not_eligible`, `review_window_closed`, `already_reviewed`, other customer → 404.
 **Do:**

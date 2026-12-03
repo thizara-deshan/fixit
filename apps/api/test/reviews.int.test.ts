@@ -3,7 +3,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createTestApp, TEST_NOW, type TestHarness } from './app';
 import { resetDb } from './db';
-import { createListing, seedProviderCatalog } from './providers';
+import { authAs, createListing, seedProviderCatalog } from './providers';
 import { createCustomer, seedRequest } from './requests';
 import { aggregatesOf, completedDaysAgo, REVIEW_BODY, seedReview, syncRating } from './reviews';
 
@@ -114,5 +114,75 @@ describe('validation (AC4, BR-26) → 400 with the SPEC copy, nothing stored', (
     expect(err.code).toBe('VALIDATION_FAILED');
     expect(err.fieldErrors?.[field]).toEqual([message]);
     expect(await h.prisma.review.count({ where: { requestId: r.id } })).toBe(0);
+  });
+});
+
+describe('rules (BR-24, BR-25) → 422, ownership → 404; aggregates unchanged', () => {
+  const ruleOf = (res: { body: unknown }) => ErrorEnvelope.parse(res.body).error.details?.rule;
+
+  it.each(['pending', 'accepted', 'declined', 'cancelled', 'expired'] as const)(
+    '%s request → 422 review_not_eligible',
+    async (status) => {
+      const l = await createListing(h.prisma);
+      const c = await createCustomer(h.prisma);
+      const r = await seedRequest(h.prisma, { customer: c, provider: l, status });
+      const res = await post(r.ref, c.auth).expect(422);
+      expect(ruleOf(res)).toBe('review_not_eligible');
+    },
+  );
+
+  it('completed 31 days ago → 422 review_window_closed; 29 days ago → 200', async () => {
+    const l = await createListing(h.prisma);
+    const c = await createCustomer(h.prisma);
+    const old = await seedRequest(h.prisma, { customer: c, provider: l, ...completedDaysAgo(31) });
+    expect(ruleOf(await post(old.ref, c.auth).expect(422))).toBe('review_window_closed');
+    const recent = await seedRequest(h.prisma, { customer: c, provider: l, ...completedDaysAgo(29) });
+    await post(recent.ref, c.auth).expect(200);
+  });
+
+  it('second post → 422 already_reviewed; one review; aggregates unchanged', async () => {
+    const l = await createListing(h.prisma);
+    const c = await createCustomer(h.prisma);
+    const r = await seedRequest(h.prisma, { customer: c, provider: l, ...completedDaysAgo(2) });
+    await post(r.ref, c.auth).expect(200);
+    const after1 = await aggregatesOf(h.prisma, l.providerId);
+    expect(
+      ruleOf(await post(r.ref, c.auth, { rating: 1, text: 'Changed my mind about it.' }).expect(422)),
+    ).toBe('already_reviewed');
+    expect(await h.prisma.review.count({ where: { requestId: r.id } })).toBe(1);
+    expect(await aggregatesOf(h.prisma, l.providerId)).toEqual(after1);
+  });
+
+  it("another customer's request → 404 NOT_FOUND", async () => {
+    const l = await createListing(h.prisma);
+    const owner = await createCustomer(h.prisma);
+    const other = await createCustomer(h.prisma);
+    const r = await seedRequest(h.prisma, { customer: owner, provider: l, ...completedDaysAgo(2) });
+    const res = await post(r.ref, other.auth).expect(404);
+    expect(ErrorEnvelope.parse(res.body).error.code).toBe('NOT_FOUND');
+    expect(await h.prisma.review.count({ where: { requestId: r.id } })).toBe(0);
+  });
+
+  it("the request's provider (signed in as a user) → 404", async () => {
+    const l = await createListing(h.prisma);
+    const c = await createCustomer(h.prisma);
+    const r = await seedRequest(h.prisma, { customer: c, provider: l, ...completedDaysAgo(2) });
+    await post(r.ref, authAs(l.userId, ['customer', 'provider'])).expect(404);
+  });
+
+  it('unknown and malformed refs → 404', async () => {
+    const c = await createCustomer(h.prisma);
+    await post('FX-99999', c.auth).expect(404);
+    await post('not-a-ref', c.auth).expect(404);
+  });
+
+  it('a 422 or 404 leaves the aggregates as they were', async () => {
+    const l = await createListing(h.prisma);
+    await seedReview(h.prisma, { customer: await createCustomer(h.prisma), provider: l, rating: 5 });
+    await syncRating(h.prisma, l.providerId);
+    const c = await createCustomer(h.prisma);
+    const r = await seedRequest(h.prisma, { customer: c, provider: l, status: 'accepted' });
+    await post(r.ref, c.auth).expect(422);
+    expect(await aggregatesOf(h.prisma, l.providerId)).toEqual({ ratingAvg: 5, reviewCount: 1 });
   });
 });
