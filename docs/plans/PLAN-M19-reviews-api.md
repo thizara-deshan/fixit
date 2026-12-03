@@ -50,7 +50,7 @@ Planner's decisions the executor must follow (T1 records them as decision 012):
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 012
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/012-reviews-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §3.5, §7.4, §7.7, §9.3; decision 011 §2, §11; milestone M19 scope ("one 201").
 **Do:**
