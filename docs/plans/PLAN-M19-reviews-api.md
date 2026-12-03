@@ -82,7 +82,7 @@ The real API and the MSW `reviews` handler give the same answers to S15/S16. Dis
 ---
 
 ### T2 — Int-test helpers for reviews
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews.ts`
 **Context:** existing `api/test/requests.ts` (`createCustomer`, `seedRequest`, `hoursBefore`), `api/test/providers.ts` (`createListing`, `Persona`). `seedRequest(…, { status: 'completed', createdAt })` sets `completedAt = createdAt + 1.5 h`.
 **Do:** create `api/test/reviews.ts`:
