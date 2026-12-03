@@ -3149,7 +3149,7 @@ describe('POST …/complete (A16, BR-32)', () => {
 ---
 
 ### T32 — Integration: privacy probe on every view (AC1)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-privacy.int.test.ts`
 **Context:** milestone AC1 (no customer mobile/address/full name in a pending/declined/cancelled/expired `ProviderRequestView`; no provider mobile in a pending `CustomerRequestView`); PRODUCT §6.3 (emails never shown to the other party); D18; distinct mobiles from T5.
 **Do:** create `api/test/requests-privacy.int.test.ts`:
