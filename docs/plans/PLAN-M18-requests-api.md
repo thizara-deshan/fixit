@@ -3390,7 +3390,7 @@ describe('ExpiryJob.run (AC5, A17)', () => {
 ---
 
 ### T34 — Integration: email failures never fail a request (AC8)
-- [ ] done
+- [x] done
 **Files:** `api/test/requests-mail-failure.int.test.ts`
 **Context:** milestone AC8; ARCH D8, §7.8; D-9; `NotificationsService.safeSend` logs `"<event> email failed: …"` with Nest `Logger`.
 **Do:** create `api/test/requests-mail-failure.int.test.ts`:
