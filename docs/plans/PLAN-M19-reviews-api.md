@@ -1000,7 +1000,7 @@ If `createListing` has no `businessName` option or the search doesn't match `zep
 ---
 
 ### T12 — Web: `reviews` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`admin`); `docs/milestones/M00-index.md` "Mock domains over time" (M19 → `admin`); ARCH §4.4; D-8. The MSW `reviews` handler stays registered for web tests.
 **Do:**
