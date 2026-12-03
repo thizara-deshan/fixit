@@ -250,7 +250,7 @@ describe('recomputeRating (BR-27)', () => {
 ---
 
 ### T4 — Review mapper (`toReview`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/mappers.ts`, `api/src/modules/reviews/mappers.test.ts`
 **Context:** ARCH §2.5 `Review = PublicReview.extend({ requestRef, serviceName, providerId, visibility })`; existing `REVIEW_SELECT` / `toPublicReview` in `api/src/modules/catalog/mappers.ts` (author → display name only); D-6; PRODUCT §6.3 privacy.
 **Do:** create `api/src/modules/reviews/mappers.ts`:
