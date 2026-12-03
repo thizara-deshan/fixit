@@ -35,7 +35,7 @@ describe('matrix guard (D-2)', () => {
 });
 
 for (const ep of Object.values(ENDPOINTS) as EndpointDef[]) {
-  if (ep.domain === 'requests') continue; // D-11: authz-matrix-requests.int.test.ts
+  if (ep.domain === 'requests' || ep.domain === 'reviews') continue; // M18 D-11 / M19 D-7: authz-matrix-requests.int.test.ts
   const fixture = matrixFixtures[ep.id as EndpointId];
   if (!routed.has(ep.id) || fixture === undefined) {
     it.todo(`${ep.method} ${ep.path} (${ep.id}) — no API route yet`);

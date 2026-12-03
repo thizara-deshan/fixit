@@ -9,7 +9,7 @@ import { matrixFixtures } from './matrix-fixtures';
 import { sendMatrixCall } from './matrix-http';
 import { createMatrixWorld } from './world';
 
-// D-11: the requests rows get their own app (and throttle budget). Top-level await as in authz-matrix.int.test.ts.
+// M18 D-11 / M19 D-7: the requests and reviews rows get their own app (and throttle budget). Top-level await as in authz-matrix.int.test.ts.
 const h = await createTestApp();
 await resetDb(h.prisma);
 const world = await createMatrixWorld(h.prisma, h.app.get(StorageService));
@@ -18,12 +18,15 @@ afterAll(async () => {
   await h.close();
 });
 
-/** Privacy probe (ARCH §9.3, PRODUCT §6.3): no account email and no user id ever appears in a request response. */
+/** Privacy probe (ARCH §9.3, PRODUCT §6.3): no account email and no user id ever appears in a request or review response. */
 const secrets = ['@matrix.test', ...Object.values(world.users).map((u) => u.id)];
-const endpoints = (Object.values(ENDPOINTS) as EndpointDef[]).filter((ep) => ep.domain === 'requests');
+const endpoints = (Object.values(ENDPOINTS) as EndpointDef[]).filter(
+  (ep) => ep.domain === 'requests' || ep.domain === 'reviews',
+);
 
-it('covers the 11 §3.4 endpoints', () => {
-  expect(endpoints).toHaveLength(11);
+it('covers the 11 §3.4 endpoints and the §3.5 review post', () => {
+  expect(endpoints.filter((ep) => ep.domain === 'requests')).toHaveLength(11);
+  expect(endpoints.map((ep) => ep.id)).toContain('reviews_create');
 });
 
 for (const ep of endpoints) {

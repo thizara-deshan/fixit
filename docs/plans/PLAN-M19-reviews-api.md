@@ -50,7 +50,7 @@ Planner's decisions the executor must follow (T1 records them as decision 012):
 ## Tasks
 
 ### T1 — Start tag, branch, decision record 012
-- [ ] done
+- [x] done
 **Files:** `docs/decisions/012-reviews-api-details.md`
 **Context:** CLAUDE.md "Changing an approved decision needs a record"; ARCH §3.5, §7.4, §7.7, §9.3; decision 011 §2, §11; milestone M19 scope ("one 201").
 **Do:**
@@ -82,7 +82,7 @@ The real API and the MSW `reviews` handler give the same answers to S15/S16. Dis
 ---
 
 ### T2 — Int-test helpers for reviews
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews.ts`
 **Context:** existing `api/test/requests.ts` (`createCustomer`, `seedRequest`, `hoursBefore`), `api/test/providers.ts` (`createListing`, `Persona`). `seedRequest(…, { status: 'completed', createdAt })` sets `completedAt = createdAt + 1.5 h`.
 **Do:** create `api/test/reviews.ts`:
@@ -161,7 +161,7 @@ export const REVIEW_BODY = { rating: 4, text: 'Fixed the leak quickly and tidied
 ---
 
 ### T3 — `recomputeRating` (BR-27, ARCH §7.7)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/rating.repo.ts`, `api/test/rating-repo.int.test.ts`
 **Context:** PRODUCT BR-27, F-29; ARCH §7.7 ("recomputed (not incremented) with `ratingFrom()` over the visible reviews … rounded to 1 dp"); contracts `ratingFrom`; `Tx` from `modules/requests/request.repo.ts`.
 **Do:**
@@ -250,7 +250,7 @@ describe('recomputeRating (BR-27)', () => {
 ---
 
 ### T4 — Review mapper (`toReview`)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/mappers.ts`, `api/src/modules/reviews/mappers.test.ts`
 **Context:** ARCH §2.5 `Review = PublicReview.extend({ requestRef, serviceName, providerId, visibility })`; existing `REVIEW_SELECT` / `toPublicReview` in `api/src/modules/catalog/mappers.ts` (author → display name only); D-6; PRODUCT §6.3 privacy.
 **Do:** create `api/src/modules/reviews/mappers.ts`:
@@ -325,7 +325,7 @@ describe('toReview (D-6)', () => {
 ---
 
 ### T5 — `ReviewsService.create` (BR-24/25/26/27)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/reviews.service.ts`
 **Context:** PRODUCT F-28, F-29, BR-24–BR-27; ARCH §3.5 row 1, §7.4 (transaction + locks), §7.7; D-3, D-4, D-5; MSW handler `web/src/mocks/handlers/reviews.ts` (same order of checks); reuse `lockRequest` + `Tx` (`modules/requests/request.repo.ts`), `lockProvider` (`modules/providers/provider.repo.ts`), `recomputeRating` (T3), `OWN_REVIEW_SELECT` / `toReview` (T4), `AppError.notFound` / `AppError.rule`.
 **Do:** create `api/src/modules/reviews/reviews.service.ts`:
@@ -399,7 +399,7 @@ export class ReviewsService {
 ---
 
 ### T6 — Route `POST /me/requests/:ref/review` with its matrix rows (AC1)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/reviews.controller.ts`, `api/src/modules/reviews/reviews.module.ts`, `api/src/app.module.ts`, `api/test/world.ts`, `api/test/matrix-fixtures.ts`, `api/test/authz-matrix.int.test.ts`, `api/test/authz-matrix-requests.int.test.ts`
 **Context:** ARCH §3.5 row 1 (Roles **U**, `CreateReviewBody` → `Review`); `ENDPOINTS.reviews_create` (`access: ['user']`, `owner: 'request_customer'`, path `/me/requests/:ref/review`); D-2 (200), D-7; pattern: `modules/requests/customer-requests.controller.ts`. The boot route audit refuses a route without `@Roles`/`@Public` or without an ENDPOINTS row, and the matrix guard test fails if a routed endpoint has no matrix fixture (or a fixture has no route) — so the route and its rows land in one commit. ARCH §9.3; milestone AC1 (provider-of-the-request and other customers → 404, admin → 403, anon → 401); `expectedFor` in `test/matrix.ts` (`request_customer` → only `customer` succeeds; `suspended` → 401).
 **Do:**
@@ -560,7 +560,7 @@ it('covers the 11 §3.4 endpoints and the §3.5 review post', () => {
 ---
 
 ### T7 — Integration: post, validation, privacy (AC4, AC5)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews.int.test.ts`
 **Context:** PRODUCT F-28, BR-26, BR-27; SPEC S16 messages (`Choose a star rating.`, `Write at least 10 characters.`, `Keep your review under 1,000 characters.`); milestone AC4, AC5; D-5, D-6. `createCustomer` defaults to `Olivia Martinez`.
 **Do:** create `api/test/reviews.int.test.ts`:
@@ -682,7 +682,7 @@ describe('validation (AC4, BR-26) → 400 with the SPEC copy, nothing stored', (
 ---
 
 ### T8 — Integration: eligibility rules and ownership (BR-24, BR-25)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews.int.test.ts` (add a `describe`)
 **Context:** PRODUCT BR-24 (own Completed request, within 30 days), BR-25 (one per request); decision 005; D-3 (404 before 422); milestone scope `review_not_eligible`, `review_window_closed`, `already_reviewed`, other customer → 404.
 **Do:**
@@ -765,7 +765,7 @@ describe('rules (BR-24, BR-25) → 422, ownership → 404; aggregates unchanged'
 ---
 
 ### T9 — Integration: concurrent double post → one review
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews-concurrency.int.test.ts`
 **Context:** milestone scope "concurrent double post → one 201" (= one 200, D-2); D-4 (request lock serialises; `requestId @unique` backstop); pattern: `test/requests-concurrency.int.test.ts`.
 **Do:** create `api/test/reviews-concurrency.int.test.ts`:
@@ -829,7 +829,7 @@ describe('race (D-4)', () => {
 ---
 
 ### T10 — Integration: seeded world — profile, Discover, S20 tile, S15/S16 states (AC2, AC3, AC5)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews-aggregates.int.test.ts`
 **Context:** milestone AC2 (Olivia reviews the seeded completed request; 30+-day request window closed), AC3 (`GET /providers/p01`, Discover, S20 Average rating), AC5; fixtures: `FX-2046` (Olivia → p01, completed 48 h before `now`, not reviewed), `FX-2029` (Olivia → p09, completed 35 days before `now`); p01 owner `u-marcus`; seeding as in `test/profile-reviews.int.test.ts` (`seedWorld(h.prisma, TEST_NOW)`, 120 s timeout).
 **Do:** create `api/test/reviews-aggregates.int.test.ts`:
@@ -943,7 +943,7 @@ If the first test returns 422 `already_reviewed` (FX-2046 already reviewed in th
 ---
 
 ### T11 — Integration: Top rated order changes after a review (AC3)
-- [ ] done
+- [x] done
 **Files:** `api/test/reviews-rank.int.test.ts`
 **Context:** milestone AC3 "sorting Top rated reflects it"; ARCH §7.6 order (`ratingAvg DESC NULLS LAST, reviewCount DESC, businessName`); BR-06.
 **Do:** create `api/test/reviews-rank.int.test.ts`:
@@ -1000,7 +1000,7 @@ If `createListing` has no `businessName` option or the search doesn't match `zep
 ---
 
 ### T12 — Web: `reviews` leaves the default mock domains
-- [ ] done
+- [x] done
 **Files:** `.env.example` (and your untracked `apps/web/.env.local`)
 **Context:** milestone header (`admin`); `docs/milestones/M00-index.md` "Mock domains over time" (M19 → `admin`); ARCH §4.4; D-8. The MSW `reviews` handler stays registered for web tests.
 **Do:**
@@ -1022,7 +1022,7 @@ VITE_MOCK_DOMAINS=admin
 ---
 
 ### T13 — M19 acceptance checks
-- [ ] done
+- [x] done
 **Files:** this plan (tick boxes only); results go in your final report (a human records the manual ones in the M19 review)
 **Context:** `docs/milestones/M19-reviews-api.md` acceptance criteria; M09 AC7–AC8; decision 012.
 **Do:** run every check; mark each ✅/❌ with the evidence in your report.
