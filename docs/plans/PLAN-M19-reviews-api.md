@@ -161,7 +161,7 @@ export const REVIEW_BODY = { rating: 4, text: 'Fixed the leak quickly and tidied
 ---
 
 ### T3 — `recomputeRating` (BR-27, ARCH §7.7)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/rating.repo.ts`, `api/test/rating-repo.int.test.ts`
 **Context:** PRODUCT BR-27, F-29; ARCH §7.7 ("recomputed (not incremented) with `ratingFrom()` over the visible reviews … rounded to 1 dp"); contracts `ratingFrom`; `Tx` from `modules/requests/request.repo.ts`.
 **Do:**
