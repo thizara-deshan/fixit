@@ -325,7 +325,7 @@ describe('toReview (D-6)', () => {
 ---
 
 ### T5 — `ReviewsService.create` (BR-24/25/26/27)
-- [ ] done
+- [x] done
 **Files:** `api/src/modules/reviews/reviews.service.ts`
 **Context:** PRODUCT F-28, F-29, BR-24–BR-27; ARCH §3.5 row 1, §7.4 (transaction + locks), §7.7; D-3, D-4, D-5; MSW handler `web/src/mocks/handlers/reviews.ts` (same order of checks); reuse `lockRequest` + `Tx` (`modules/requests/request.repo.ts`), `lockProvider` (`modules/providers/provider.repo.ts`), `recomputeRating` (T3), `OWN_REVIEW_SELECT` / `toReview` (T4), `AppError.notFound` / `AppError.rule`.
 **Do:** create `api/src/modules/reviews/reviews.service.ts`:
